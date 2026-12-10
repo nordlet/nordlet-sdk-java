@@ -530,7 +530,7 @@ public class RawSalesClient {
             }
 
             /**
-             * Render an issued invoice or credit note as a Peppol BIS Billing 3.0 UBL file, returned base64-encoded with the sender and receiver participant identifiers, without sending it; <code>sales/invoices/peppol-send</code> sends the same file. Answers 422 for a draft, a proforma or an advance invoice.
+             * Render an issued invoice or credit note as a Peppol BIS Billing 3.0 UBL file, returned base64-encoded with its SHA-256 (<code>sha256</code>) and the sender and receiver participant identifiers, without sending it; <code>sales/invoices/peppol-send</code> sends the same file. The seller details are those stored on the invoice when it was issued; the customer details are read from the partner when the file is built. Answers 422 for a draft, a proforma or an advance invoice.
              */
             public NordletApiHttpResponse<InvoicesPeppolXmlSalesResponse> invoicesPeppolXml(
                 InvoicesPeppolXmlSalesRequest request) {
@@ -538,7 +538,7 @@ public class RawSalesClient {
             }
 
             /**
-             * Render an issued invoice or credit note as a Peppol BIS Billing 3.0 UBL file, returned base64-encoded with the sender and receiver participant identifiers, without sending it; <code>sales/invoices/peppol-send</code> sends the same file. Answers 422 for a draft, a proforma or an advance invoice.
+             * Render an issued invoice or credit note as a Peppol BIS Billing 3.0 UBL file, returned base64-encoded with its SHA-256 (<code>sha256</code>) and the sender and receiver participant identifiers, without sending it; <code>sales/invoices/peppol-send</code> sends the same file. The seller details are those stored on the invoice when it was issued; the customer details are read from the partner when the file is built. Answers 422 for a draft, a proforma or an advance invoice.
              */
             public NordletApiHttpResponse<InvoicesPeppolXmlSalesResponse> invoicesPeppolXml(
                 InvoicesPeppolXmlSalesRequest request, RequestOptions requestOptions) {
@@ -605,7 +605,7 @@ public class RawSalesClient {
               }
 
               /**
-               * Send an issued invoice or credit note to the customer over Peppol through the company's own access point (declarations/configs/update (system peppol); Nordlet supports Recommand, Storecove and e-invoice.be). Without one the call is refused with 422 and the document can only be downloaded with <code>sales/invoices/peppol-xml</code>. <code>status</code> is <code>pending</code> until the receiving access point confirms, then <code>delivered</code>; <code>failed</code> and <code>rejected</code> come with <code>detail</code>, and the invoice can then be sent again. Later changes arrive through the access point's webhook and are announced as <code>sale_invoice.peppol_delivered</code>, <code>sale_invoice.peppol_rejected</code> and <code>sale_invoice.peppol_failed</code>.
+               * Send an issued invoice or credit note to the customer over Peppol through the company's own access point (declarations/configs/update (system peppol); Nordlet supports Recommand, Storecove and e-invoice.be). Without one the call is refused with 422 and the document can only be downloaded with <code>sales/invoices/peppol-xml</code>. <code>status</code> is <code>pending</code> until the receiving access point confirms, then <code>delivered</code>; <code>failed</code> and <code>rejected</code> come with <code>detail</code>, and the invoice can then be sent again. Later changes arrive through the access point's webhook and are announced as <code>sale_invoice.peppol_delivered</code>, <code>sale_invoice.peppol_rejected</code> and <code>sale_invoice.peppol_failed</code>. With <code>expectedSha256</code>, the file is sent only when the file built for sending has that SHA-256; otherwise the call answers 409 and nothing is sent.
                */
               public NordletApiHttpResponse<InvoicesPeppolSendSalesResponse> invoicesPeppolSend(
                   InvoicesPeppolSendSalesRequest request) {
@@ -613,7 +613,7 @@ public class RawSalesClient {
               }
 
               /**
-               * Send an issued invoice or credit note to the customer over Peppol through the company's own access point (declarations/configs/update (system peppol); Nordlet supports Recommand, Storecove and e-invoice.be). Without one the call is refused with 422 and the document can only be downloaded with <code>sales/invoices/peppol-xml</code>. <code>status</code> is <code>pending</code> until the receiving access point confirms, then <code>delivered</code>; <code>failed</code> and <code>rejected</code> come with <code>detail</code>, and the invoice can then be sent again. Later changes arrive through the access point's webhook and are announced as <code>sale_invoice.peppol_delivered</code>, <code>sale_invoice.peppol_rejected</code> and <code>sale_invoice.peppol_failed</code>.
+               * Send an issued invoice or credit note to the customer over Peppol through the company's own access point (declarations/configs/update (system peppol); Nordlet supports Recommand, Storecove and e-invoice.be). Without one the call is refused with 422 and the document can only be downloaded with <code>sales/invoices/peppol-xml</code>. <code>status</code> is <code>pending</code> until the receiving access point confirms, then <code>delivered</code>; <code>failed</code> and <code>rejected</code> come with <code>detail</code>, and the invoice can then be sent again. Later changes arrive through the access point's webhook and are announced as <code>sale_invoice.peppol_delivered</code>, <code>sale_invoice.peppol_rejected</code> and <code>sale_invoice.peppol_failed</code>. With <code>expectedSha256</code>, the file is sent only when the file built for sending has that SHA-256; otherwise the call answers 409 and nothing is sent.
                */
               public NordletApiHttpResponse<InvoicesPeppolSendSalesResponse> invoicesPeppolSend(
                   InvoicesPeppolSendSalesRequest request, RequestOptions requestOptions) {

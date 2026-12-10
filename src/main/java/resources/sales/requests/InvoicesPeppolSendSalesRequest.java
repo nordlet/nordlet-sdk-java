@@ -10,6 +10,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.nordlet.api.core.ObjectMappers;
 import java.lang.Object;
@@ -17,6 +18,7 @@ import java.lang.String;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
@@ -26,16 +28,28 @@ import org.jetbrains.annotations.NotNull;
 public final class InvoicesPeppolSendSalesRequest {
   private final String id;
 
+  private final Optional<String> expectedSha256;
+
   private final Map<String, Object> additionalProperties;
 
-  private InvoicesPeppolSendSalesRequest(String id, Map<String, Object> additionalProperties) {
+  private InvoicesPeppolSendSalesRequest(String id, Optional<String> expectedSha256,
+      Map<String, Object> additionalProperties) {
     this.id = id;
+    this.expectedSha256 = expectedSha256;
     this.additionalProperties = additionalProperties;
   }
 
   @JsonProperty("id")
   public String getId() {
     return id;
+  }
+
+  /**
+   * @return The <code>sha256</code> that <code>sales/invoices/peppol-xml</code> returned for the approved file, as 64 hexadecimal characters
+   */
+  @JsonProperty("expectedSha256")
+  public Optional<String> getExpectedSha256() {
+    return expectedSha256;
   }
 
   @java.lang.Override
@@ -50,12 +64,12 @@ public final class InvoicesPeppolSendSalesRequest {
   }
 
   private boolean equalTo(InvoicesPeppolSendSalesRequest other) {
-    return id.equals(other.id);
+    return id.equals(other.id) && expectedSha256.equals(other.expectedSha256);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.id);
+    return Objects.hash(this.id, this.expectedSha256);
   }
 
   @java.lang.Override
@@ -79,6 +93,13 @@ public final class InvoicesPeppolSendSalesRequest {
     _FinalStage additionalProperty(String key, Object value);
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+    /**
+     * <p>The <code>sha256</code> that <code>sales/invoices/peppol-xml</code> returned for the approved file, as 64 hexadecimal characters</p>
+     */
+    _FinalStage expectedSha256(Optional<String> expectedSha256);
+
+    _FinalStage expectedSha256(String expectedSha256);
   }
 
   @JsonIgnoreProperties(
@@ -86,6 +107,8 @@ public final class InvoicesPeppolSendSalesRequest {
   )
   public static final class Builder implements IdStage, _FinalStage {
     private String id;
+
+    private Optional<String> expectedSha256 = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -96,6 +119,7 @@ public final class InvoicesPeppolSendSalesRequest {
     @java.lang.Override
     public Builder from(InvoicesPeppolSendSalesRequest other) {
       id(other.getId());
+      expectedSha256(other.getExpectedSha256());
       return this;
     }
 
@@ -106,9 +130,32 @@ public final class InvoicesPeppolSendSalesRequest {
       return this;
     }
 
+    /**
+     * <p>The <code>sha256</code> that <code>sales/invoices/peppol-xml</code> returned for the approved file, as 64 hexadecimal characters</p>
+     * @return Reference to {@code this} so that method calls can be chained together.
+     */
+    @java.lang.Override
+    public _FinalStage expectedSha256(String expectedSha256) {
+      this.expectedSha256 = Optional.ofNullable(expectedSha256);
+      return this;
+    }
+
+    /**
+     * <p>The <code>sha256</code> that <code>sales/invoices/peppol-xml</code> returned for the approved file, as 64 hexadecimal characters</p>
+     */
+    @java.lang.Override
+    @JsonSetter(
+        value = "expectedSha256",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage expectedSha256(Optional<String> expectedSha256) {
+      this.expectedSha256 = expectedSha256;
+      return this;
+    }
+
     @java.lang.Override
     public InvoicesPeppolSendSalesRequest build() {
-      return new InvoicesPeppolSendSalesRequest(id, additionalProperties);
+      return new InvoicesPeppolSendSalesRequest(id, expectedSha256, additionalProperties);
     }
 
     @java.lang.Override

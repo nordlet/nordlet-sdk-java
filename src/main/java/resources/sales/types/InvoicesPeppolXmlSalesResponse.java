@@ -30,6 +30,8 @@ public final class InvoicesPeppolXmlSalesResponse {
 
   private final String data;
 
+  private final String sha256;
+
   private final String senderId;
 
   private final String receiverId;
@@ -37,10 +39,11 @@ public final class InvoicesPeppolXmlSalesResponse {
   private final Map<String, Object> additionalProperties;
 
   private InvoicesPeppolXmlSalesResponse(String fileName, String contentType, String data,
-      String senderId, String receiverId, Map<String, Object> additionalProperties) {
+      String sha256, String senderId, String receiverId, Map<String, Object> additionalProperties) {
     this.fileName = fileName;
     this.contentType = contentType;
     this.data = data;
+    this.sha256 = sha256;
     this.senderId = senderId;
     this.receiverId = receiverId;
     this.additionalProperties = additionalProperties;
@@ -59,6 +62,11 @@ public final class InvoicesPeppolXmlSalesResponse {
   @JsonProperty("data")
   public String getData() {
     return data;
+  }
+
+  @JsonProperty("sha256")
+  public String getSha256() {
+    return sha256;
   }
 
   @JsonProperty("senderId")
@@ -83,12 +91,12 @@ public final class InvoicesPeppolXmlSalesResponse {
   }
 
   private boolean equalTo(InvoicesPeppolXmlSalesResponse other) {
-    return fileName.equals(other.fileName) && contentType.equals(other.contentType) && data.equals(other.data) && senderId.equals(other.senderId) && receiverId.equals(other.receiverId);
+    return fileName.equals(other.fileName) && contentType.equals(other.contentType) && data.equals(other.data) && sha256.equals(other.sha256) && senderId.equals(other.senderId) && receiverId.equals(other.receiverId);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.fileName, this.contentType, this.data, this.senderId, this.receiverId);
+    return Objects.hash(this.fileName, this.contentType, this.data, this.sha256, this.senderId, this.receiverId);
   }
 
   @java.lang.Override
@@ -111,7 +119,11 @@ public final class InvoicesPeppolXmlSalesResponse {
   }
 
   public interface DataStage {
-    SenderIdStage data(@NotNull String data);
+    Sha256Stage data(@NotNull String data);
+  }
+
+  public interface Sha256Stage {
+    SenderIdStage sha256(@NotNull String sha256);
   }
 
   public interface SenderIdStage {
@@ -133,12 +145,14 @@ public final class InvoicesPeppolXmlSalesResponse {
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements FileNameStage, ContentTypeStage, DataStage, SenderIdStage, ReceiverIdStage, _FinalStage {
+  public static final class Builder implements FileNameStage, ContentTypeStage, DataStage, Sha256Stage, SenderIdStage, ReceiverIdStage, _FinalStage {
     private String fileName;
 
     private String contentType;
 
     private String data;
+
+    private String sha256;
 
     private String senderId;
 
@@ -155,6 +169,7 @@ public final class InvoicesPeppolXmlSalesResponse {
       fileName(other.getFileName());
       contentType(other.getContentType());
       data(other.getData());
+      sha256(other.getSha256());
       senderId(other.getSenderId());
       receiverId(other.getReceiverId());
       return this;
@@ -176,8 +191,15 @@ public final class InvoicesPeppolXmlSalesResponse {
 
     @java.lang.Override
     @JsonSetter("data")
-    public SenderIdStage data(@NotNull String data) {
+    public Sha256Stage data(@NotNull String data) {
       this.data = Objects.requireNonNull(data, "data must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("sha256")
+    public SenderIdStage sha256(@NotNull String sha256) {
+      this.sha256 = Objects.requireNonNull(sha256, "sha256 must not be null");
       return this;
     }
 
@@ -197,7 +219,7 @@ public final class InvoicesPeppolXmlSalesResponse {
 
     @java.lang.Override
     public InvoicesPeppolXmlSalesResponse build() {
-      return new InvoicesPeppolXmlSalesResponse(fileName, contentType, data, senderId, receiverId, additionalProperties);
+      return new InvoicesPeppolXmlSalesResponse(fileName, contentType, data, sha256, senderId, receiverId, additionalProperties);
     }
 
     @java.lang.Override
