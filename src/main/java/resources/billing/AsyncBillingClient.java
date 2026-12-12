@@ -210,14 +210,14 @@ public class AsyncBillingClient {
   }
 
   /**
-   * Open a Stripe Checkout session for a flat-rate subscription on <code>plan</code> (by default the first plan of the request's site) for the billing account of the request's site and return its URL; a Stripe customer is created for that account when it has none. The plans of the <code>app</code> site have no trial period: the first month is charged at checkout. The <code>invoicing</code> plan of the <code>invoice</code> site takes its trial days from the server setting <code>INVOICE_PLAN_TRIAL_DAYS</code> and returns to the invoice app. With <code>convertCompanyId</code> Checkout returns to the onboarding plan page, which then converts that sandbox company to a live company. Answers 422 when the plan is not one of the site's plans, 409 when the site's flat-rate subscription is already active and 503 when online payments are not configured, the plan has no price, or the Invoicing trial is not set.
+   * Open a Stripe Checkout session for a flat-rate subscription on <code>plan</code> (by default the first plan of the request's site) for the billing account of the request's site and return its URL; a Stripe customer is created for that account when it has none. The plans of the <code>app</code> site have no trial period: the first month is charged at checkout. The <code>invoicing</code> plan of the <code>invoice</code> site takes its trial days from the server setting <code>INVOICE_PLAN_TRIAL_DAYS</code>, only for a billing account whose flat-rate subscription has never started, and returns to the invoice app. With <code>convertCompanyId</code> Checkout returns to the onboarding plan page, which then converts that sandbox company to a live company. Answers 422 when the plan is not one of the site's plans, 409 when the site's flat-rate subscription is already active and 503 when online payments are not configured, the plan has no price, or the Invoicing trial is not set.
    */
   public CompletableFuture<FlatRateCreateBillingResponse> flatRateCreate() {
     return this.rawClient.flatRateCreate().thenApply(response -> response.body());
   }
 
   /**
-   * Open a Stripe Checkout session for a flat-rate subscription on <code>plan</code> (by default the first plan of the request's site) for the billing account of the request's site and return its URL; a Stripe customer is created for that account when it has none. The plans of the <code>app</code> site have no trial period: the first month is charged at checkout. The <code>invoicing</code> plan of the <code>invoice</code> site takes its trial days from the server setting <code>INVOICE_PLAN_TRIAL_DAYS</code> and returns to the invoice app. With <code>convertCompanyId</code> Checkout returns to the onboarding plan page, which then converts that sandbox company to a live company. Answers 422 when the plan is not one of the site's plans, 409 when the site's flat-rate subscription is already active and 503 when online payments are not configured, the plan has no price, or the Invoicing trial is not set.
+   * Open a Stripe Checkout session for a flat-rate subscription on <code>plan</code> (by default the first plan of the request's site) for the billing account of the request's site and return its URL; a Stripe customer is created for that account when it has none. The plans of the <code>app</code> site have no trial period: the first month is charged at checkout. The <code>invoicing</code> plan of the <code>invoice</code> site takes its trial days from the server setting <code>INVOICE_PLAN_TRIAL_DAYS</code>, only for a billing account whose flat-rate subscription has never started, and returns to the invoice app. With <code>convertCompanyId</code> Checkout returns to the onboarding plan page, which then converts that sandbox company to a live company. Answers 422 when the plan is not one of the site's plans, 409 when the site's flat-rate subscription is already active and 503 when online payments are not configured, the plan has no price, or the Invoicing trial is not set.
    */
   public CompletableFuture<FlatRateCreateBillingResponse> flatRateCreate(
       RequestOptions requestOptions) {
@@ -225,7 +225,7 @@ public class AsyncBillingClient {
   }
 
   /**
-   * Open a Stripe Checkout session for a flat-rate subscription on <code>plan</code> (by default the first plan of the request's site) for the billing account of the request's site and return its URL; a Stripe customer is created for that account when it has none. The plans of the <code>app</code> site have no trial period: the first month is charged at checkout. The <code>invoicing</code> plan of the <code>invoice</code> site takes its trial days from the server setting <code>INVOICE_PLAN_TRIAL_DAYS</code> and returns to the invoice app. With <code>convertCompanyId</code> Checkout returns to the onboarding plan page, which then converts that sandbox company to a live company. Answers 422 when the plan is not one of the site's plans, 409 when the site's flat-rate subscription is already active and 503 when online payments are not configured, the plan has no price, or the Invoicing trial is not set.
+   * Open a Stripe Checkout session for a flat-rate subscription on <code>plan</code> (by default the first plan of the request's site) for the billing account of the request's site and return its URL; a Stripe customer is created for that account when it has none. The plans of the <code>app</code> site have no trial period: the first month is charged at checkout. The <code>invoicing</code> plan of the <code>invoice</code> site takes its trial days from the server setting <code>INVOICE_PLAN_TRIAL_DAYS</code>, only for a billing account whose flat-rate subscription has never started, and returns to the invoice app. With <code>convertCompanyId</code> Checkout returns to the onboarding plan page, which then converts that sandbox company to a live company. Answers 422 when the plan is not one of the site's plans, 409 when the site's flat-rate subscription is already active and 503 when online payments are not configured, the plan has no price, or the Invoicing trial is not set.
    */
   public CompletableFuture<FlatRateCreateBillingResponse> flatRateCreate(
       FlatRateCreateBillingRequest request) {
@@ -233,7 +233,7 @@ public class AsyncBillingClient {
   }
 
   /**
-   * Open a Stripe Checkout session for a flat-rate subscription on <code>plan</code> (by default the first plan of the request's site) for the billing account of the request's site and return its URL; a Stripe customer is created for that account when it has none. The plans of the <code>app</code> site have no trial period: the first month is charged at checkout. The <code>invoicing</code> plan of the <code>invoice</code> site takes its trial days from the server setting <code>INVOICE_PLAN_TRIAL_DAYS</code> and returns to the invoice app. With <code>convertCompanyId</code> Checkout returns to the onboarding plan page, which then converts that sandbox company to a live company. Answers 422 when the plan is not one of the site's plans, 409 when the site's flat-rate subscription is already active and 503 when online payments are not configured, the plan has no price, or the Invoicing trial is not set.
+   * Open a Stripe Checkout session for a flat-rate subscription on <code>plan</code> (by default the first plan of the request's site) for the billing account of the request's site and return its URL; a Stripe customer is created for that account when it has none. The plans of the <code>app</code> site have no trial period: the first month is charged at checkout. The <code>invoicing</code> plan of the <code>invoice</code> site takes its trial days from the server setting <code>INVOICE_PLAN_TRIAL_DAYS</code>, only for a billing account whose flat-rate subscription has never started, and returns to the invoice app. With <code>convertCompanyId</code> Checkout returns to the onboarding plan page, which then converts that sandbox company to a live company. Answers 422 when the plan is not one of the site's plans, 409 when the site's flat-rate subscription is already active and 503 when online payments are not configured, the plan has no price, or the Invoicing trial is not set.
    */
   public CompletableFuture<FlatRateCreateBillingResponse> flatRateCreate(
       FlatRateCreateBillingRequest request, RequestOptions requestOptions) {
@@ -241,7 +241,7 @@ public class AsyncBillingClient {
   }
 
   /**
-   * Confirm a completed flat-rate Checkout session by <code>sessionId</code>: the billing account of the site of the session's plan becomes <code>flat_rate</code> on that plan with status <code>active</code> and the subscription attached, unless the Stripe webhook already did this. Answers 404 when the session is not the user's own or not completed.
+   * Confirm a completed flat-rate Checkout session by <code>sessionId</code>: the billing account of the site of the session's plan becomes <code>flat_rate</code> on that plan with status <code>active</code> and the subscription attached, unless the Stripe webhook already did this. Answers 404 when the session is not the user's own, not completed, or its subscription has ended.
    */
   public CompletableFuture<FlatRateConfirmBillingResponse> flatRateConfirm(
       FlatRateConfirmBillingRequest request) {
@@ -249,7 +249,7 @@ public class AsyncBillingClient {
   }
 
   /**
-   * Confirm a completed flat-rate Checkout session by <code>sessionId</code>: the billing account of the site of the session's plan becomes <code>flat_rate</code> on that plan with status <code>active</code> and the subscription attached, unless the Stripe webhook already did this. Answers 404 when the session is not the user's own or not completed.
+   * Confirm a completed flat-rate Checkout session by <code>sessionId</code>: the billing account of the site of the session's plan becomes <code>flat_rate</code> on that plan with status <code>active</code> and the subscription attached, unless the Stripe webhook already did this. Answers 404 when the session is not the user's own, not completed, or its subscription has ended.
    */
   public CompletableFuture<FlatRateConfirmBillingResponse> flatRateConfirm(
       FlatRateConfirmBillingRequest request, RequestOptions requestOptions) {
