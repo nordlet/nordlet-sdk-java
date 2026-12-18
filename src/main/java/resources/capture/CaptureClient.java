@@ -35,14 +35,14 @@ public class CaptureClient {
   }
 
   /**
-   * Parse a capture received over Peppol from its stored document again and replace its draft (supplier, totals, lines, matched partner). Refused with 422 for a capture that was not received over Peppol and with 409 once the capture is linked to a purchase invoice.
+   * Parse a capture received over Peppol or from KSeF from its stored document again and replace its draft (supplier, totals, lines, matched partner). Refused with 422 for a capture that was received neither over Peppol nor from KSeF and with 409 once the capture is linked to a purchase invoice.
    */
   public DocumentsExtractCaptureResponse documentsExtract(DocumentsExtractCaptureRequest request) {
     return this.rawClient.documentsExtract(request).body();
   }
 
   /**
-   * Parse a capture received over Peppol from its stored document again and replace its draft (supplier, totals, lines, matched partner). Refused with 422 for a capture that was not received over Peppol and with 409 once the capture is linked to a purchase invoice.
+   * Parse a capture received over Peppol or from KSeF from its stored document again and replace its draft (supplier, totals, lines, matched partner). Refused with 422 for a capture that was received neither over Peppol nor from KSeF and with 409 once the capture is linked to a purchase invoice.
    */
   public DocumentsExtractCaptureResponse documentsExtract(DocumentsExtractCaptureRequest request,
       RequestOptions requestOptions) {
@@ -50,14 +50,14 @@ public class CaptureClient {
   }
 
   /**
-   * Return one document received over Peppol (a capture) with its draft: supplier, dates, totals and lines.
+   * Return one document received over Peppol or from KSeF (a capture) with its draft: supplier, dates, totals and lines.
    */
   public DocumentsGetCaptureResponse documentsGet(DocumentsGetCaptureRequest request) {
     return this.rawClient.documentsGet(request).body();
   }
 
   /**
-   * Return one document received over Peppol (a capture) with its draft: supplier, dates, totals and lines.
+   * Return one document received over Peppol or from KSeF (a capture) with its draft: supplier, dates, totals and lines.
    */
   public DocumentsGetCaptureResponse documentsGet(DocumentsGetCaptureRequest request,
       RequestOptions requestOptions) {
@@ -65,28 +65,28 @@ public class CaptureClient {
   }
 
   /**
-   * List the documents received over Peppol (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
+   * List the documents received over Peppol or from KSeF (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
    */
   public DocumentsListCaptureResponse documentsList() {
     return this.rawClient.documentsList().body();
   }
 
   /**
-   * List the documents received over Peppol (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
+   * List the documents received over Peppol or from KSeF (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
    */
   public DocumentsListCaptureResponse documentsList(RequestOptions requestOptions) {
     return this.rawClient.documentsList(requestOptions).body();
   }
 
   /**
-   * List the documents received over Peppol (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
+   * List the documents received over Peppol or from KSeF (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
    */
   public DocumentsListCaptureResponse documentsList(DocumentsListCaptureRequest request) {
     return this.rawClient.documentsList(request).body();
   }
 
   /**
-   * List the documents received over Peppol (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
+   * List the documents received over Peppol or from KSeF (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
    */
   public DocumentsListCaptureResponse documentsList(DocumentsListCaptureRequest request,
       RequestOptions requestOptions) {
@@ -109,14 +109,14 @@ public class CaptureClient {
   }
 
   /**
-   * Creates the purchase invoice (or credit note, see <code>type</code>) from <code>lines</code>. Lines with the opposite sign go in <code>oppositeLines</code> and are saved as a second document of the opposite type for the same supplier: a purchase credit note against the new invoice, or a purchase invoice next to the new credit note. It is numbered <code>oppositeDocumentNumber</code>, by default the document number followed by &quot;-CR&quot; (credit note) or &quot;-INV&quot; (invoice).
+   * Creates the purchase invoice (or credit note, see <code>type</code>) from <code>lines</code>. Lines with the opposite sign go in <code>oppositeLines</code> and are saved as a second document of the opposite type for the same supplier: a purchase credit note against the new invoice, or a purchase invoice next to the new credit note. It is numbered <code>oppositeDocumentNumber</code>, by default the document number followed by &quot;-CR&quot; (credit note) or &quot;-INV&quot; (invoice). The purchase invoice made from a capture received from KSeF carries the KSeF number as its national e-invoice number.
    */
   public DocumentsConfirmCaptureResponse documentsConfirm(DocumentsConfirmCaptureRequest request) {
     return this.rawClient.documentsConfirm(request).body();
   }
 
   /**
-   * Creates the purchase invoice (or credit note, see <code>type</code>) from <code>lines</code>. Lines with the opposite sign go in <code>oppositeLines</code> and are saved as a second document of the opposite type for the same supplier: a purchase credit note against the new invoice, or a purchase invoice next to the new credit note. It is numbered <code>oppositeDocumentNumber</code>, by default the document number followed by &quot;-CR&quot; (credit note) or &quot;-INV&quot; (invoice).
+   * Creates the purchase invoice (or credit note, see <code>type</code>) from <code>lines</code>. Lines with the opposite sign go in <code>oppositeLines</code> and are saved as a second document of the opposite type for the same supplier: a purchase credit note against the new invoice, or a purchase invoice next to the new credit note. It is numbered <code>oppositeDocumentNumber</code>, by default the document number followed by &quot;-CR&quot; (credit note) or &quot;-INV&quot; (invoice). The purchase invoice made from a capture received from KSeF carries the KSeF number as its national e-invoice number.
    */
   public DocumentsConfirmCaptureResponse documentsConfirm(DocumentsConfirmCaptureRequest request,
       RequestOptions requestOptions) {

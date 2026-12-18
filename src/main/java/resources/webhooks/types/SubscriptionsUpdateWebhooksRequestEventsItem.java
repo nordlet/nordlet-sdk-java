@@ -16,7 +16,11 @@ public final class SubscriptionsUpdateWebhooksRequestEventsItem {
 
   public static final SubscriptionsUpdateWebhooksRequestEventsItem VAT_REVIEW_RESOLVED = new SubscriptionsUpdateWebhooksRequestEventsItem(Value.VAT_REVIEW_RESOLVED, "vat_review.resolved");
 
+  public static final SubscriptionsUpdateWebhooksRequestEventsItem SALE_INVOICE_EINVOICE_ACCEPTED = new SubscriptionsUpdateWebhooksRequestEventsItem(Value.SALE_INVOICE_EINVOICE_ACCEPTED, "sale_invoice.einvoice_accepted");
+
   public static final SubscriptionsUpdateWebhooksRequestEventsItem POS_REPORT_CREATED = new SubscriptionsUpdateWebhooksRequestEventsItem(Value.POS_REPORT_CREATED, "pos_report.created");
+
+  public static final SubscriptionsUpdateWebhooksRequestEventsItem DOCUMENT_CAPTURE_KSEF_RECEIVED = new SubscriptionsUpdateWebhooksRequestEventsItem(Value.DOCUMENT_CAPTURE_KSEF_RECEIVED, "document_capture.ksef_received");
 
   public static final SubscriptionsUpdateWebhooksRequestEventsItem RECURRING_INVOICE_GENERATED = new SubscriptionsUpdateWebhooksRequestEventsItem(Value.RECURRING_INVOICE_GENERATED, "recurring_invoice.generated");
 
@@ -40,6 +44,8 @@ public final class SubscriptionsUpdateWebhooksRequestEventsItem {
 
   public static final SubscriptionsUpdateWebhooksRequestEventsItem PAYROLL_RUN_APPROVED = new SubscriptionsUpdateWebhooksRequestEventsItem(Value.PAYROLL_RUN_APPROVED, "payroll_run.approved");
 
+  public static final SubscriptionsUpdateWebhooksRequestEventsItem SALE_INVOICE_EINVOICE_FAILED = new SubscriptionsUpdateWebhooksRequestEventsItem(Value.SALE_INVOICE_EINVOICE_FAILED, "sale_invoice.einvoice_failed");
+
   public static final SubscriptionsUpdateWebhooksRequestEventsItem SALE_INVOICE_ISSUED = new SubscriptionsUpdateWebhooksRequestEventsItem(Value.SALE_INVOICE_ISSUED, "sale_invoice.issued");
 
   public static final SubscriptionsUpdateWebhooksRequestEventsItem SALE_INVOICE_REVERSED = new SubscriptionsUpdateWebhooksRequestEventsItem(Value.SALE_INVOICE_REVERSED, "sale_invoice.reversed");
@@ -55,6 +61,8 @@ public final class SubscriptionsUpdateWebhooksRequestEventsItem {
   public static final SubscriptionsUpdateWebhooksRequestEventsItem PARTNER_INQUIRY_CREATED = new SubscriptionsUpdateWebhooksRequestEventsItem(Value.PARTNER_INQUIRY_CREATED, "partner_inquiry.created");
 
   public static final SubscriptionsUpdateWebhooksRequestEventsItem AGREEMENT_INVOICE_GENERATED = new SubscriptionsUpdateWebhooksRequestEventsItem(Value.AGREEMENT_INVOICE_GENERATED, "agreement.invoice_generated");
+
+  public static final SubscriptionsUpdateWebhooksRequestEventsItem SALE_INVOICE_EINVOICE_REJECTED = new SubscriptionsUpdateWebhooksRequestEventsItem(Value.SALE_INVOICE_EINVOICE_REJECTED, "sale_invoice.einvoice_rejected");
 
   public static final SubscriptionsUpdateWebhooksRequestEventsItem SALES_ORDER_CREATED = new SubscriptionsUpdateWebhooksRequestEventsItem(Value.SALES_ORDER_CREATED, "sales_order.created");
 
@@ -148,8 +156,12 @@ public final class SubscriptionsUpdateWebhooksRequestEventsItem {
         return visitor.visitReportCompleted();
       case VAT_REVIEW_RESOLVED:
         return visitor.visitVatReviewResolved();
+      case SALE_INVOICE_EINVOICE_ACCEPTED:
+        return visitor.visitSaleInvoiceEinvoiceAccepted();
       case POS_REPORT_CREATED:
         return visitor.visitPosReportCreated();
+      case DOCUMENT_CAPTURE_KSEF_RECEIVED:
+        return visitor.visitDocumentCaptureKsefReceived();
       case RECURRING_INVOICE_GENERATED:
         return visitor.visitRecurringInvoiceGenerated();
       case REVENUE_RECOGNITION_MODIFIED:
@@ -172,6 +184,8 @@ public final class SubscriptionsUpdateWebhooksRequestEventsItem {
         return visitor.visitStockChanged();
       case PAYROLL_RUN_APPROVED:
         return visitor.visitPayrollRunApproved();
+      case SALE_INVOICE_EINVOICE_FAILED:
+        return visitor.visitSaleInvoiceEinvoiceFailed();
       case SALE_INVOICE_ISSUED:
         return visitor.visitSaleInvoiceIssued();
       case SALE_INVOICE_REVERSED:
@@ -188,6 +202,8 @@ public final class SubscriptionsUpdateWebhooksRequestEventsItem {
         return visitor.visitPartnerInquiryCreated();
       case AGREEMENT_INVOICE_GENERATED:
         return visitor.visitAgreementInvoiceGenerated();
+      case SALE_INVOICE_EINVOICE_REJECTED:
+        return visitor.visitSaleInvoiceEinvoiceRejected();
       case SALES_ORDER_CREATED:
         return visitor.visitSalesOrderCreated();
       case PAYROLL_RUN_REVERSED:
@@ -259,8 +275,12 @@ public final class SubscriptionsUpdateWebhooksRequestEventsItem {
         return REPORT_COMPLETED;
       case "vat_review.resolved":
         return VAT_REVIEW_RESOLVED;
+      case "sale_invoice.einvoice_accepted":
+        return SALE_INVOICE_EINVOICE_ACCEPTED;
       case "pos_report.created":
         return POS_REPORT_CREATED;
+      case "document_capture.ksef_received":
+        return DOCUMENT_CAPTURE_KSEF_RECEIVED;
       case "recurring_invoice.generated":
         return RECURRING_INVOICE_GENERATED;
       case "revenue_recognition.modified":
@@ -283,6 +303,8 @@ public final class SubscriptionsUpdateWebhooksRequestEventsItem {
         return STOCK_CHANGED;
       case "payroll_run.approved":
         return PAYROLL_RUN_APPROVED;
+      case "sale_invoice.einvoice_failed":
+        return SALE_INVOICE_EINVOICE_FAILED;
       case "sale_invoice.issued":
         return SALE_INVOICE_ISSUED;
       case "sale_invoice.reversed":
@@ -299,6 +321,8 @@ public final class SubscriptionsUpdateWebhooksRequestEventsItem {
         return PARTNER_INQUIRY_CREATED;
       case "agreement.invoice_generated":
         return AGREEMENT_INVOICE_GENERATED;
+      case "sale_invoice.einvoice_rejected":
+        return SALE_INVOICE_EINVOICE_REJECTED;
       case "sales_order.created":
         return SALES_ORDER_CREATED;
       case "payroll_run.reversed":
@@ -363,6 +387,8 @@ public final class SubscriptionsUpdateWebhooksRequestEventsItem {
 
     BANK_FEED_SYNCED,
 
+    DOCUMENT_CAPTURE_KSEF_RECEIVED,
+
     DOCUMENT_CAPTURE_PEPPOL_RECEIVED,
 
     FILING_FAILED,
@@ -419,6 +445,12 @@ public final class SubscriptionsUpdateWebhooksRequestEventsItem {
 
     REVENUE_RECOGNITION_POSTED,
 
+    SALE_INVOICE_EINVOICE_ACCEPTED,
+
+    SALE_INVOICE_EINVOICE_FAILED,
+
+    SALE_INVOICE_EINVOICE_REJECTED,
+
     SALE_INVOICE_EINVOICE_SENT,
 
     SALE_INVOICE_ISSUED,
@@ -466,6 +498,8 @@ public final class SubscriptionsUpdateWebhooksRequestEventsItem {
     T visitAgreementInvoiceGenerated();
 
     T visitBankFeedSynced();
+
+    T visitDocumentCaptureKsefReceived();
 
     T visitDocumentCapturePeppolReceived();
 
@@ -522,6 +556,12 @@ public final class SubscriptionsUpdateWebhooksRequestEventsItem {
     T visitRevenueRecognitionModified();
 
     T visitRevenueRecognitionPosted();
+
+    T visitSaleInvoiceEinvoiceAccepted();
+
+    T visitSaleInvoiceEinvoiceFailed();
+
+    T visitSaleInvoiceEinvoiceRejected();
 
     T visitSaleInvoiceEinvoiceSent();
 

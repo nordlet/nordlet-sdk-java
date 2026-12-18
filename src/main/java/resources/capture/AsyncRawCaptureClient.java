@@ -58,7 +58,7 @@ public class AsyncRawCaptureClient {
   }
 
   /**
-   * Parse a capture received over Peppol from its stored document again and replace its draft (supplier, totals, lines, matched partner). Refused with 422 for a capture that was not received over Peppol and with 409 once the capture is linked to a purchase invoice.
+   * Parse a capture received over Peppol or from KSeF from its stored document again and replace its draft (supplier, totals, lines, matched partner). Refused with 422 for a capture that was received neither over Peppol nor from KSeF and with 409 once the capture is linked to a purchase invoice.
    */
   public CompletableFuture<NordletApiHttpResponse<DocumentsExtractCaptureResponse>> documentsExtract(
       DocumentsExtractCaptureRequest request) {
@@ -66,7 +66,7 @@ public class AsyncRawCaptureClient {
   }
 
   /**
-   * Parse a capture received over Peppol from its stored document again and replace its draft (supplier, totals, lines, matched partner). Refused with 422 for a capture that was not received over Peppol and with 409 once the capture is linked to a purchase invoice.
+   * Parse a capture received over Peppol or from KSeF from its stored document again and replace its draft (supplier, totals, lines, matched partner). Refused with 422 for a capture that was received neither over Peppol nor from KSeF and with 409 once the capture is linked to a purchase invoice.
    */
   public CompletableFuture<NordletApiHttpResponse<DocumentsExtractCaptureResponse>> documentsExtract(
       DocumentsExtractCaptureRequest request, RequestOptions requestOptions) {
@@ -156,7 +156,7 @@ public class AsyncRawCaptureClient {
     }
 
     /**
-     * Return one document received over Peppol (a capture) with its draft: supplier, dates, totals and lines.
+     * Return one document received over Peppol or from KSeF (a capture) with its draft: supplier, dates, totals and lines.
      */
     public CompletableFuture<NordletApiHttpResponse<DocumentsGetCaptureResponse>> documentsGet(
         DocumentsGetCaptureRequest request) {
@@ -164,7 +164,7 @@ public class AsyncRawCaptureClient {
     }
 
     /**
-     * Return one document received over Peppol (a capture) with its draft: supplier, dates, totals and lines.
+     * Return one document received over Peppol or from KSeF (a capture) with its draft: supplier, dates, totals and lines.
      */
     public CompletableFuture<NordletApiHttpResponse<DocumentsGetCaptureResponse>> documentsGet(
         DocumentsGetCaptureRequest request, RequestOptions requestOptions) {
@@ -254,7 +254,7 @@ public class AsyncRawCaptureClient {
       }
 
       /**
-       * List the documents received over Peppol (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
+       * List the documents received over Peppol or from KSeF (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
        */
       public CompletableFuture<NordletApiHttpResponse<DocumentsListCaptureResponse>> documentsList(
           ) {
@@ -262,7 +262,7 @@ public class AsyncRawCaptureClient {
       }
 
       /**
-       * List the documents received over Peppol (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
+       * List the documents received over Peppol or from KSeF (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
        */
       public CompletableFuture<NordletApiHttpResponse<DocumentsListCaptureResponse>> documentsList(
           RequestOptions requestOptions) {
@@ -270,7 +270,7 @@ public class AsyncRawCaptureClient {
       }
 
       /**
-       * List the documents received over Peppol (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
+       * List the documents received over Peppol or from KSeF (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
        */
       public CompletableFuture<NordletApiHttpResponse<DocumentsListCaptureResponse>> documentsList(
           DocumentsListCaptureRequest request) {
@@ -278,7 +278,7 @@ public class AsyncRawCaptureClient {
       }
 
       /**
-       * List the documents received over Peppol (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
+       * List the documents received over Peppol or from KSeF (captures) with their drafts. Filterable by <code>status</code>, <code>matchedPartnerId</code> and <code>purchaseInvoiceId</code>; sortable by <code>createdAt</code> and <code>updatedAt</code>.
        */
       public CompletableFuture<NordletApiHttpResponse<DocumentsListCaptureResponse>> documentsList(
           DocumentsListCaptureRequest request, RequestOptions requestOptions) {
@@ -466,7 +466,7 @@ public class AsyncRawCaptureClient {
           }
 
           /**
-           * Creates the purchase invoice (or credit note, see <code>type</code>) from <code>lines</code>. Lines with the opposite sign go in <code>oppositeLines</code> and are saved as a second document of the opposite type for the same supplier: a purchase credit note against the new invoice, or a purchase invoice next to the new credit note. It is numbered <code>oppositeDocumentNumber</code>, by default the document number followed by &quot;-CR&quot; (credit note) or &quot;-INV&quot; (invoice).
+           * Creates the purchase invoice (or credit note, see <code>type</code>) from <code>lines</code>. Lines with the opposite sign go in <code>oppositeLines</code> and are saved as a second document of the opposite type for the same supplier: a purchase credit note against the new invoice, or a purchase invoice next to the new credit note. It is numbered <code>oppositeDocumentNumber</code>, by default the document number followed by &quot;-CR&quot; (credit note) or &quot;-INV&quot; (invoice). The purchase invoice made from a capture received from KSeF carries the KSeF number as its national e-invoice number.
            */
           public CompletableFuture<NordletApiHttpResponse<DocumentsConfirmCaptureResponse>> documentsConfirm(
               DocumentsConfirmCaptureRequest request) {
@@ -474,7 +474,7 @@ public class AsyncRawCaptureClient {
           }
 
           /**
-           * Creates the purchase invoice (or credit note, see <code>type</code>) from <code>lines</code>. Lines with the opposite sign go in <code>oppositeLines</code> and are saved as a second document of the opposite type for the same supplier: a purchase credit note against the new invoice, or a purchase invoice next to the new credit note. It is numbered <code>oppositeDocumentNumber</code>, by default the document number followed by &quot;-CR&quot; (credit note) or &quot;-INV&quot; (invoice).
+           * Creates the purchase invoice (or credit note, see <code>type</code>) from <code>lines</code>. Lines with the opposite sign go in <code>oppositeLines</code> and are saved as a second document of the opposite type for the same supplier: a purchase credit note against the new invoice, or a purchase invoice next to the new credit note. It is numbered <code>oppositeDocumentNumber</code>, by default the document number followed by &quot;-CR&quot; (credit note) or &quot;-INV&quot; (invoice). The purchase invoice made from a capture received from KSeF carries the KSeF number as its national e-invoice number.
            */
           public CompletableFuture<NordletApiHttpResponse<DocumentsConfirmCaptureResponse>> documentsConfirm(
               DocumentsConfirmCaptureRequest request, RequestOptions requestOptions) {

@@ -104,6 +104,8 @@ public final class ItemsUpdateCatalogRequest {
 
   private final Optional<Boolean> isReturnable;
 
+  private final Optional<Boolean> plAnnex15;
+
   private final Optional<Boolean> commentRequired;
 
   private final Optional<String> priceFrom;
@@ -154,8 +156,8 @@ public final class ItemsUpdateCatalogRequest {
       Optional<String> expenseAccountCode, Optional<String> manufacturer,
       Optional<String> grossMassKg, Optional<String> minQuantity, Optional<String> costPrice,
       Optional<Boolean> isFreePrice, Optional<String> externalId, Optional<Boolean> isReturnable,
-      Optional<Boolean> commentRequired, Optional<String> priceFrom, Optional<String> priceTo,
-      Optional<String> minPrice, Optional<String> discountPercent,
+      Optional<Boolean> plAnnex15, Optional<Boolean> commentRequired, Optional<String> priceFrom,
+      Optional<String> priceTo, Optional<String> minPrice, Optional<String> discountPercent,
       Optional<String> maxDiscountPercent, Optional<Long> loyaltyPoints,
       Optional<String> department, Optional<Long> ageRestriction, Optional<String> packageQuantity,
       Optional<String> taraCode, Optional<String> certificateNumber,
@@ -195,6 +197,7 @@ public final class ItemsUpdateCatalogRequest {
     this.isFreePrice = isFreePrice;
     this.externalId = externalId;
     this.isReturnable = isReturnable;
+    this.plAnnex15 = plAnnex15;
     this.commentRequired = commentRequired;
     this.priceFrom = priceFrom;
     this.priceTo = priceTo;
@@ -464,6 +467,14 @@ public final class ItemsUpdateCatalogRequest {
   @JsonProperty("isReturnable")
   public Optional<Boolean> getIsReturnable() {
     return isReturnable;
+  }
+
+  /**
+   * @return True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)
+   */
+  @JsonProperty("plAnnex15")
+  public Optional<Boolean> getPlAnnex15() {
+    return plAnnex15;
   }
 
   @JsonProperty("commentRequired")
@@ -964,12 +975,12 @@ public final class ItemsUpdateCatalogRequest {
   }
 
   private boolean equalTo(ItemsUpdateCatalogRequest other) {
-    return id.equals(other.id) && type.equals(other.type) && tracking.equals(other.tracking) && name.equals(other.name) && code.equals(other.code) && barcode.equals(other.barcode) && unit.equals(other.unit) && vatClassifierCode.equals(other.vatClassifierCode) && vatRatePercent.equals(other.vatRatePercent) && salePriceExclVat.equals(other.salePriceExclVat) && purchasePriceExclVat.equals(other.purchasePriceExclVat) && cnCode.equals(other.cnCode) && cpaCode.equals(other.cpaCode) && originCountry.equals(other.originCountry) && netMassKg.equals(other.netMassKg) && supplementaryUnit.equals(other.supplementaryUnit) && supplementaryQtyPerUnit.equals(other.supplementaryQtyPerUnit) && description.equals(other.description) && groupId.equals(other.groupId) && attributes.equals(other.attributes) && documentRef.equals(other.documentRef) && translations.equals(other.translations) && components.equals(other.components) && kindId.equals(other.kindId) && saleAccountCode.equals(other.saleAccountCode) && purchaseAccountCode.equals(other.purchaseAccountCode) && expenseAccountCode.equals(other.expenseAccountCode) && manufacturer.equals(other.manufacturer) && grossMassKg.equals(other.grossMassKg) && minQuantity.equals(other.minQuantity) && costPrice.equals(other.costPrice) && isFreePrice.equals(other.isFreePrice) && externalId.equals(other.externalId) && isReturnable.equals(other.isReturnable) && commentRequired.equals(other.commentRequired) && priceFrom.equals(other.priceFrom) && priceTo.equals(other.priceTo) && minPrice.equals(other.minPrice) && discountPercent.equals(other.discountPercent) && maxDiscountPercent.equals(other.maxDiscountPercent) && loyaltyPoints.equals(other.loyaltyPoints) && department.equals(other.department) && ageRestriction.equals(other.ageRestriction) && packageQuantity.equals(other.packageQuantity) && taraCode.equals(other.taraCode) && certificateNumber.equals(other.certificateNumber) && certificateDate.equals(other.certificateDate) && validFrom.equals(other.validFrom) && validTo.equals(other.validTo) && posFlags.equals(other.posFlags);
+    return id.equals(other.id) && type.equals(other.type) && tracking.equals(other.tracking) && name.equals(other.name) && code.equals(other.code) && barcode.equals(other.barcode) && unit.equals(other.unit) && vatClassifierCode.equals(other.vatClassifierCode) && vatRatePercent.equals(other.vatRatePercent) && salePriceExclVat.equals(other.salePriceExclVat) && purchasePriceExclVat.equals(other.purchasePriceExclVat) && cnCode.equals(other.cnCode) && cpaCode.equals(other.cpaCode) && originCountry.equals(other.originCountry) && netMassKg.equals(other.netMassKg) && supplementaryUnit.equals(other.supplementaryUnit) && supplementaryQtyPerUnit.equals(other.supplementaryQtyPerUnit) && description.equals(other.description) && groupId.equals(other.groupId) && attributes.equals(other.attributes) && documentRef.equals(other.documentRef) && translations.equals(other.translations) && components.equals(other.components) && kindId.equals(other.kindId) && saleAccountCode.equals(other.saleAccountCode) && purchaseAccountCode.equals(other.purchaseAccountCode) && expenseAccountCode.equals(other.expenseAccountCode) && manufacturer.equals(other.manufacturer) && grossMassKg.equals(other.grossMassKg) && minQuantity.equals(other.minQuantity) && costPrice.equals(other.costPrice) && isFreePrice.equals(other.isFreePrice) && externalId.equals(other.externalId) && isReturnable.equals(other.isReturnable) && plAnnex15.equals(other.plAnnex15) && commentRequired.equals(other.commentRequired) && priceFrom.equals(other.priceFrom) && priceTo.equals(other.priceTo) && minPrice.equals(other.minPrice) && discountPercent.equals(other.discountPercent) && maxDiscountPercent.equals(other.maxDiscountPercent) && loyaltyPoints.equals(other.loyaltyPoints) && department.equals(other.department) && ageRestriction.equals(other.ageRestriction) && packageQuantity.equals(other.packageQuantity) && taraCode.equals(other.taraCode) && certificateNumber.equals(other.certificateNumber) && certificateDate.equals(other.certificateDate) && validFrom.equals(other.validFrom) && validTo.equals(other.validTo) && posFlags.equals(other.posFlags);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.id, this.type, this.tracking, this.name, this.code, this.barcode, this.unit, this.vatClassifierCode, this.vatRatePercent, this.salePriceExclVat, this.purchasePriceExclVat, this.cnCode, this.cpaCode, this.originCountry, this.netMassKg, this.supplementaryUnit, this.supplementaryQtyPerUnit, this.description, this.groupId, this.attributes, this.documentRef, this.translations, this.components, this.kindId, this.saleAccountCode, this.purchaseAccountCode, this.expenseAccountCode, this.manufacturer, this.grossMassKg, this.minQuantity, this.costPrice, this.isFreePrice, this.externalId, this.isReturnable, this.commentRequired, this.priceFrom, this.priceTo, this.minPrice, this.discountPercent, this.maxDiscountPercent, this.loyaltyPoints, this.department, this.ageRestriction, this.packageQuantity, this.taraCode, this.certificateNumber, this.certificateDate, this.validFrom, this.validTo, this.posFlags);
+    return Objects.hash(this.id, this.type, this.tracking, this.name, this.code, this.barcode, this.unit, this.vatClassifierCode, this.vatRatePercent, this.salePriceExclVat, this.purchasePriceExclVat, this.cnCode, this.cpaCode, this.originCountry, this.netMassKg, this.supplementaryUnit, this.supplementaryQtyPerUnit, this.description, this.groupId, this.attributes, this.documentRef, this.translations, this.components, this.kindId, this.saleAccountCode, this.purchaseAccountCode, this.expenseAccountCode, this.manufacturer, this.grossMassKg, this.minQuantity, this.costPrice, this.isFreePrice, this.externalId, this.isReturnable, this.plAnnex15, this.commentRequired, this.priceFrom, this.priceTo, this.minPrice, this.discountPercent, this.maxDiscountPercent, this.loyaltyPoints, this.department, this.ageRestriction, this.packageQuantity, this.taraCode, this.certificateNumber, this.certificateDate, this.validFrom, this.validTo, this.posFlags);
   }
 
   @java.lang.Override
@@ -1185,6 +1196,13 @@ public final class ItemsUpdateCatalogRequest {
 
     _FinalStage isReturnable(Boolean isReturnable);
 
+    /**
+     * <p>True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)</p>
+     */
+    _FinalStage plAnnex15(Optional<Boolean> plAnnex15);
+
+    _FinalStage plAnnex15(Boolean plAnnex15);
+
     _FinalStage commentRequired(Optional<Boolean> commentRequired);
 
     _FinalStage commentRequired(Boolean commentRequired);
@@ -1318,6 +1336,8 @@ public final class ItemsUpdateCatalogRequest {
 
     private Optional<Boolean> commentRequired = Optional.empty();
 
+    private Optional<Boolean> plAnnex15 = Optional.empty();
+
     private Optional<Boolean> isReturnable = Optional.empty();
 
     private Optional<String> externalId = Optional.empty();
@@ -1426,6 +1446,7 @@ public final class ItemsUpdateCatalogRequest {
       isFreePrice(other.getIsFreePrice());
       externalId(other.getExternalId());
       isReturnable(other.getIsReturnable());
+      plAnnex15(other.getPlAnnex15());
       commentRequired(other.getCommentRequired());
       priceFrom(other.getPriceFrom());
       priceTo(other.getPriceTo());
@@ -1915,6 +1936,29 @@ public final class ItemsUpdateCatalogRequest {
     )
     public _FinalStage commentRequired(Optional<Boolean> commentRequired) {
       this.commentRequired = commentRequired;
+      return this;
+    }
+
+    /**
+     * <p>True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)</p>
+     * @return Reference to {@code this} so that method calls can be chained together.
+     */
+    @java.lang.Override
+    public _FinalStage plAnnex15(Boolean plAnnex15) {
+      this.plAnnex15 = Optional.ofNullable(plAnnex15);
+      return this;
+    }
+
+    /**
+     * <p>True for goods or services listed in Annex 15 to the Polish VAT Act; a sale invoice line of the item is marked P_12_Zal_15 in the KSeF FA(3) file and counts for the split payment mark (P_18A)</p>
+     */
+    @java.lang.Override
+    @JsonSetter(
+        value = "plAnnex15",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage plAnnex15(Optional<Boolean> plAnnex15) {
+      this.plAnnex15 = plAnnex15;
       return this;
     }
 
@@ -2820,7 +2864,7 @@ public final class ItemsUpdateCatalogRequest {
 
     @java.lang.Override
     public ItemsUpdateCatalogRequest build() {
-      return new ItemsUpdateCatalogRequest(id, type, tracking, name, code, barcode, unit, vatClassifierCode, vatRatePercent, salePriceExclVat, purchasePriceExclVat, cnCode, cpaCode, originCountry, netMassKg, supplementaryUnit, supplementaryQtyPerUnit, description, groupId, attributes, documentRef, translations, components, kindId, saleAccountCode, purchaseAccountCode, expenseAccountCode, manufacturer, grossMassKg, minQuantity, costPrice, isFreePrice, externalId, isReturnable, commentRequired, priceFrom, priceTo, minPrice, discountPercent, maxDiscountPercent, loyaltyPoints, department, ageRestriction, packageQuantity, taraCode, certificateNumber, certificateDate, validFrom, validTo, posFlags, additionalProperties);
+      return new ItemsUpdateCatalogRequest(id, type, tracking, name, code, barcode, unit, vatClassifierCode, vatRatePercent, salePriceExclVat, purchasePriceExclVat, cnCode, cpaCode, originCountry, netMassKg, supplementaryUnit, supplementaryQtyPerUnit, description, groupId, attributes, documentRef, translations, components, kindId, saleAccountCode, purchaseAccountCode, expenseAccountCode, manufacturer, grossMassKg, minQuantity, costPrice, isFreePrice, externalId, isReturnable, plAnnex15, commentRequired, priceFrom, priceTo, minPrice, discountPercent, maxDiscountPercent, loyaltyPoints, department, ageRestriction, packageQuantity, taraCode, certificateNumber, certificateDate, validFrom, validTo, posFlags, additionalProperties);
     }
 
     @java.lang.Override

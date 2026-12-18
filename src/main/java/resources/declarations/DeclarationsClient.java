@@ -108,6 +108,7 @@ import com.nordlet.api.resources.declarations.requests.PlJpkV7MGenerateDeclarati
 import com.nordlet.api.resources.declarations.requests.PlKsefReceiptDeclarationsRequest;
 import com.nordlet.api.resources.declarations.requests.PlKsefReceivedFetchDeclarationsRequest;
 import com.nordlet.api.resources.declarations.requests.PlKsefReceivedListDeclarationsRequest;
+import com.nordlet.api.resources.declarations.requests.PlKsefReceivedSyncDeclarationsRequest;
 import com.nordlet.api.resources.declarations.requests.PlPit11GenerateDeclarationsRequest;
 import com.nordlet.api.resources.declarations.requests.PlVatUeGenerateDeclarationsRequest;
 import com.nordlet.api.resources.declarations.requests.PlZusDraComputeDeclarationsRequest;
@@ -250,6 +251,7 @@ import com.nordlet.api.resources.declarations.types.PlJpkV7MGenerateDeclarations
 import com.nordlet.api.resources.declarations.types.PlKsefReceiptDeclarationsResponse;
 import com.nordlet.api.resources.declarations.types.PlKsefReceivedFetchDeclarationsResponse;
 import com.nordlet.api.resources.declarations.types.PlKsefReceivedListDeclarationsResponse;
+import com.nordlet.api.resources.declarations.types.PlKsefReceivedSyncDeclarationsResponse;
 import com.nordlet.api.resources.declarations.types.PlPit11GenerateDeclarationsResponse;
 import com.nordlet.api.resources.declarations.types.PlVatUeGenerateDeclarationsResponse;
 import com.nordlet.api.resources.declarations.types.PlZusDraComputeDeclarationsResponse;
@@ -826,7 +828,7 @@ public class DeclarationsClient {
   }
 
   /**
-   * Generate the Polish JPK_V7M(3) file (VAT declaration with evidence) for a month, per the MF schema in force since February 2026. Amounts must already be in PLN; rows are marked BFK until a KSeF integration supplies invoice numbers. Review the warnings before submitting via e-dokumenty.mf.gov.pl.
+   * Generate the Polish JPK_V7M(3) file (VAT declaration with evidence) for a month, per the MF schema in force since February 2026. Amounts must already be in PLN; a row carries the KSeF number stored on its invoice (NrKSeF) and is marked BFK when the invoice has none. Review the warnings before submitting via e-dokumenty.mf.gov.pl.
    */
   public PlJpkV7MGenerateDeclarationsResponse plJpkV7MGenerate(
       PlJpkV7MGenerateDeclarationsRequest request) {
@@ -834,7 +836,7 @@ public class DeclarationsClient {
   }
 
   /**
-   * Generate the Polish JPK_V7M(3) file (VAT declaration with evidence) for a month, per the MF schema in force since February 2026. Amounts must already be in PLN; rows are marked BFK until a KSeF integration supplies invoice numbers. Review the warnings before submitting via e-dokumenty.mf.gov.pl.
+   * Generate the Polish JPK_V7M(3) file (VAT declaration with evidence) for a month, per the MF schema in force since February 2026. Amounts must already be in PLN; a row carries the KSeF number stored on its invoice (NrKSeF) and is marked BFK when the invoice has none. Review the warnings before submitting via e-dokumenty.mf.gov.pl.
    */
   public PlJpkV7MGenerateDeclarationsResponse plJpkV7MGenerate(
       PlJpkV7MGenerateDeclarationsRequest request, RequestOptions requestOptions) {
@@ -903,6 +905,36 @@ public class DeclarationsClient {
   public PlKsefReceivedFetchDeclarationsResponse plKsefReceivedFetch(
       PlKsefReceivedFetchDeclarationsRequest request, RequestOptions requestOptions) {
     return this.rawClient.plKsefReceivedFetch(request, requestOptions).body();
+  }
+
+  /**
+   * Run one step of the download of the invoices KSeF holds for this company as the buyer: a finished export package is read and each invoice in it is stored as a capture (<code>capture/documents/list</code>, provider <code>ksef</code>) with its draft and the matched supplier, or its KSeF number is written onto the registered purchase invoice of the same supplier and document number; then the next export is started from where the last one ended. <code>state</code> is <code>started</code> or <code>pending</code> while KSeF builds the package (call again later) and <code>done</code> when a package was read. The same step runs on a schedule for every company whose KSeF settings use the direct transport. The first run starts at the moment it runs; <code>from</code> starts the download at an earlier moment, at most 100 days back. Emits <code>document_capture.ksef_received</code> for each stored invoice. Answers 422 when KSeF is not set up with the direct transport.
+   */
+  public PlKsefReceivedSyncDeclarationsResponse plKsefReceivedSync() {
+    return this.rawClient.plKsefReceivedSync().body();
+  }
+
+  /**
+   * Run one step of the download of the invoices KSeF holds for this company as the buyer: a finished export package is read and each invoice in it is stored as a capture (<code>capture/documents/list</code>, provider <code>ksef</code>) with its draft and the matched supplier, or its KSeF number is written onto the registered purchase invoice of the same supplier and document number; then the next export is started from where the last one ended. <code>state</code> is <code>started</code> or <code>pending</code> while KSeF builds the package (call again later) and <code>done</code> when a package was read. The same step runs on a schedule for every company whose KSeF settings use the direct transport. The first run starts at the moment it runs; <code>from</code> starts the download at an earlier moment, at most 100 days back. Emits <code>document_capture.ksef_received</code> for each stored invoice. Answers 422 when KSeF is not set up with the direct transport.
+   */
+  public PlKsefReceivedSyncDeclarationsResponse plKsefReceivedSync(RequestOptions requestOptions) {
+    return this.rawClient.plKsefReceivedSync(requestOptions).body();
+  }
+
+  /**
+   * Run one step of the download of the invoices KSeF holds for this company as the buyer: a finished export package is read and each invoice in it is stored as a capture (<code>capture/documents/list</code>, provider <code>ksef</code>) with its draft and the matched supplier, or its KSeF number is written onto the registered purchase invoice of the same supplier and document number; then the next export is started from where the last one ended. <code>state</code> is <code>started</code> or <code>pending</code> while KSeF builds the package (call again later) and <code>done</code> when a package was read. The same step runs on a schedule for every company whose KSeF settings use the direct transport. The first run starts at the moment it runs; <code>from</code> starts the download at an earlier moment, at most 100 days back. Emits <code>document_capture.ksef_received</code> for each stored invoice. Answers 422 when KSeF is not set up with the direct transport.
+   */
+  public PlKsefReceivedSyncDeclarationsResponse plKsefReceivedSync(
+      PlKsefReceivedSyncDeclarationsRequest request) {
+    return this.rawClient.plKsefReceivedSync(request).body();
+  }
+
+  /**
+   * Run one step of the download of the invoices KSeF holds for this company as the buyer: a finished export package is read and each invoice in it is stored as a capture (<code>capture/documents/list</code>, provider <code>ksef</code>) with its draft and the matched supplier, or its KSeF number is written onto the registered purchase invoice of the same supplier and document number; then the next export is started from where the last one ended. <code>state</code> is <code>started</code> or <code>pending</code> while KSeF builds the package (call again later) and <code>done</code> when a package was read. The same step runs on a schedule for every company whose KSeF settings use the direct transport. The first run starts at the moment it runs; <code>from</code> starts the download at an earlier moment, at most 100 days back. Emits <code>document_capture.ksef_received</code> for each stored invoice. Answers 422 when KSeF is not set up with the direct transport.
+   */
+  public PlKsefReceivedSyncDeclarationsResponse plKsefReceivedSync(
+      PlKsefReceivedSyncDeclarationsRequest request, RequestOptions requestOptions) {
+    return this.rawClient.plKsefReceivedSync(request, requestOptions).body();
   }
 
   /**

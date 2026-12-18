@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.nordlet.api.core.ObjectMappers;
+import com.nordlet.api.resources.sales.types.InvoicesCreateSalesRequestAdvanceOrder;
 import com.nordlet.api.resources.sales.types.InvoicesCreateSalesRequestDeliveryAddress;
 import com.nordlet.api.resources.sales.types.InvoicesCreateSalesRequestLinesItem;
 import com.nordlet.api.resources.sales.types.InvoicesCreateSalesRequestLocale;
@@ -100,6 +101,8 @@ public final class InvoicesCreateSalesRequest {
 
   private final Optional<InvoicesCreateSalesRequestDeliveryAddress> deliveryAddress;
 
+  private final Optional<InvoicesCreateSalesRequestAdvanceOrder> advanceOrder;
+
   private final List<InvoicesCreateSalesRequestLinesItem> lines;
 
   private final Map<String, Object> additionalProperties;
@@ -120,6 +123,7 @@ public final class InvoicesCreateSalesRequest {
       Optional<String> receivedByTitle, Optional<String> discountPercent,
       Optional<String> salesTaxPercent, Optional<String> salesTaxJurisdiction,
       Optional<InvoicesCreateSalesRequestDeliveryAddress> deliveryAddress,
+      Optional<InvoicesCreateSalesRequestAdvanceOrder> advanceOrder,
       List<InvoicesCreateSalesRequestLinesItem> lines, Map<String, Object> additionalProperties) {
     this.partnerId = partnerId;
     this.type = type;
@@ -154,6 +158,7 @@ public final class InvoicesCreateSalesRequest {
     this.salesTaxPercent = salesTaxPercent;
     this.salesTaxJurisdiction = salesTaxJurisdiction;
     this.deliveryAddress = deliveryAddress;
+    this.advanceOrder = advanceOrder;
     this.lines = lines;
     this.additionalProperties = additionalProperties;
   }
@@ -347,6 +352,14 @@ public final class InvoicesCreateSalesRequest {
     return deliveryAddress;
   }
 
+  /**
+   * @return The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).
+   */
+  @JsonProperty("advanceOrder")
+  public Optional<InvoicesCreateSalesRequestAdvanceOrder> getAdvanceOrder() {
+    return advanceOrder;
+  }
+
   @JsonProperty("lines")
   public List<InvoicesCreateSalesRequestLinesItem> getLines() {
     return lines;
@@ -364,12 +377,12 @@ public final class InvoicesCreateSalesRequest {
   }
 
   private boolean equalTo(InvoicesCreateSalesRequest other) {
-    return partnerId.equals(other.partnerId) && type.equals(other.type) && currency.equals(other.currency) && issueDate.equals(other.issueDate) && dueDate.equals(other.dueDate) && creditedInvoiceId.equals(other.creditedInvoiceId) && creditedInvoiceReference.equals(other.creditedInvoiceReference) && creditedInvoiceDate.equals(other.creditedInvoiceDate) && agreementId.equals(other.agreementId) && vatScheme.equals(other.vatScheme) && intrastatTransportMode.equals(other.intrastatTransportMode) && intrastatDeliveryTerms.equals(other.intrastatDeliveryTerms) && intrastatRegion.equals(other.intrastatRegion) && intrastatNatureOfTransaction.equals(other.intrastatNatureOfTransaction) && vatCountryCode.equals(other.vatCountryCode) && deemedSupplier.equals(other.deemedSupplier) && notes.equals(other.notes) && documentRef.equals(other.documentRef) && locale.equals(other.locale) && payLinkEnabled.equals(other.payLinkEnabled) && debtRemindersEnabled.equals(other.debtRemindersEnabled) && operationTypeId.equals(other.operationTypeId) && documentSeriesId.equals(other.documentSeriesId) && seriesLabel.equals(other.seriesLabel) && orderNumber.equals(other.orderNumber) && issuedByName.equals(other.issuedByName) && issuedByTitle.equals(other.issuedByTitle) && receivedByName.equals(other.receivedByName) && receivedByTitle.equals(other.receivedByTitle) && discountPercent.equals(other.discountPercent) && salesTaxPercent.equals(other.salesTaxPercent) && salesTaxJurisdiction.equals(other.salesTaxJurisdiction) && deliveryAddress.equals(other.deliveryAddress) && lines.equals(other.lines);
+    return partnerId.equals(other.partnerId) && type.equals(other.type) && currency.equals(other.currency) && issueDate.equals(other.issueDate) && dueDate.equals(other.dueDate) && creditedInvoiceId.equals(other.creditedInvoiceId) && creditedInvoiceReference.equals(other.creditedInvoiceReference) && creditedInvoiceDate.equals(other.creditedInvoiceDate) && agreementId.equals(other.agreementId) && vatScheme.equals(other.vatScheme) && intrastatTransportMode.equals(other.intrastatTransportMode) && intrastatDeliveryTerms.equals(other.intrastatDeliveryTerms) && intrastatRegion.equals(other.intrastatRegion) && intrastatNatureOfTransaction.equals(other.intrastatNatureOfTransaction) && vatCountryCode.equals(other.vatCountryCode) && deemedSupplier.equals(other.deemedSupplier) && notes.equals(other.notes) && documentRef.equals(other.documentRef) && locale.equals(other.locale) && payLinkEnabled.equals(other.payLinkEnabled) && debtRemindersEnabled.equals(other.debtRemindersEnabled) && operationTypeId.equals(other.operationTypeId) && documentSeriesId.equals(other.documentSeriesId) && seriesLabel.equals(other.seriesLabel) && orderNumber.equals(other.orderNumber) && issuedByName.equals(other.issuedByName) && issuedByTitle.equals(other.issuedByTitle) && receivedByName.equals(other.receivedByName) && receivedByTitle.equals(other.receivedByTitle) && discountPercent.equals(other.discountPercent) && salesTaxPercent.equals(other.salesTaxPercent) && salesTaxJurisdiction.equals(other.salesTaxJurisdiction) && deliveryAddress.equals(other.deliveryAddress) && advanceOrder.equals(other.advanceOrder) && lines.equals(other.lines);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.partnerId, this.type, this.currency, this.issueDate, this.dueDate, this.creditedInvoiceId, this.creditedInvoiceReference, this.creditedInvoiceDate, this.agreementId, this.vatScheme, this.intrastatTransportMode, this.intrastatDeliveryTerms, this.intrastatRegion, this.intrastatNatureOfTransaction, this.vatCountryCode, this.deemedSupplier, this.notes, this.documentRef, this.locale, this.payLinkEnabled, this.debtRemindersEnabled, this.operationTypeId, this.documentSeriesId, this.seriesLabel, this.orderNumber, this.issuedByName, this.issuedByTitle, this.receivedByName, this.receivedByTitle, this.discountPercent, this.salesTaxPercent, this.salesTaxJurisdiction, this.deliveryAddress, this.lines);
+    return Objects.hash(this.partnerId, this.type, this.currency, this.issueDate, this.dueDate, this.creditedInvoiceId, this.creditedInvoiceReference, this.creditedInvoiceDate, this.agreementId, this.vatScheme, this.intrastatTransportMode, this.intrastatDeliveryTerms, this.intrastatRegion, this.intrastatNatureOfTransaction, this.vatCountryCode, this.deemedSupplier, this.notes, this.documentRef, this.locale, this.payLinkEnabled, this.debtRemindersEnabled, this.operationTypeId, this.documentSeriesId, this.seriesLabel, this.orderNumber, this.issuedByName, this.issuedByTitle, this.receivedByName, this.receivedByTitle, this.discountPercent, this.salesTaxPercent, this.salesTaxJurisdiction, this.deliveryAddress, this.advanceOrder, this.lines);
   }
 
   @java.lang.Override
@@ -547,6 +560,13 @@ public final class InvoicesCreateSalesRequest {
 
     _FinalStage deliveryAddress(InvoicesCreateSalesRequestDeliveryAddress deliveryAddress);
 
+    /**
+     * <p>The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).</p>
+     */
+    _FinalStage advanceOrder(Optional<InvoicesCreateSalesRequestAdvanceOrder> advanceOrder);
+
+    _FinalStage advanceOrder(InvoicesCreateSalesRequestAdvanceOrder advanceOrder);
+
     _FinalStage lines(List<InvoicesCreateSalesRequestLinesItem> lines);
 
     _FinalStage addLines(InvoicesCreateSalesRequestLinesItem lines);
@@ -561,6 +581,8 @@ public final class InvoicesCreateSalesRequest {
     private String partnerId;
 
     private List<InvoicesCreateSalesRequestLinesItem> lines = new ArrayList<>();
+
+    private Optional<InvoicesCreateSalesRequestAdvanceOrder> advanceOrder = Optional.empty();
 
     private Optional<InvoicesCreateSalesRequestDeliveryAddress> deliveryAddress = Optional.empty();
 
@@ -667,6 +689,7 @@ public final class InvoicesCreateSalesRequest {
       salesTaxPercent(other.getSalesTaxPercent());
       salesTaxJurisdiction(other.getSalesTaxJurisdiction());
       deliveryAddress(other.getDeliveryAddress());
+      advanceOrder(other.getAdvanceOrder());
       lines(other.getLines());
       return this;
     }
@@ -702,6 +725,29 @@ public final class InvoicesCreateSalesRequest {
       if (lines != null) {
         this.lines.addAll(lines);
       }
+      return this;
+    }
+
+    /**
+     * <p>The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).</p>
+     * @return Reference to {@code this} so that method calls can be chained together.
+     */
+    @java.lang.Override
+    public _FinalStage advanceOrder(InvoicesCreateSalesRequestAdvanceOrder advanceOrder) {
+      this.advanceOrder = Optional.ofNullable(advanceOrder);
+      return this;
+    }
+
+    /**
+     * <p>The order or contract an advance invoice is paid for: each line with the name of the goods or services, its net value and VAT, and the VAT type or rate, in the currency of the advance invoice. The Polish KSeF FA(3) file of an advance invoice writes it as the Zamowienie element (VAT Act art. 106f ust. 1 pkt 4). Only on an advance invoice (422).</p>
+     */
+    @java.lang.Override
+    @JsonSetter(
+        value = "advanceOrder",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage advanceOrder(Optional<InvoicesCreateSalesRequestAdvanceOrder> advanceOrder) {
+      this.advanceOrder = advanceOrder;
       return this;
     }
 
@@ -1276,7 +1322,7 @@ public final class InvoicesCreateSalesRequest {
 
     @java.lang.Override
     public InvoicesCreateSalesRequest build() {
-      return new InvoicesCreateSalesRequest(partnerId, type, currency, issueDate, dueDate, creditedInvoiceId, creditedInvoiceReference, creditedInvoiceDate, agreementId, vatScheme, intrastatTransportMode, intrastatDeliveryTerms, intrastatRegion, intrastatNatureOfTransaction, vatCountryCode, deemedSupplier, notes, documentRef, locale, payLinkEnabled, debtRemindersEnabled, operationTypeId, documentSeriesId, seriesLabel, orderNumber, issuedByName, issuedByTitle, receivedByName, receivedByTitle, discountPercent, salesTaxPercent, salesTaxJurisdiction, deliveryAddress, lines, additionalProperties);
+      return new InvoicesCreateSalesRequest(partnerId, type, currency, issueDate, dueDate, creditedInvoiceId, creditedInvoiceReference, creditedInvoiceDate, agreementId, vatScheme, intrastatTransportMode, intrastatDeliveryTerms, intrastatRegion, intrastatNatureOfTransaction, vatCountryCode, deemedSupplier, notes, documentRef, locale, payLinkEnabled, debtRemindersEnabled, operationTypeId, documentSeriesId, seriesLabel, orderNumber, issuedByName, issuedByTitle, receivedByName, receivedByTitle, discountPercent, salesTaxPercent, salesTaxJurisdiction, deliveryAddress, advanceOrder, lines, additionalProperties);
     }
 
     @java.lang.Override
