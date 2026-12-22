@@ -880,14 +880,14 @@ public class AccountClient {
   }
 
   /**
-   * Convert <code>points</code> of the user's referral points into credit on their billing account at <code>rates.pointCents</code> per point, booked as an <code>adjustment</code> credit transaction; a billing account past its trial is set to active when the new balance allows. Refused with 422 when the user has fewer points than requested.
+   * Convert <code>points</code> of the user's referral points into credit on their billing account at <code>rates.pointCents</code> per point, booked as an <code>adjustment</code> credit transaction; the billing account is set to active when the new balance allows, also during its trial or free sandbox days, so usage is charged from the credit from then on. Refused with 422 when the user has fewer points than requested.
    */
   public ReferralConvertAccountResponse referralConvert(ReferralConvertAccountRequest request) {
     return this.rawClient.referralConvert(request).body();
   }
 
   /**
-   * Convert <code>points</code> of the user's referral points into credit on their billing account at <code>rates.pointCents</code> per point, booked as an <code>adjustment</code> credit transaction; a billing account past its trial is set to active when the new balance allows. Refused with 422 when the user has fewer points than requested.
+   * Convert <code>points</code> of the user's referral points into credit on their billing account at <code>rates.pointCents</code> per point, booked as an <code>adjustment</code> credit transaction; the billing account is set to active when the new balance allows, also during its trial or free sandbox days, so usage is charged from the credit from then on. Refused with 422 when the user has fewer points than requested.
    */
   public ReferralConvertAccountResponse referralConvert(ReferralConvertAccountRequest request,
       RequestOptions requestOptions) {
