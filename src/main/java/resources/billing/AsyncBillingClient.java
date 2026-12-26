@@ -179,14 +179,14 @@ public class AsyncBillingClient {
   }
 
   /**
-   * Start the free sandbox plan of the caller's <code>app</code> billing account: one sandbox company, free for 14 days from now, without a payment; calls made with an API key or through MCP answer 402 while the account has no credits. A free sandbox that is already running keeps its end date. After <code>trialEndsAt</code> the sandbox company answers 402 until a paid plan is chosen. Answers 409 on the <code>invoice</code> site, when a paid plan is already active, and when the free sandbox of this account has already ended.
+   * Start the free sandbox plan of the caller's <code>app</code> billing account: one sandbox company, free for 14 days from now (or more with an active promo code), without a payment, with 2.00 EUR of starter API and MCP credits (or the promo campaign's bonus credits). A free sandbox that is already running keeps its end date. After <code>trialEndsAt</code> the sandbox company answers 402 until a paid plan is chosen. Answers 409 on the <code>invoice</code> site, when a paid plan is already active, and when the free sandbox of this account has already ended.
    */
   public CompletableFuture<FreeSandboxStartBillingResponse> freeSandboxStart() {
     return this.rawClient.freeSandboxStart().thenApply(response -> response.body());
   }
 
   /**
-   * Start the free sandbox plan of the caller's <code>app</code> billing account: one sandbox company, free for 14 days from now, without a payment; calls made with an API key or through MCP answer 402 while the account has no credits. A free sandbox that is already running keeps its end date. After <code>trialEndsAt</code> the sandbox company answers 402 until a paid plan is chosen. Answers 409 on the <code>invoice</code> site, when a paid plan is already active, and when the free sandbox of this account has already ended.
+   * Start the free sandbox plan of the caller's <code>app</code> billing account: one sandbox company, free for 14 days from now (or more with an active promo code), without a payment, with 2.00 EUR of starter API and MCP credits (or the promo campaign's bonus credits). A free sandbox that is already running keeps its end date. After <code>trialEndsAt</code> the sandbox company answers 402 until a paid plan is chosen. Answers 409 on the <code>invoice</code> site, when a paid plan is already active, and when the free sandbox of this account has already ended.
    */
   public CompletableFuture<FreeSandboxStartBillingResponse> freeSandboxStart(
       RequestOptions requestOptions) {
@@ -194,7 +194,7 @@ public class AsyncBillingClient {
   }
 
   /**
-   * Start the free sandbox plan of the caller's <code>app</code> billing account: one sandbox company, free for 14 days from now, without a payment; calls made with an API key or through MCP answer 402 while the account has no credits. A free sandbox that is already running keeps its end date. After <code>trialEndsAt</code> the sandbox company answers 402 until a paid plan is chosen. Answers 409 on the <code>invoice</code> site, when a paid plan is already active, and when the free sandbox of this account has already ended.
+   * Start the free sandbox plan of the caller's <code>app</code> billing account: one sandbox company, free for 14 days from now (or more with an active promo code), without a payment, with 2.00 EUR of starter API and MCP credits (or the promo campaign's bonus credits). A free sandbox that is already running keeps its end date. After <code>trialEndsAt</code> the sandbox company answers 402 until a paid plan is chosen. Answers 409 on the <code>invoice</code> site, when a paid plan is already active, and when the free sandbox of this account has already ended.
    */
   public CompletableFuture<FreeSandboxStartBillingResponse> freeSandboxStart(
       FreeSandboxStartBillingRequest request) {
@@ -202,7 +202,7 @@ public class AsyncBillingClient {
   }
 
   /**
-   * Start the free sandbox plan of the caller's <code>app</code> billing account: one sandbox company, free for 14 days from now, without a payment; calls made with an API key or through MCP answer 402 while the account has no credits. A free sandbox that is already running keeps its end date. After <code>trialEndsAt</code> the sandbox company answers 402 until a paid plan is chosen. Answers 409 on the <code>invoice</code> site, when a paid plan is already active, and when the free sandbox of this account has already ended.
+   * Start the free sandbox plan of the caller's <code>app</code> billing account: one sandbox company, free for 14 days from now (or more with an active promo code), without a payment, with 2.00 EUR of starter API and MCP credits (or the promo campaign's bonus credits). A free sandbox that is already running keeps its end date. After <code>trialEndsAt</code> the sandbox company answers 402 until a paid plan is chosen. Answers 409 on the <code>invoice</code> site, when a paid plan is already active, and when the free sandbox of this account has already ended.
    */
   public CompletableFuture<FreeSandboxStartBillingResponse> freeSandboxStart(
       FreeSandboxStartBillingRequest request, RequestOptions requestOptions) {

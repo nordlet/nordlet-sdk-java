@@ -42,6 +42,7 @@ import com.nordlet.api.resources.account.requests.ConsentAcceptAccountRequest;
 import com.nordlet.api.resources.account.requests.DeleteAccountRequest;
 import com.nordlet.api.resources.account.requests.EmailChangeRequestAccountRequest;
 import com.nordlet.api.resources.account.requests.ExportAccountRequest;
+import com.nordlet.api.resources.account.requests.FeedbackSubmitAccountRequest;
 import com.nordlet.api.resources.account.requests.InvitesAcceptAccountRequest;
 import com.nordlet.api.resources.account.requests.InvitesCreateAccountRequest;
 import com.nordlet.api.resources.account.requests.InvitesGetAccountRequest;
@@ -59,6 +60,7 @@ import com.nordlet.api.resources.account.requests.MembersTransferOwnershipAccoun
 import com.nordlet.api.resources.account.requests.OauthAuthorizeApproveAccountRequest;
 import com.nordlet.api.resources.account.requests.OauthAuthorizeDenyAccountRequest;
 import com.nordlet.api.resources.account.requests.OauthAuthorizeDescribeAccountRequest;
+import com.nordlet.api.resources.account.requests.OauthProvidersAccountRequest;
 import com.nordlet.api.resources.account.requests.ProfileUpdateAccountRequest;
 import com.nordlet.api.resources.account.requests.ReferralConvertAccountRequest;
 import com.nordlet.api.resources.account.requests.ReferralGetAccountRequest;
@@ -93,6 +95,7 @@ import com.nordlet.api.resources.account.types.ConsentAcceptAccountResponse;
 import com.nordlet.api.resources.account.types.DeleteAccountResponse;
 import com.nordlet.api.resources.account.types.EmailChangeRequestAccountResponse;
 import com.nordlet.api.resources.account.types.ExportAccountResponse;
+import com.nordlet.api.resources.account.types.FeedbackSubmitAccountResponse;
 import com.nordlet.api.resources.account.types.InvitesAcceptAccountResponse;
 import com.nordlet.api.resources.account.types.InvitesCreateAccountResponse;
 import com.nordlet.api.resources.account.types.InvitesGetAccountResponse;
@@ -110,6 +113,7 @@ import com.nordlet.api.resources.account.types.MembersTransferOwnershipAccountRe
 import com.nordlet.api.resources.account.types.OauthAuthorizeApproveAccountResponse;
 import com.nordlet.api.resources.account.types.OauthAuthorizeDenyAccountResponse;
 import com.nordlet.api.resources.account.types.OauthAuthorizeDescribeAccountResponse;
+import com.nordlet.api.resources.account.types.OauthProvidersAccountResponse;
 import com.nordlet.api.resources.account.types.ProfileUpdateAccountResponse;
 import com.nordlet.api.resources.account.types.ReferralConvertAccountResponse;
 import com.nordlet.api.resources.account.types.ReferralGetAccountResponse;
@@ -145,7 +149,7 @@ public class RawAccountClient {
   }
 
   /**
-   * Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with <code>account/login-link/consume</code>. When an unused link was requested for the same address within the last minute, the call answers <code>sent</code> without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. <code>locale</code> sets the language of the e-mail and of the link; <code>app</code> set to <code>invoice</code> makes the link open the invoice app instead of the Nordlet app; <code>acceptTerms</code>, <code>acceptDpa</code> and <code>referralCode</code> are stored with the link and used when the address has no account yet.
+   * Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with <code>account/login-link/consume</code>. When an unused link was requested for the same address within the last minute, the call answers <code>sent</code> without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. <code>locale</code> sets the language of the e-mail and of the link; <code>app</code> set to <code>invoice</code> makes the link open the invoice app instead of the Nordlet app; <code>acceptTerms</code>, <code>acceptDpa</code>, <code>referralCode</code>, <code>promoCode</code>, <code>utmSource</code>, <code>utmMedium</code> and <code>utmCampaign</code> are stored with the link and used when the address has no account yet.
    */
   public NordletApiHttpResponse<LoginLinkRequestAccountResponse> loginLinkRequest(
       LoginLinkRequestAccountRequest request) {
@@ -153,7 +157,7 @@ public class RawAccountClient {
   }
 
   /**
-   * Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with <code>account/login-link/consume</code>. When an unused link was requested for the same address within the last minute, the call answers <code>sent</code> without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. <code>locale</code> sets the language of the e-mail and of the link; <code>app</code> set to <code>invoice</code> makes the link open the invoice app instead of the Nordlet app; <code>acceptTerms</code>, <code>acceptDpa</code> and <code>referralCode</code> are stored with the link and used when the address has no account yet.
+   * Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with <code>account/login-link/consume</code>. When an unused link was requested for the same address within the last minute, the call answers <code>sent</code> without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. <code>locale</code> sets the language of the e-mail and of the link; <code>app</code> set to <code>invoice</code> makes the link open the invoice app instead of the Nordlet app; <code>acceptTerms</code>, <code>acceptDpa</code>, <code>referralCode</code>, <code>promoCode</code>, <code>utmSource</code>, <code>utmMedium</code> and <code>utmCampaign</code> are stored with the link and used when the address has no account yet.
    */
   public NordletApiHttpResponse<LoginLinkRequestAccountResponse> loginLinkRequest(
       LoginLinkRequestAccountRequest request, RequestOptions requestOptions) {
@@ -3539,22 +3543,22 @@ public class RawAccountClient {
                                                                                       }
 
                                                                                       /**
-                                                                                       * Check an OAuth authorization request of an app that wants to connect to Nordlet (such as Claude) and return the name the app registered, the address the signed-in person is sent back to and the scopes asked for. Refused with 422 when the request is invalid: unknown app, redirect address not registered for it, no PKCE (S256), unknown scope or a resource other than the MCP server.
+                                                                                       * Record product feedback, bug reports or workflow friction from the signed-in user, an API client or an MCP assistant. Optionally names the <code>operation</code> where the issue happened; when a company is selected, its id is stored with the report.
                                                                                        */
-                                                                                      public NordletApiHttpResponse<OauthAuthorizeDescribeAccountResponse> oauthAuthorizeDescribe(
-                                                                                          OauthAuthorizeDescribeAccountRequest request) {
-                                                                                        return oauthAuthorizeDescribe(request,null);
+                                                                                      public NordletApiHttpResponse<FeedbackSubmitAccountResponse> feedbackSubmit(
+                                                                                          FeedbackSubmitAccountRequest request) {
+                                                                                        return feedbackSubmit(request,null);
                                                                                       }
 
                                                                                       /**
-                                                                                       * Check an OAuth authorization request of an app that wants to connect to Nordlet (such as Claude) and return the name the app registered, the address the signed-in person is sent back to and the scopes asked for. Refused with 422 when the request is invalid: unknown app, redirect address not registered for it, no PKCE (S256), unknown scope or a resource other than the MCP server.
+                                                                                       * Record product feedback, bug reports or workflow friction from the signed-in user, an API client or an MCP assistant. Optionally names the <code>operation</code> where the issue happened; when a company is selected, its id is stored with the report.
                                                                                        */
-                                                                                      public NordletApiHttpResponse<OauthAuthorizeDescribeAccountResponse> oauthAuthorizeDescribe(
-                                                                                          OauthAuthorizeDescribeAccountRequest request,
+                                                                                      public NordletApiHttpResponse<FeedbackSubmitAccountResponse> feedbackSubmit(
+                                                                                          FeedbackSubmitAccountRequest request,
                                                                                           RequestOptions requestOptions) {
                                                                                         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                                          .addPathSegments("v1/account/oauth/authorize/describe");if (requestOptions != null) {
+                                                                                          .addPathSegments("v1/account/feedback/submit");if (requestOptions != null) {
                                                                                             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                                               httpUrl.addQueryParameter(_key, _value);
                                                                                             } );
@@ -3584,7 +3588,7 @@ public class RawAccountClient {
                                                                                             ResponseBody responseBody = response.body();
                                                                                             String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                                             if (response.isSuccessful()) {
-                                                                                              return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, OauthAuthorizeDescribeAccountResponse.class), response);
+                                                                                              return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, FeedbackSubmitAccountResponse.class), response);
                                                                                             }
                                                                                             try {
                                                                                               switch (response.code()) {
@@ -3615,22 +3619,22 @@ public class RawAccountClient {
                                                                                         }
 
                                                                                         /**
-                                                                                         * Allow the app of an OAuth authorization request to act for the signed-in person and return the app's redirect address with a one-time authorization code (valid for 5 minutes). The app exchanges the code at <code>/oauth/token</code> for an access token that works like an API key of the person: in every company they are a member of, with the rights of their role there. The connection is listed among the person's API keys under the app's name and is revoked there. Refused with 422 like <code>account/oauth/authorize/describe</code>.
+                                                                                         * Check an OAuth authorization request of an app that wants to connect to Nordlet (such as Claude) and return the name the app registered, the address the signed-in person is sent back to and the scopes asked for. Refused with 422 when the request is invalid: unknown app, redirect address not registered for it, no PKCE (S256), unknown scope or a resource other than the MCP server.
                                                                                          */
-                                                                                        public NordletApiHttpResponse<OauthAuthorizeApproveAccountResponse> oauthAuthorizeApprove(
-                                                                                            OauthAuthorizeApproveAccountRequest request) {
-                                                                                          return oauthAuthorizeApprove(request,null);
+                                                                                        public NordletApiHttpResponse<OauthAuthorizeDescribeAccountResponse> oauthAuthorizeDescribe(
+                                                                                            OauthAuthorizeDescribeAccountRequest request) {
+                                                                                          return oauthAuthorizeDescribe(request,null);
                                                                                         }
 
                                                                                         /**
-                                                                                         * Allow the app of an OAuth authorization request to act for the signed-in person and return the app's redirect address with a one-time authorization code (valid for 5 minutes). The app exchanges the code at <code>/oauth/token</code> for an access token that works like an API key of the person: in every company they are a member of, with the rights of their role there. The connection is listed among the person's API keys under the app's name and is revoked there. Refused with 422 like <code>account/oauth/authorize/describe</code>.
+                                                                                         * Check an OAuth authorization request of an app that wants to connect to Nordlet (such as Claude) and return the name the app registered, the address the signed-in person is sent back to and the scopes asked for. Refused with 422 when the request is invalid: unknown app, redirect address not registered for it, no PKCE (S256), unknown scope or a resource other than the MCP server.
                                                                                          */
-                                                                                        public NordletApiHttpResponse<OauthAuthorizeApproveAccountResponse> oauthAuthorizeApprove(
-                                                                                            OauthAuthorizeApproveAccountRequest request,
+                                                                                        public NordletApiHttpResponse<OauthAuthorizeDescribeAccountResponse> oauthAuthorizeDescribe(
+                                                                                            OauthAuthorizeDescribeAccountRequest request,
                                                                                             RequestOptions requestOptions) {
                                                                                           HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                                            .addPathSegments("v1/account/oauth/authorize/approve");if (requestOptions != null) {
+                                                                                            .addPathSegments("v1/account/oauth/authorize/describe");if (requestOptions != null) {
                                                                                               requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                                                 httpUrl.addQueryParameter(_key, _value);
                                                                                               } );
@@ -3660,7 +3664,7 @@ public class RawAccountClient {
                                                                                               ResponseBody responseBody = response.body();
                                                                                               String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                                               if (response.isSuccessful()) {
-                                                                                                return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, OauthAuthorizeApproveAccountResponse.class), response);
+                                                                                                return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, OauthAuthorizeDescribeAccountResponse.class), response);
                                                                                               }
                                                                                               try {
                                                                                                 switch (response.code()) {
@@ -3691,22 +3695,22 @@ public class RawAccountClient {
                                                                                           }
 
                                                                                           /**
-                                                                                           * Refuse an OAuth authorization request and return the app's redirect address with the error <code>access_denied</code>. Refused with 422 like <code>account/oauth/authorize/describe</code>.
+                                                                                           * Allow the app of an OAuth authorization request to act for the signed-in person and return the app's redirect address with a one-time authorization code (valid for 5 minutes). The app exchanges the code at <code>/oauth/token</code> for an access token that works like an API key of the person: in every company they are a member of, with the rights of their role there. The connection is listed among the person's API keys under the app's name and is revoked there. Refused with 422 like <code>account/oauth/authorize/describe</code>.
                                                                                            */
-                                                                                          public NordletApiHttpResponse<OauthAuthorizeDenyAccountResponse> oauthAuthorizeDeny(
-                                                                                              OauthAuthorizeDenyAccountRequest request) {
-                                                                                            return oauthAuthorizeDeny(request,null);
+                                                                                          public NordletApiHttpResponse<OauthAuthorizeApproveAccountResponse> oauthAuthorizeApprove(
+                                                                                              OauthAuthorizeApproveAccountRequest request) {
+                                                                                            return oauthAuthorizeApprove(request,null);
                                                                                           }
 
                                                                                           /**
-                                                                                           * Refuse an OAuth authorization request and return the app's redirect address with the error <code>access_denied</code>. Refused with 422 like <code>account/oauth/authorize/describe</code>.
+                                                                                           * Allow the app of an OAuth authorization request to act for the signed-in person and return the app's redirect address with a one-time authorization code (valid for 5 minutes). The app exchanges the code at <code>/oauth/token</code> for an access token that works like an API key of the person: in every company they are a member of, with the rights of their role there. The connection is listed among the person's API keys under the app's name and is revoked there. Refused with 422 like <code>account/oauth/authorize/describe</code>.
                                                                                            */
-                                                                                          public NordletApiHttpResponse<OauthAuthorizeDenyAccountResponse> oauthAuthorizeDeny(
-                                                                                              OauthAuthorizeDenyAccountRequest request,
+                                                                                          public NordletApiHttpResponse<OauthAuthorizeApproveAccountResponse> oauthAuthorizeApprove(
+                                                                                              OauthAuthorizeApproveAccountRequest request,
                                                                                               RequestOptions requestOptions) {
                                                                                             HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                                              .addPathSegments("v1/account/oauth/authorize/deny");if (requestOptions != null) {
+                                                                                              .addPathSegments("v1/account/oauth/authorize/approve");if (requestOptions != null) {
                                                                                                 requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                                                   httpUrl.addQueryParameter(_key, _value);
                                                                                                 } );
@@ -3736,7 +3740,7 @@ public class RawAccountClient {
                                                                                                 ResponseBody responseBody = response.body();
                                                                                                 String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                                                 if (response.isSuccessful()) {
-                                                                                                  return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, OauthAuthorizeDenyAccountResponse.class), response);
+                                                                                                  return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, OauthAuthorizeApproveAccountResponse.class), response);
                                                                                                 }
                                                                                                 try {
                                                                                                   switch (response.code()) {
@@ -3767,38 +3771,22 @@ public class RawAccountClient {
                                                                                             }
 
                                                                                             /**
-                                                                                             * Return the signed-in user's two-factor authentication state: <code>enabled</code>, <code>required</code> (true for platform administrators, who cannot use platform administration without it), the number of unused recovery codes and, while a setup started with <code>two-factor/setup</code> is not finished, the key to add to an authenticator app as <code>setup</code>.
+                                                                                             * Refuse an OAuth authorization request and return the app's redirect address with the error <code>access_denied</code>. Refused with 422 like <code>account/oauth/authorize/describe</code>.
                                                                                              */
-                                                                                            public NordletApiHttpResponse<TwoFactorGetAccountResponse> twoFactorGet(
-                                                                                                ) {
-                                                                                              return twoFactorGet(TwoFactorGetAccountRequest.builder().build());
+                                                                                            public NordletApiHttpResponse<OauthAuthorizeDenyAccountResponse> oauthAuthorizeDeny(
+                                                                                                OauthAuthorizeDenyAccountRequest request) {
+                                                                                              return oauthAuthorizeDeny(request,null);
                                                                                             }
 
                                                                                             /**
-                                                                                             * Return the signed-in user's two-factor authentication state: <code>enabled</code>, <code>required</code> (true for platform administrators, who cannot use platform administration without it), the number of unused recovery codes and, while a setup started with <code>two-factor/setup</code> is not finished, the key to add to an authenticator app as <code>setup</code>.
+                                                                                             * Refuse an OAuth authorization request and return the app's redirect address with the error <code>access_denied</code>. Refused with 422 like <code>account/oauth/authorize/describe</code>.
                                                                                              */
-                                                                                            public NordletApiHttpResponse<TwoFactorGetAccountResponse> twoFactorGet(
-                                                                                                RequestOptions requestOptions) {
-                                                                                              return twoFactorGet(TwoFactorGetAccountRequest.builder().build(),requestOptions);
-                                                                                            }
-
-                                                                                            /**
-                                                                                             * Return the signed-in user's two-factor authentication state: <code>enabled</code>, <code>required</code> (true for platform administrators, who cannot use platform administration without it), the number of unused recovery codes and, while a setup started with <code>two-factor/setup</code> is not finished, the key to add to an authenticator app as <code>setup</code>.
-                                                                                             */
-                                                                                            public NordletApiHttpResponse<TwoFactorGetAccountResponse> twoFactorGet(
-                                                                                                TwoFactorGetAccountRequest request) {
-                                                                                              return twoFactorGet(request,null);
-                                                                                            }
-
-                                                                                            /**
-                                                                                             * Return the signed-in user's two-factor authentication state: <code>enabled</code>, <code>required</code> (true for platform administrators, who cannot use platform administration without it), the number of unused recovery codes and, while a setup started with <code>two-factor/setup</code> is not finished, the key to add to an authenticator app as <code>setup</code>.
-                                                                                             */
-                                                                                            public NordletApiHttpResponse<TwoFactorGetAccountResponse> twoFactorGet(
-                                                                                                TwoFactorGetAccountRequest request,
+                                                                                            public NordletApiHttpResponse<OauthAuthorizeDenyAccountResponse> oauthAuthorizeDeny(
+                                                                                                OauthAuthorizeDenyAccountRequest request,
                                                                                                 RequestOptions requestOptions) {
                                                                                               HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                                                .addPathSegments("v1/account/two-factor/get");if (requestOptions != null) {
+                                                                                                .addPathSegments("v1/account/oauth/authorize/deny");if (requestOptions != null) {
                                                                                                   requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                                                     httpUrl.addQueryParameter(_key, _value);
                                                                                                   } );
@@ -3828,7 +3816,7 @@ public class RawAccountClient {
                                                                                                   ResponseBody responseBody = response.body();
                                                                                                   String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                                                   if (response.isSuccessful()) {
-                                                                                                    return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TwoFactorGetAccountResponse.class), response);
+                                                                                                    return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, OauthAuthorizeDenyAccountResponse.class), response);
                                                                                                   }
                                                                                                   try {
                                                                                                     switch (response.code()) {
@@ -3859,38 +3847,38 @@ public class RawAccountClient {
                                                                                               }
 
                                                                                               /**
-                                                                                               * Start setting up two-factor authentication: create a new key for an authenticator app (time-based codes, RFC 6238: SHA-1, 6 digits, 30 seconds) and return it with its <code>otpauth://</code> address. Nothing changes at sign-in until <code>two-factor/enable</code> is called with a code from the app. Refused with 409 when two-factor authentication is already on.
+                                                                                               * Return which social sign-in providers (Google and GitHub) are configured on this server.
                                                                                                */
-                                                                                              public NordletApiHttpResponse<TwoFactorSetupAccountResponse> twoFactorSetup(
+                                                                                              public NordletApiHttpResponse<OauthProvidersAccountResponse> oauthProviders(
                                                                                                   ) {
-                                                                                                return twoFactorSetup(TwoFactorSetupAccountRequest.builder().build());
+                                                                                                return oauthProviders(OauthProvidersAccountRequest.builder().build());
                                                                                               }
 
                                                                                               /**
-                                                                                               * Start setting up two-factor authentication: create a new key for an authenticator app (time-based codes, RFC 6238: SHA-1, 6 digits, 30 seconds) and return it with its <code>otpauth://</code> address. Nothing changes at sign-in until <code>two-factor/enable</code> is called with a code from the app. Refused with 409 when two-factor authentication is already on.
+                                                                                               * Return which social sign-in providers (Google and GitHub) are configured on this server.
                                                                                                */
-                                                                                              public NordletApiHttpResponse<TwoFactorSetupAccountResponse> twoFactorSetup(
+                                                                                              public NordletApiHttpResponse<OauthProvidersAccountResponse> oauthProviders(
                                                                                                   RequestOptions requestOptions) {
-                                                                                                return twoFactorSetup(TwoFactorSetupAccountRequest.builder().build(),requestOptions);
+                                                                                                return oauthProviders(OauthProvidersAccountRequest.builder().build(),requestOptions);
                                                                                               }
 
                                                                                               /**
-                                                                                               * Start setting up two-factor authentication: create a new key for an authenticator app (time-based codes, RFC 6238: SHA-1, 6 digits, 30 seconds) and return it with its <code>otpauth://</code> address. Nothing changes at sign-in until <code>two-factor/enable</code> is called with a code from the app. Refused with 409 when two-factor authentication is already on.
+                                                                                               * Return which social sign-in providers (Google and GitHub) are configured on this server.
                                                                                                */
-                                                                                              public NordletApiHttpResponse<TwoFactorSetupAccountResponse> twoFactorSetup(
-                                                                                                  TwoFactorSetupAccountRequest request) {
-                                                                                                return twoFactorSetup(request,null);
+                                                                                              public NordletApiHttpResponse<OauthProvidersAccountResponse> oauthProviders(
+                                                                                                  OauthProvidersAccountRequest request) {
+                                                                                                return oauthProviders(request,null);
                                                                                               }
 
                                                                                               /**
-                                                                                               * Start setting up two-factor authentication: create a new key for an authenticator app (time-based codes, RFC 6238: SHA-1, 6 digits, 30 seconds) and return it with its <code>otpauth://</code> address. Nothing changes at sign-in until <code>two-factor/enable</code> is called with a code from the app. Refused with 409 when two-factor authentication is already on.
+                                                                                               * Return which social sign-in providers (Google and GitHub) are configured on this server.
                                                                                                */
-                                                                                              public NordletApiHttpResponse<TwoFactorSetupAccountResponse> twoFactorSetup(
-                                                                                                  TwoFactorSetupAccountRequest request,
+                                                                                              public NordletApiHttpResponse<OauthProvidersAccountResponse> oauthProviders(
+                                                                                                  OauthProvidersAccountRequest request,
                                                                                                   RequestOptions requestOptions) {
                                                                                                 HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                                                  .addPathSegments("v1/account/two-factor/setup");if (requestOptions != null) {
+                                                                                                  .addPathSegments("v1/account/oauth/providers");if (requestOptions != null) {
                                                                                                     requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                                                       httpUrl.addQueryParameter(_key, _value);
                                                                                                     } );
@@ -3920,7 +3908,7 @@ public class RawAccountClient {
                                                                                                     ResponseBody responseBody = response.body();
                                                                                                     String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                                                     if (response.isSuccessful()) {
-                                                                                                      return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TwoFactorSetupAccountResponse.class), response);
+                                                                                                      return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, OauthProvidersAccountResponse.class), response);
                                                                                                     }
                                                                                                     try {
                                                                                                       switch (response.code()) {
@@ -3951,22 +3939,38 @@ public class RawAccountClient {
                                                                                                 }
 
                                                                                                 /**
-                                                                                                 * Turn on two-factor authentication with a current code from the authenticator app set up by <code>two-factor/setup</code>. Returns 10 recovery codes, shown only this once; each one works once in place of a code. The user's other sessions are deleted. From then on a session created by a sign-in link can make no call other than <code>two-factor/verify</code> and <code>account/logout</code> until a code is entered. A wrong code answers 422; after 5 wrong codes the session is deleted (401).
+                                                                                                 * Return the signed-in user's two-factor authentication state: <code>enabled</code>, <code>required</code> (true for platform administrators, who cannot use platform administration without it), the number of unused recovery codes and, while a setup started with <code>two-factor/setup</code> is not finished, the key to add to an authenticator app as <code>setup</code>.
                                                                                                  */
-                                                                                                public NordletApiHttpResponse<TwoFactorEnableAccountResponse> twoFactorEnable(
-                                                                                                    TwoFactorEnableAccountRequest request) {
-                                                                                                  return twoFactorEnable(request,null);
+                                                                                                public NordletApiHttpResponse<TwoFactorGetAccountResponse> twoFactorGet(
+                                                                                                    ) {
+                                                                                                  return twoFactorGet(TwoFactorGetAccountRequest.builder().build());
                                                                                                 }
 
                                                                                                 /**
-                                                                                                 * Turn on two-factor authentication with a current code from the authenticator app set up by <code>two-factor/setup</code>. Returns 10 recovery codes, shown only this once; each one works once in place of a code. The user's other sessions are deleted. From then on a session created by a sign-in link can make no call other than <code>two-factor/verify</code> and <code>account/logout</code> until a code is entered. A wrong code answers 422; after 5 wrong codes the session is deleted (401).
+                                                                                                 * Return the signed-in user's two-factor authentication state: <code>enabled</code>, <code>required</code> (true for platform administrators, who cannot use platform administration without it), the number of unused recovery codes and, while a setup started with <code>two-factor/setup</code> is not finished, the key to add to an authenticator app as <code>setup</code>.
                                                                                                  */
-                                                                                                public NordletApiHttpResponse<TwoFactorEnableAccountResponse> twoFactorEnable(
-                                                                                                    TwoFactorEnableAccountRequest request,
+                                                                                                public NordletApiHttpResponse<TwoFactorGetAccountResponse> twoFactorGet(
+                                                                                                    RequestOptions requestOptions) {
+                                                                                                  return twoFactorGet(TwoFactorGetAccountRequest.builder().build(),requestOptions);
+                                                                                                }
+
+                                                                                                /**
+                                                                                                 * Return the signed-in user's two-factor authentication state: <code>enabled</code>, <code>required</code> (true for platform administrators, who cannot use platform administration without it), the number of unused recovery codes and, while a setup started with <code>two-factor/setup</code> is not finished, the key to add to an authenticator app as <code>setup</code>.
+                                                                                                 */
+                                                                                                public NordletApiHttpResponse<TwoFactorGetAccountResponse> twoFactorGet(
+                                                                                                    TwoFactorGetAccountRequest request) {
+                                                                                                  return twoFactorGet(request,null);
+                                                                                                }
+
+                                                                                                /**
+                                                                                                 * Return the signed-in user's two-factor authentication state: <code>enabled</code>, <code>required</code> (true for platform administrators, who cannot use platform administration without it), the number of unused recovery codes and, while a setup started with <code>two-factor/setup</code> is not finished, the key to add to an authenticator app as <code>setup</code>.
+                                                                                                 */
+                                                                                                public NordletApiHttpResponse<TwoFactorGetAccountResponse> twoFactorGet(
+                                                                                                    TwoFactorGetAccountRequest request,
                                                                                                     RequestOptions requestOptions) {
                                                                                                   HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                                                    .addPathSegments("v1/account/two-factor/enable");if (requestOptions != null) {
+                                                                                                    .addPathSegments("v1/account/two-factor/get");if (requestOptions != null) {
                                                                                                       requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                                                         httpUrl.addQueryParameter(_key, _value);
                                                                                                       } );
@@ -3996,7 +4000,7 @@ public class RawAccountClient {
                                                                                                       ResponseBody responseBody = response.body();
                                                                                                       String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                                                       if (response.isSuccessful()) {
-                                                                                                        return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TwoFactorEnableAccountResponse.class), response);
+                                                                                                        return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TwoFactorGetAccountResponse.class), response);
                                                                                                       }
                                                                                                       try {
                                                                                                         switch (response.code()) {
@@ -4027,22 +4031,38 @@ public class RawAccountClient {
                                                                                                   }
 
                                                                                                   /**
-                                                                                                   * Finish signing in when <code>account/login-link/consume</code> answered <code>twoFactorRequired</code>: send a current code from the authenticator app or an unused recovery code. A wrong code answers 422; after 5 wrong codes the session is deleted (401) and the user signs in again with a new link.
+                                                                                                   * Start setting up two-factor authentication: create a new key for an authenticator app (time-based codes, RFC 6238: SHA-1, 6 digits, 30 seconds) and return it with its <code>otpauth://</code> address. Nothing changes at sign-in until <code>two-factor/enable</code> is called with a code from the app. Refused with 409 when two-factor authentication is already on.
                                                                                                    */
-                                                                                                  public NordletApiHttpResponse<TwoFactorVerifyAccountResponse> twoFactorVerify(
-                                                                                                      TwoFactorVerifyAccountRequest request) {
-                                                                                                    return twoFactorVerify(request,null);
+                                                                                                  public NordletApiHttpResponse<TwoFactorSetupAccountResponse> twoFactorSetup(
+                                                                                                      ) {
+                                                                                                    return twoFactorSetup(TwoFactorSetupAccountRequest.builder().build());
                                                                                                   }
 
                                                                                                   /**
-                                                                                                   * Finish signing in when <code>account/login-link/consume</code> answered <code>twoFactorRequired</code>: send a current code from the authenticator app or an unused recovery code. A wrong code answers 422; after 5 wrong codes the session is deleted (401) and the user signs in again with a new link.
+                                                                                                   * Start setting up two-factor authentication: create a new key for an authenticator app (time-based codes, RFC 6238: SHA-1, 6 digits, 30 seconds) and return it with its <code>otpauth://</code> address. Nothing changes at sign-in until <code>two-factor/enable</code> is called with a code from the app. Refused with 409 when two-factor authentication is already on.
                                                                                                    */
-                                                                                                  public NordletApiHttpResponse<TwoFactorVerifyAccountResponse> twoFactorVerify(
-                                                                                                      TwoFactorVerifyAccountRequest request,
+                                                                                                  public NordletApiHttpResponse<TwoFactorSetupAccountResponse> twoFactorSetup(
+                                                                                                      RequestOptions requestOptions) {
+                                                                                                    return twoFactorSetup(TwoFactorSetupAccountRequest.builder().build(),requestOptions);
+                                                                                                  }
+
+                                                                                                  /**
+                                                                                                   * Start setting up two-factor authentication: create a new key for an authenticator app (time-based codes, RFC 6238: SHA-1, 6 digits, 30 seconds) and return it with its <code>otpauth://</code> address. Nothing changes at sign-in until <code>two-factor/enable</code> is called with a code from the app. Refused with 409 when two-factor authentication is already on.
+                                                                                                   */
+                                                                                                  public NordletApiHttpResponse<TwoFactorSetupAccountResponse> twoFactorSetup(
+                                                                                                      TwoFactorSetupAccountRequest request) {
+                                                                                                    return twoFactorSetup(request,null);
+                                                                                                  }
+
+                                                                                                  /**
+                                                                                                   * Start setting up two-factor authentication: create a new key for an authenticator app (time-based codes, RFC 6238: SHA-1, 6 digits, 30 seconds) and return it with its <code>otpauth://</code> address. Nothing changes at sign-in until <code>two-factor/enable</code> is called with a code from the app. Refused with 409 when two-factor authentication is already on.
+                                                                                                   */
+                                                                                                  public NordletApiHttpResponse<TwoFactorSetupAccountResponse> twoFactorSetup(
+                                                                                                      TwoFactorSetupAccountRequest request,
                                                                                                       RequestOptions requestOptions) {
                                                                                                     HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                                                      .addPathSegments("v1/account/two-factor/verify");if (requestOptions != null) {
+                                                                                                      .addPathSegments("v1/account/two-factor/setup");if (requestOptions != null) {
                                                                                                         requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                                                           httpUrl.addQueryParameter(_key, _value);
                                                                                                         } );
@@ -4072,7 +4092,7 @@ public class RawAccountClient {
                                                                                                         ResponseBody responseBody = response.body();
                                                                                                         String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                                                         if (response.isSuccessful()) {
-                                                                                                          return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TwoFactorVerifyAccountResponse.class), response);
+                                                                                                          return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TwoFactorSetupAccountResponse.class), response);
                                                                                                         }
                                                                                                         try {
                                                                                                           switch (response.code()) {
@@ -4103,22 +4123,22 @@ public class RawAccountClient {
                                                                                                     }
 
                                                                                                     /**
-                                                                                                     * Replace the recovery codes with 10 new ones, shown only this once, after a current code from the authenticator app. The earlier codes stop working.
+                                                                                                     * Turn on two-factor authentication with a current code from the authenticator app set up by <code>two-factor/setup</code>. Returns 10 recovery codes, shown only this once; each one works once in place of a code. The user's other sessions are deleted. From then on a session created by a sign-in link can make no call other than <code>two-factor/verify</code> and <code>account/logout</code> until a code is entered. A wrong code answers 422; after 5 wrong codes the session is deleted (401).
                                                                                                      */
-                                                                                                    public NordletApiHttpResponse<TwoFactorRecoveryCodesRegenerateAccountResponse> twoFactorRecoveryCodesRegenerate(
-                                                                                                        TwoFactorRecoveryCodesRegenerateAccountRequest request) {
-                                                                                                      return twoFactorRecoveryCodesRegenerate(request,null);
+                                                                                                    public NordletApiHttpResponse<TwoFactorEnableAccountResponse> twoFactorEnable(
+                                                                                                        TwoFactorEnableAccountRequest request) {
+                                                                                                      return twoFactorEnable(request,null);
                                                                                                     }
 
                                                                                                     /**
-                                                                                                     * Replace the recovery codes with 10 new ones, shown only this once, after a current code from the authenticator app. The earlier codes stop working.
+                                                                                                     * Turn on two-factor authentication with a current code from the authenticator app set up by <code>two-factor/setup</code>. Returns 10 recovery codes, shown only this once; each one works once in place of a code. The user's other sessions are deleted. From then on a session created by a sign-in link can make no call other than <code>two-factor/verify</code> and <code>account/logout</code> until a code is entered. A wrong code answers 422; after 5 wrong codes the session is deleted (401).
                                                                                                      */
-                                                                                                    public NordletApiHttpResponse<TwoFactorRecoveryCodesRegenerateAccountResponse> twoFactorRecoveryCodesRegenerate(
-                                                                                                        TwoFactorRecoveryCodesRegenerateAccountRequest request,
+                                                                                                    public NordletApiHttpResponse<TwoFactorEnableAccountResponse> twoFactorEnable(
+                                                                                                        TwoFactorEnableAccountRequest request,
                                                                                                         RequestOptions requestOptions) {
                                                                                                       HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                                                        .addPathSegments("v1/account/two-factor/recovery-codes/regenerate");if (requestOptions != null) {
+                                                                                                        .addPathSegments("v1/account/two-factor/enable");if (requestOptions != null) {
                                                                                                           requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                                                             httpUrl.addQueryParameter(_key, _value);
                                                                                                           } );
@@ -4148,7 +4168,7 @@ public class RawAccountClient {
                                                                                                           ResponseBody responseBody = response.body();
                                                                                                           String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                                                           if (response.isSuccessful()) {
-                                                                                                            return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TwoFactorRecoveryCodesRegenerateAccountResponse.class), response);
+                                                                                                            return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TwoFactorEnableAccountResponse.class), response);
                                                                                                           }
                                                                                                           try {
                                                                                                             switch (response.code()) {
@@ -4179,22 +4199,22 @@ public class RawAccountClient {
                                                                                                       }
 
                                                                                                       /**
-                                                                                                       * Turn off two-factor authentication after a current code from the authenticator app or an unused recovery code; the key and the recovery codes are deleted. Refused with 422 for a platform administrator, for whom it is required.
+                                                                                                       * Finish signing in when <code>account/login-link/consume</code> answered <code>twoFactorRequired</code>: send a current code from the authenticator app or an unused recovery code. A wrong code answers 422; after 5 wrong codes the session is deleted (401) and the user signs in again with a new link.
                                                                                                        */
-                                                                                                      public NordletApiHttpResponse<TwoFactorDisableAccountResponse> twoFactorDisable(
-                                                                                                          TwoFactorDisableAccountRequest request) {
-                                                                                                        return twoFactorDisable(request,null);
+                                                                                                      public NordletApiHttpResponse<TwoFactorVerifyAccountResponse> twoFactorVerify(
+                                                                                                          TwoFactorVerifyAccountRequest request) {
+                                                                                                        return twoFactorVerify(request,null);
                                                                                                       }
 
                                                                                                       /**
-                                                                                                       * Turn off two-factor authentication after a current code from the authenticator app or an unused recovery code; the key and the recovery codes are deleted. Refused with 422 for a platform administrator, for whom it is required.
+                                                                                                       * Finish signing in when <code>account/login-link/consume</code> answered <code>twoFactorRequired</code>: send a current code from the authenticator app or an unused recovery code. A wrong code answers 422; after 5 wrong codes the session is deleted (401) and the user signs in again with a new link.
                                                                                                        */
-                                                                                                      public NordletApiHttpResponse<TwoFactorDisableAccountResponse> twoFactorDisable(
-                                                                                                          TwoFactorDisableAccountRequest request,
+                                                                                                      public NordletApiHttpResponse<TwoFactorVerifyAccountResponse> twoFactorVerify(
+                                                                                                          TwoFactorVerifyAccountRequest request,
                                                                                                           RequestOptions requestOptions) {
                                                                                                         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                                                          .addPathSegments("v1/account/two-factor/disable");if (requestOptions != null) {
+                                                                                                          .addPathSegments("v1/account/two-factor/verify");if (requestOptions != null) {
                                                                                                             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                                                               httpUrl.addQueryParameter(_key, _value);
                                                                                                             } );
@@ -4224,7 +4244,7 @@ public class RawAccountClient {
                                                                                                             ResponseBody responseBody = response.body();
                                                                                                             String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                                                             if (response.isSuccessful()) {
-                                                                                                              return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TwoFactorDisableAccountResponse.class), response);
+                                                                                                              return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TwoFactorVerifyAccountResponse.class), response);
                                                                                                             }
                                                                                                             try {
                                                                                                               switch (response.code()) {
@@ -4253,4 +4273,156 @@ public class RawAccountClient {
                                                                                                             throw new NordletApiException("Network error executing HTTP request", e);
                                                                                                           }
                                                                                                         }
-                                                                                                      }
+
+                                                                                                        /**
+                                                                                                         * Replace the recovery codes with 10 new ones, shown only this once, after a current code from the authenticator app. The earlier codes stop working.
+                                                                                                         */
+                                                                                                        public NordletApiHttpResponse<TwoFactorRecoveryCodesRegenerateAccountResponse> twoFactorRecoveryCodesRegenerate(
+                                                                                                            TwoFactorRecoveryCodesRegenerateAccountRequest request) {
+                                                                                                          return twoFactorRecoveryCodesRegenerate(request,null);
+                                                                                                        }
+
+                                                                                                        /**
+                                                                                                         * Replace the recovery codes with 10 new ones, shown only this once, after a current code from the authenticator app. The earlier codes stop working.
+                                                                                                         */
+                                                                                                        public NordletApiHttpResponse<TwoFactorRecoveryCodesRegenerateAccountResponse> twoFactorRecoveryCodesRegenerate(
+                                                                                                            TwoFactorRecoveryCodesRegenerateAccountRequest request,
+                                                                                                            RequestOptions requestOptions) {
+                                                                                                          HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
+
+                                                                                                            .addPathSegments("v1/account/two-factor/recovery-codes/regenerate");if (requestOptions != null) {
+                                                                                                              requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                                                                                                                httpUrl.addQueryParameter(_key, _value);
+                                                                                                              } );
+                                                                                                            }
+                                                                                                            RequestBody body;
+                                                                                                            try {
+                                                                                                              body = RequestBody.create(ObjectMappers.JSON_MAPPER.writeValueAsBytes(request), MediaTypes.APPLICATION_JSON);
+                                                                                                            }
+                                                                                                            catch(JsonProcessingException e) {
+                                                                                                              throw new NordletApiException("Failed to serialize request", e);
+                                                                                                            }
+                                                                                                            Request okhttpRequest = new Request.Builder()
+                                                                                                              .url(httpUrl.build())
+                                                                                                              .method("POST", body)
+                                                                                                              .headers(Headers.of(clientOptions.headers(requestOptions)))
+                                                                                                              .addHeader("Content-Type", "application/json")
+                                                                                                              .addHeader("Accept", "application/json")
+                                                                                                              .build();
+                                                                                                            OkHttpClient client = clientOptions.httpClient();
+                                                                                                            if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+                                                                                                              client = clientOptions.httpClientWithTimeout(requestOptions);
+                                                                                                            }
+                                                                                                            if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+                                                                                                              okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
+                                                                                                            }
+                                                                                                            try (Response response = client.newCall(okhttpRequest).execute()) {
+                                                                                                              ResponseBody responseBody = response.body();
+                                                                                                              String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                                                                                                              if (response.isSuccessful()) {
+                                                                                                                return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TwoFactorRecoveryCodesRegenerateAccountResponse.class), response);
+                                                                                                              }
+                                                                                                              try {
+                                                                                                                switch (response.code()) {
+                                                                                                                  case 400:throw new BadRequestError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                  case 401:throw new UnauthorizedError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                  case 402:throw new PaymentRequiredError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                  case 403:throw new ForbiddenError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                  case 404:throw new NotFoundError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                  case 409:throw new ConflictError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                  case 413:throw new ContentTooLargeError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                  case 422:throw new UnprocessableEntityError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                  case 429:throw new TooManyRequestsError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                  case 500:throw new InternalServerError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                }
+                                                                                                              }
+                                                                                                              catch (JsonProcessingException ignored) {
+                                                                                                                // unable to map error response, throwing generic error
+                                                                                                              }
+                                                                                                              Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                                                                                                              throw new NordletApiApiException("Error with status code " + response.code(), response.code(), errorBody, response);
+                                                                                                            }
+                                                                                                            catch (JsonProcessingException e) {
+                                                                                                              throw new NordletApiException("Failed to deserialize response: " + e.getMessage(), e);
+                                                                                                            }
+                                                                                                            catch (IOException e) {
+                                                                                                              throw new NordletApiException("Network error executing HTTP request", e);
+                                                                                                            }
+                                                                                                          }
+
+                                                                                                          /**
+                                                                                                           * Turn off two-factor authentication after a current code from the authenticator app or an unused recovery code; the key and the recovery codes are deleted. Refused with 422 for a platform administrator, for whom it is required.
+                                                                                                           */
+                                                                                                          public NordletApiHttpResponse<TwoFactorDisableAccountResponse> twoFactorDisable(
+                                                                                                              TwoFactorDisableAccountRequest request) {
+                                                                                                            return twoFactorDisable(request,null);
+                                                                                                          }
+
+                                                                                                          /**
+                                                                                                           * Turn off two-factor authentication after a current code from the authenticator app or an unused recovery code; the key and the recovery codes are deleted. Refused with 422 for a platform administrator, for whom it is required.
+                                                                                                           */
+                                                                                                          public NordletApiHttpResponse<TwoFactorDisableAccountResponse> twoFactorDisable(
+                                                                                                              TwoFactorDisableAccountRequest request,
+                                                                                                              RequestOptions requestOptions) {
+                                                                                                            HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
+
+                                                                                                              .addPathSegments("v1/account/two-factor/disable");if (requestOptions != null) {
+                                                                                                                requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                                                                                                                  httpUrl.addQueryParameter(_key, _value);
+                                                                                                                } );
+                                                                                                              }
+                                                                                                              RequestBody body;
+                                                                                                              try {
+                                                                                                                body = RequestBody.create(ObjectMappers.JSON_MAPPER.writeValueAsBytes(request), MediaTypes.APPLICATION_JSON);
+                                                                                                              }
+                                                                                                              catch(JsonProcessingException e) {
+                                                                                                                throw new NordletApiException("Failed to serialize request", e);
+                                                                                                              }
+                                                                                                              Request okhttpRequest = new Request.Builder()
+                                                                                                                .url(httpUrl.build())
+                                                                                                                .method("POST", body)
+                                                                                                                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                                                                                                                .addHeader("Content-Type", "application/json")
+                                                                                                                .addHeader("Accept", "application/json")
+                                                                                                                .build();
+                                                                                                              OkHttpClient client = clientOptions.httpClient();
+                                                                                                              if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+                                                                                                                client = clientOptions.httpClientWithTimeout(requestOptions);
+                                                                                                              }
+                                                                                                              if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+                                                                                                                okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
+                                                                                                              }
+                                                                                                              try (Response response = client.newCall(okhttpRequest).execute()) {
+                                                                                                                ResponseBody responseBody = response.body();
+                                                                                                                String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                                                                                                                if (response.isSuccessful()) {
+                                                                                                                  return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TwoFactorDisableAccountResponse.class), response);
+                                                                                                                }
+                                                                                                                try {
+                                                                                                                  switch (response.code()) {
+                                                                                                                    case 400:throw new BadRequestError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                    case 401:throw new UnauthorizedError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                    case 402:throw new PaymentRequiredError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                    case 403:throw new ForbiddenError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                    case 404:throw new NotFoundError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                    case 409:throw new ConflictError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                    case 413:throw new ContentTooLargeError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                    case 422:throw new UnprocessableEntityError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                    case 429:throw new TooManyRequestsError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                    case 500:throw new InternalServerError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                                                  }
+                                                                                                                }
+                                                                                                                catch (JsonProcessingException ignored) {
+                                                                                                                  // unable to map error response, throwing generic error
+                                                                                                                }
+                                                                                                                Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                                                                                                                throw new NordletApiApiException("Error with status code " + response.code(), response.code(), errorBody, response);
+                                                                                                              }
+                                                                                                              catch (JsonProcessingException e) {
+                                                                                                                throw new NordletApiException("Failed to deserialize response: " + e.getMessage(), e);
+                                                                                                              }
+                                                                                                              catch (IOException e) {
+                                                                                                                throw new NordletApiException("Network error executing HTTP request", e);
+                                                                                                              }
+                                                                                                            }
+                                                                                                          }

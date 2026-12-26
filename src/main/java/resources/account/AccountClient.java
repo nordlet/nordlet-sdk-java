@@ -25,6 +25,7 @@ import com.nordlet.api.resources.account.requests.ConsentAcceptAccountRequest;
 import com.nordlet.api.resources.account.requests.DeleteAccountRequest;
 import com.nordlet.api.resources.account.requests.EmailChangeRequestAccountRequest;
 import com.nordlet.api.resources.account.requests.ExportAccountRequest;
+import com.nordlet.api.resources.account.requests.FeedbackSubmitAccountRequest;
 import com.nordlet.api.resources.account.requests.InvitesAcceptAccountRequest;
 import com.nordlet.api.resources.account.requests.InvitesCreateAccountRequest;
 import com.nordlet.api.resources.account.requests.InvitesGetAccountRequest;
@@ -42,6 +43,7 @@ import com.nordlet.api.resources.account.requests.MembersTransferOwnershipAccoun
 import com.nordlet.api.resources.account.requests.OauthAuthorizeApproveAccountRequest;
 import com.nordlet.api.resources.account.requests.OauthAuthorizeDenyAccountRequest;
 import com.nordlet.api.resources.account.requests.OauthAuthorizeDescribeAccountRequest;
+import com.nordlet.api.resources.account.requests.OauthProvidersAccountRequest;
 import com.nordlet.api.resources.account.requests.ProfileUpdateAccountRequest;
 import com.nordlet.api.resources.account.requests.ReferralConvertAccountRequest;
 import com.nordlet.api.resources.account.requests.ReferralGetAccountRequest;
@@ -76,6 +78,7 @@ import com.nordlet.api.resources.account.types.ConsentAcceptAccountResponse;
 import com.nordlet.api.resources.account.types.DeleteAccountResponse;
 import com.nordlet.api.resources.account.types.EmailChangeRequestAccountResponse;
 import com.nordlet.api.resources.account.types.ExportAccountResponse;
+import com.nordlet.api.resources.account.types.FeedbackSubmitAccountResponse;
 import com.nordlet.api.resources.account.types.InvitesAcceptAccountResponse;
 import com.nordlet.api.resources.account.types.InvitesCreateAccountResponse;
 import com.nordlet.api.resources.account.types.InvitesGetAccountResponse;
@@ -93,6 +96,7 @@ import com.nordlet.api.resources.account.types.MembersTransferOwnershipAccountRe
 import com.nordlet.api.resources.account.types.OauthAuthorizeApproveAccountResponse;
 import com.nordlet.api.resources.account.types.OauthAuthorizeDenyAccountResponse;
 import com.nordlet.api.resources.account.types.OauthAuthorizeDescribeAccountResponse;
+import com.nordlet.api.resources.account.types.OauthProvidersAccountResponse;
 import com.nordlet.api.resources.account.types.ProfileUpdateAccountResponse;
 import com.nordlet.api.resources.account.types.ReferralConvertAccountResponse;
 import com.nordlet.api.resources.account.types.ReferralGetAccountResponse;
@@ -127,14 +131,14 @@ public class AccountClient {
   }
 
   /**
-   * Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with <code>account/login-link/consume</code>. When an unused link was requested for the same address within the last minute, the call answers <code>sent</code> without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. <code>locale</code> sets the language of the e-mail and of the link; <code>app</code> set to <code>invoice</code> makes the link open the invoice app instead of the Nordlet app; <code>acceptTerms</code>, <code>acceptDpa</code> and <code>referralCode</code> are stored with the link and used when the address has no account yet.
+   * Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with <code>account/login-link/consume</code>. When an unused link was requested for the same address within the last minute, the call answers <code>sent</code> without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. <code>locale</code> sets the language of the e-mail and of the link; <code>app</code> set to <code>invoice</code> makes the link open the invoice app instead of the Nordlet app; <code>acceptTerms</code>, <code>acceptDpa</code>, <code>referralCode</code>, <code>promoCode</code>, <code>utmSource</code>, <code>utmMedium</code> and <code>utmCampaign</code> are stored with the link and used when the address has no account yet.
    */
   public LoginLinkRequestAccountResponse loginLinkRequest(LoginLinkRequestAccountRequest request) {
     return this.rawClient.loginLinkRequest(request).body();
   }
 
   /**
-   * Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with <code>account/login-link/consume</code>. When an unused link was requested for the same address within the last minute, the call answers <code>sent</code> without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. <code>locale</code> sets the language of the e-mail and of the link; <code>app</code> set to <code>invoice</code> makes the link open the invoice app instead of the Nordlet app; <code>acceptTerms</code>, <code>acceptDpa</code> and <code>referralCode</code> are stored with the link and used when the address has no account yet.
+   * Create a sign-in link for the e-mail address and send it; the link is valid for 15 minutes and is consumed with <code>account/login-link/consume</code>. When an unused link was requested for the same address within the last minute, the call answers <code>sent</code> without sending another; after five links for the address within an hour it answers 429; otherwise the earlier unused sign-in links for the address stop working. <code>locale</code> sets the language of the e-mail and of the link; <code>app</code> set to <code>invoice</code> makes the link open the invoice app instead of the Nordlet app; <code>acceptTerms</code>, <code>acceptDpa</code>, <code>referralCode</code>, <code>promoCode</code>, <code>utmSource</code>, <code>utmMedium</code> and <code>utmCampaign</code> are stored with the link and used when the address has no account yet.
    */
   public LoginLinkRequestAccountResponse loginLinkRequest(LoginLinkRequestAccountRequest request,
       RequestOptions requestOptions) {
@@ -955,6 +959,21 @@ public class AccountClient {
   }
 
   /**
+   * Record product feedback, bug reports or workflow friction from the signed-in user, an API client or an MCP assistant. Optionally names the <code>operation</code> where the issue happened; when a company is selected, its id is stored with the report.
+   */
+  public FeedbackSubmitAccountResponse feedbackSubmit(FeedbackSubmitAccountRequest request) {
+    return this.rawClient.feedbackSubmit(request).body();
+  }
+
+  /**
+   * Record product feedback, bug reports or workflow friction from the signed-in user, an API client or an MCP assistant. Optionally names the <code>operation</code> where the issue happened; when a company is selected, its id is stored with the report.
+   */
+  public FeedbackSubmitAccountResponse feedbackSubmit(FeedbackSubmitAccountRequest request,
+      RequestOptions requestOptions) {
+    return this.rawClient.feedbackSubmit(request, requestOptions).body();
+  }
+
+  /**
    * Check an OAuth authorization request of an app that wants to connect to Nordlet (such as Claude) and return the name the app registered, the address the signed-in person is sent back to and the scopes asked for. Refused with 422 when the request is invalid: unknown app, redirect address not registered for it, no PKCE (S256), unknown scope or a resource other than the MCP server.
    */
   public OauthAuthorizeDescribeAccountResponse oauthAuthorizeDescribe(
@@ -1000,6 +1019,35 @@ public class AccountClient {
   public OauthAuthorizeDenyAccountResponse oauthAuthorizeDeny(
       OauthAuthorizeDenyAccountRequest request, RequestOptions requestOptions) {
     return this.rawClient.oauthAuthorizeDeny(request, requestOptions).body();
+  }
+
+  /**
+   * Return which social sign-in providers (Google and GitHub) are configured on this server.
+   */
+  public OauthProvidersAccountResponse oauthProviders() {
+    return this.rawClient.oauthProviders().body();
+  }
+
+  /**
+   * Return which social sign-in providers (Google and GitHub) are configured on this server.
+   */
+  public OauthProvidersAccountResponse oauthProviders(RequestOptions requestOptions) {
+    return this.rawClient.oauthProviders(requestOptions).body();
+  }
+
+  /**
+   * Return which social sign-in providers (Google and GitHub) are configured on this server.
+   */
+  public OauthProvidersAccountResponse oauthProviders(OauthProvidersAccountRequest request) {
+    return this.rawClient.oauthProviders(request).body();
+  }
+
+  /**
+   * Return which social sign-in providers (Google and GitHub) are configured on this server.
+   */
+  public OauthProvidersAccountResponse oauthProviders(OauthProvidersAccountRequest request,
+      RequestOptions requestOptions) {
+    return this.rawClient.oauthProviders(request, requestOptions).body();
   }
 
   /**

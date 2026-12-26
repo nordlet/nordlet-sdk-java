@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.nordlet.api.core.ObjectMappers;
+import com.nordlet.api.resources.billing.types.FlatRateCreateBillingRequestInterval;
 import com.nordlet.api.resources.billing.types.FlatRateCreateBillingRequestLocale;
 import com.nordlet.api.resources.billing.types.FlatRateCreateBillingRequestPlan;
 import java.lang.Object;
@@ -31,15 +32,19 @@ public final class FlatRateCreateBillingRequest {
 
   private final Optional<FlatRateCreateBillingRequestPlan> plan;
 
+  private final Optional<FlatRateCreateBillingRequestInterval> interval;
+
   private final Optional<String> convertCompanyId;
 
   private final Map<String, Object> additionalProperties;
 
   private FlatRateCreateBillingRequest(Optional<FlatRateCreateBillingRequestLocale> locale,
-      Optional<FlatRateCreateBillingRequestPlan> plan, Optional<String> convertCompanyId,
+      Optional<FlatRateCreateBillingRequestPlan> plan,
+      Optional<FlatRateCreateBillingRequestInterval> interval, Optional<String> convertCompanyId,
       Map<String, Object> additionalProperties) {
     this.locale = locale;
     this.plan = plan;
+    this.interval = interval;
     this.convertCompanyId = convertCompanyId;
     this.additionalProperties = additionalProperties;
   }
@@ -52,6 +57,11 @@ public final class FlatRateCreateBillingRequest {
   @JsonProperty("plan")
   public Optional<FlatRateCreateBillingRequestPlan> getPlan() {
     return plan;
+  }
+
+  @JsonProperty("interval")
+  public Optional<FlatRateCreateBillingRequestInterval> getInterval() {
+    return interval;
   }
 
   @JsonProperty("convertCompanyId")
@@ -71,12 +81,12 @@ public final class FlatRateCreateBillingRequest {
   }
 
   private boolean equalTo(FlatRateCreateBillingRequest other) {
-    return locale.equals(other.locale) && plan.equals(other.plan) && convertCompanyId.equals(other.convertCompanyId);
+    return locale.equals(other.locale) && plan.equals(other.plan) && interval.equals(other.interval) && convertCompanyId.equals(other.convertCompanyId);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.locale, this.plan, this.convertCompanyId);
+    return Objects.hash(this.locale, this.plan, this.interval, this.convertCompanyId);
   }
 
   @java.lang.Override
@@ -96,6 +106,8 @@ public final class FlatRateCreateBillingRequest {
 
     private Optional<FlatRateCreateBillingRequestPlan> plan = Optional.empty();
 
+    private Optional<FlatRateCreateBillingRequestInterval> interval = Optional.empty();
+
     private Optional<String> convertCompanyId = Optional.empty();
 
     @JsonAnySetter
@@ -107,6 +119,7 @@ public final class FlatRateCreateBillingRequest {
     public Builder from(FlatRateCreateBillingRequest other) {
       locale(other.getLocale());
       plan(other.getPlan());
+      interval(other.getInterval());
       convertCompanyId(other.getConvertCompanyId());
       return this;
     }
@@ -140,6 +153,20 @@ public final class FlatRateCreateBillingRequest {
     }
 
     @JsonSetter(
+        value = "interval",
+        nulls = Nulls.SKIP
+    )
+    public Builder interval(Optional<FlatRateCreateBillingRequestInterval> interval) {
+      this.interval = interval;
+      return this;
+    }
+
+    public Builder interval(FlatRateCreateBillingRequestInterval interval) {
+      this.interval = Optional.ofNullable(interval);
+      return this;
+    }
+
+    @JsonSetter(
         value = "convertCompanyId",
         nulls = Nulls.SKIP
     )
@@ -154,7 +181,7 @@ public final class FlatRateCreateBillingRequest {
     }
 
     public FlatRateCreateBillingRequest build() {
-      return new FlatRateCreateBillingRequest(locale, plan, convertCompanyId, additionalProperties);
+      return new FlatRateCreateBillingRequest(locale, plan, interval, convertCompanyId, additionalProperties);
     }
 
     public Builder additionalProperty(String key, Object value) {

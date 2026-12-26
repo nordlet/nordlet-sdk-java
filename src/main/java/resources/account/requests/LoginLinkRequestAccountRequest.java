@@ -39,19 +39,32 @@ public final class LoginLinkRequestAccountRequest {
 
   private final Optional<String> referralCode;
 
+  private final Optional<String> promoCode;
+
+  private final Optional<String> utmSource;
+
+  private final Optional<String> utmMedium;
+
+  private final Optional<String> utmCampaign;
+
   private final Optional<LoginLinkRequestAccountRequestApp> app;
 
   private final Map<String, Object> additionalProperties;
 
   private LoginLinkRequestAccountRequest(String email,
       Optional<LoginLinkRequestAccountRequestLocale> locale, Optional<Boolean> acceptTerms,
-      Optional<Boolean> acceptDpa, Optional<String> referralCode,
+      Optional<Boolean> acceptDpa, Optional<String> referralCode, Optional<String> promoCode,
+      Optional<String> utmSource, Optional<String> utmMedium, Optional<String> utmCampaign,
       Optional<LoginLinkRequestAccountRequestApp> app, Map<String, Object> additionalProperties) {
     this.email = email;
     this.locale = locale;
     this.acceptTerms = acceptTerms;
     this.acceptDpa = acceptDpa;
     this.referralCode = referralCode;
+    this.promoCode = promoCode;
+    this.utmSource = utmSource;
+    this.utmMedium = utmMedium;
+    this.utmCampaign = utmCampaign;
     this.app = app;
     this.additionalProperties = additionalProperties;
   }
@@ -81,6 +94,26 @@ public final class LoginLinkRequestAccountRequest {
     return referralCode;
   }
 
+  @JsonProperty("promoCode")
+  public Optional<String> getPromoCode() {
+    return promoCode;
+  }
+
+  @JsonProperty("utmSource")
+  public Optional<String> getUtmSource() {
+    return utmSource;
+  }
+
+  @JsonProperty("utmMedium")
+  public Optional<String> getUtmMedium() {
+    return utmMedium;
+  }
+
+  @JsonProperty("utmCampaign")
+  public Optional<String> getUtmCampaign() {
+    return utmCampaign;
+  }
+
   @JsonProperty("app")
   public Optional<LoginLinkRequestAccountRequestApp> getApp() {
     return app;
@@ -98,12 +131,12 @@ public final class LoginLinkRequestAccountRequest {
   }
 
   private boolean equalTo(LoginLinkRequestAccountRequest other) {
-    return email.equals(other.email) && locale.equals(other.locale) && acceptTerms.equals(other.acceptTerms) && acceptDpa.equals(other.acceptDpa) && referralCode.equals(other.referralCode) && app.equals(other.app);
+    return email.equals(other.email) && locale.equals(other.locale) && acceptTerms.equals(other.acceptTerms) && acceptDpa.equals(other.acceptDpa) && referralCode.equals(other.referralCode) && promoCode.equals(other.promoCode) && utmSource.equals(other.utmSource) && utmMedium.equals(other.utmMedium) && utmCampaign.equals(other.utmCampaign) && app.equals(other.app);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.email, this.locale, this.acceptTerms, this.acceptDpa, this.referralCode, this.app);
+    return Objects.hash(this.email, this.locale, this.acceptTerms, this.acceptDpa, this.referralCode, this.promoCode, this.utmSource, this.utmMedium, this.utmCampaign, this.app);
   }
 
   @java.lang.Override
@@ -144,6 +177,22 @@ public final class LoginLinkRequestAccountRequest {
 
     _FinalStage referralCode(String referralCode);
 
+    _FinalStage promoCode(Optional<String> promoCode);
+
+    _FinalStage promoCode(String promoCode);
+
+    _FinalStage utmSource(Optional<String> utmSource);
+
+    _FinalStage utmSource(String utmSource);
+
+    _FinalStage utmMedium(Optional<String> utmMedium);
+
+    _FinalStage utmMedium(String utmMedium);
+
+    _FinalStage utmCampaign(Optional<String> utmCampaign);
+
+    _FinalStage utmCampaign(String utmCampaign);
+
     _FinalStage app(Optional<LoginLinkRequestAccountRequestApp> app);
 
     _FinalStage app(LoginLinkRequestAccountRequestApp app);
@@ -156,6 +205,14 @@ public final class LoginLinkRequestAccountRequest {
     private String email;
 
     private Optional<LoginLinkRequestAccountRequestApp> app = Optional.empty();
+
+    private Optional<String> utmCampaign = Optional.empty();
+
+    private Optional<String> utmMedium = Optional.empty();
+
+    private Optional<String> utmSource = Optional.empty();
+
+    private Optional<String> promoCode = Optional.empty();
 
     private Optional<String> referralCode = Optional.empty();
 
@@ -178,6 +235,10 @@ public final class LoginLinkRequestAccountRequest {
       acceptTerms(other.getAcceptTerms());
       acceptDpa(other.getAcceptDpa());
       referralCode(other.getReferralCode());
+      promoCode(other.getPromoCode());
+      utmSource(other.getUtmSource());
+      utmMedium(other.getUtmMedium());
+      utmCampaign(other.getUtmCampaign());
       app(other.getApp());
       return this;
     }
@@ -202,6 +263,70 @@ public final class LoginLinkRequestAccountRequest {
     )
     public _FinalStage app(Optional<LoginLinkRequestAccountRequestApp> app) {
       this.app = app;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage utmCampaign(String utmCampaign) {
+      this.utmCampaign = Optional.ofNullable(utmCampaign);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "utmCampaign",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage utmCampaign(Optional<String> utmCampaign) {
+      this.utmCampaign = utmCampaign;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage utmMedium(String utmMedium) {
+      this.utmMedium = Optional.ofNullable(utmMedium);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "utmMedium",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage utmMedium(Optional<String> utmMedium) {
+      this.utmMedium = utmMedium;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage utmSource(String utmSource) {
+      this.utmSource = Optional.ofNullable(utmSource);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "utmSource",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage utmSource(Optional<String> utmSource) {
+      this.utmSource = utmSource;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage promoCode(String promoCode) {
+      this.promoCode = Optional.ofNullable(promoCode);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "promoCode",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage promoCode(Optional<String> promoCode) {
+      this.promoCode = promoCode;
       return this;
     }
 
@@ -271,7 +396,7 @@ public final class LoginLinkRequestAccountRequest {
 
     @java.lang.Override
     public LoginLinkRequestAccountRequest build() {
-      return new LoginLinkRequestAccountRequest(email, locale, acceptTerms, acceptDpa, referralCode, app, additionalProperties);
+      return new LoginLinkRequestAccountRequest(email, locale, acceptTerms, acceptDpa, referralCode, promoCode, utmSource, utmMedium, utmCampaign, app, additionalProperties);
     }
 
     @java.lang.Override
