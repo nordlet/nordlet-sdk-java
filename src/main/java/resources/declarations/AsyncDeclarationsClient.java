@@ -65,6 +65,9 @@ import com.nordlet.api.resources.declarations.requests.GbVatObligationsListDecla
 import com.nordlet.api.resources.declarations.requests.GbVatPaymentsListDeclarationsRequest;
 import com.nordlet.api.resources.declarations.requests.GbVatPenaltiesGetDeclarationsRequest;
 import com.nordlet.api.resources.declarations.requests.GbVatReturnsGetDeclarationsRequest;
+import com.nordlet.api.resources.declarations.requests.HuKivaPreviewDeclarationsRequest;
+import com.nordlet.api.resources.declarations.requests.HuTerminationCalculateDeclarationsRequest;
+import com.nordlet.api.resources.declarations.requests.HuTerminationCertificatesDeclarationsRequest;
 import com.nordlet.api.resources.declarations.requests.IeB1GenerateDeclarationsRequest;
 import com.nordlet.api.resources.declarations.requests.IeCt1GenerateDeclarationsRequest;
 import com.nordlet.api.resources.declarations.requests.IeRtdGenerateDeclarationsRequest;
@@ -208,6 +211,9 @@ import com.nordlet.api.resources.declarations.types.GbVatLiabilitiesListDeclarat
 import com.nordlet.api.resources.declarations.types.GbVatObligationsListDeclarationsResponse;
 import com.nordlet.api.resources.declarations.types.GbVatPaymentsListDeclarationsResponse;
 import com.nordlet.api.resources.declarations.types.GbVatReturnsGetDeclarationsResponse;
+import com.nordlet.api.resources.declarations.types.HuKivaPreviewDeclarationsResponse;
+import com.nordlet.api.resources.declarations.types.HuTerminationCalculateDeclarationsResponse;
+import com.nordlet.api.resources.declarations.types.HuTerminationCertificatesDeclarationsResponse;
 import com.nordlet.api.resources.declarations.types.IeB1GenerateDeclarationsResponse;
 import com.nordlet.api.resources.declarations.types.IeCt1GenerateDeclarationsResponse;
 import com.nordlet.api.resources.declarations.types.IeRtdGenerateDeclarationsResponse;
@@ -1602,6 +1608,54 @@ public class AsyncDeclarationsClient {
   public CompletableFuture<EsVerifactuDeclaracionResponsableDeclarationsResponse> esVerifactuDeclaracionResponsable(
       EsVerifactuDeclaracionResponsableDeclarationsRequest request, RequestOptions requestOptions) {
     return this.rawClient.esVerifactuDeclaracionResponsable(request, requestOptions).thenApply(response -> response.body());
+  }
+
+  /**
+   * Calculates a Hungarian termination payroll settlement (Mt. 69-70. §, 77. §, 115-125. §, 136. § (3), 148-151. §): splits worked days and release-from-work-duties periods (felmentési idő) across calendar months and scheduled base-salary changes (e.g. a 1 January raise during a December-to-January notice period), adds the 6-month wage-supplement daily average, pro-rates unused annual leave for every open year and values it at the exit távolléti díj, computes statutory severance when applicable, and returns both a full tax preview on <code>payDate</code> (SZJA, TB, szocho or KIVA) and ready-to-pass <code>gross</code> + period-tagged <code>additions</code> (<code>periodFrom</code>/<code>periodTo</code>) for <code>payroll/runs/create</code> so the monthly 2608/2708 filing automatically splits 2608M-08 and 2608M-09-02 across insurance periods.
+   */
+  public CompletableFuture<HuTerminationCalculateDeclarationsResponse> huTerminationCalculate(
+      HuTerminationCalculateDeclarationsRequest request) {
+    return this.rawClient.huTerminationCalculate(request).thenApply(response -> response.body());
+  }
+
+  /**
+   * Calculates a Hungarian termination payroll settlement (Mt. 69-70. §, 77. §, 115-125. §, 136. § (3), 148-151. §): splits worked days and release-from-work-duties periods (felmentési idő) across calendar months and scheduled base-salary changes (e.g. a 1 January raise during a December-to-January notice period), adds the 6-month wage-supplement daily average, pro-rates unused annual leave for every open year and values it at the exit távolléti díj, computes statutory severance when applicable, and returns both a full tax preview on <code>payDate</code> (SZJA, TB, szocho or KIVA) and ready-to-pass <code>gross</code> + period-tagged <code>additions</code> (<code>periodFrom</code>/<code>periodTo</code>) for <code>payroll/runs/create</code> so the monthly 2608/2708 filing automatically splits 2608M-08 and 2608M-09-02 across insurance periods.
+   */
+  public CompletableFuture<HuTerminationCalculateDeclarationsResponse> huTerminationCalculate(
+      HuTerminationCalculateDeclarationsRequest request, RequestOptions requestOptions) {
+    return this.rawClient.huTerminationCalculate(request, requestOptions).thenApply(response -> response.body());
+  }
+
+  /**
+   * Builds the Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs and leave balances: the unified Foglalkoztatási igazolás (Flt. 36/A. §, including the prior four calendar quarters TB contribution base), NAV Adatlap (Szja tv. 46. § (5)), Szabadság elszámolás (Mt. 115-125. §), period-separated Járulékigazolás (Tbj.), and Letiltási / tartozásmentességi igazolás (Vht. 78. §). Pass <code>includeHtml: true</code> to also receive a print-ready UTF-8 HTML document.
+   */
+  public CompletableFuture<HuTerminationCertificatesDeclarationsResponse> huTerminationCertificates(
+      HuTerminationCertificatesDeclarationsRequest request) {
+    return this.rawClient.huTerminationCertificates(request).thenApply(response -> response.body());
+  }
+
+  /**
+   * Builds the Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs and leave balances: the unified Foglalkoztatási igazolás (Flt. 36/A. §, including the prior four calendar quarters TB contribution base), NAV Adatlap (Szja tv. 46. § (5)), Szabadság elszámolás (Mt. 115-125. §), period-separated Járulékigazolás (Tbj.), and Letiltási / tartozásmentességi igazolás (Vht. 78. §). Pass <code>includeHtml: true</code> to also receive a print-ready UTF-8 HTML document.
+   */
+  public CompletableFuture<HuTerminationCertificatesDeclarationsResponse> huTerminationCertificates(
+      HuTerminationCertificatesDeclarationsRequest request, RequestOptions requestOptions) {
+    return this.rawClient.huTerminationCertificates(request, requestOptions).thenApply(response -> response.body());
+  }
+
+  /**
+   * Previews Hungarian KIVA (kisvállalati adó, Katv., 10% rate) figures for either a quarterly advance (<code>YYYY-Q1</code>..<code>YYYY-Q4</code>) or an annual settlement (<code>YYYY</code>) before generating the <code>26KIVA</code> ÁNYK XML via <code>declarations/calendar/submit</code>.
+   */
+  public CompletableFuture<HuKivaPreviewDeclarationsResponse> huKivaPreview(
+      HuKivaPreviewDeclarationsRequest request) {
+    return this.rawClient.huKivaPreview(request).thenApply(response -> response.body());
+  }
+
+  /**
+   * Previews Hungarian KIVA (kisvállalati adó, Katv., 10% rate) figures for either a quarterly advance (<code>YYYY-Q1</code>..<code>YYYY-Q4</code>) or an annual settlement (<code>YYYY</code>) before generating the <code>26KIVA</code> ÁNYK XML via <code>declarations/calendar/submit</code>.
+   */
+  public CompletableFuture<HuKivaPreviewDeclarationsResponse> huKivaPreview(
+      HuKivaPreviewDeclarationsRequest request, RequestOptions requestOptions) {
+    return this.rawClient.huKivaPreview(request, requestOptions).thenApply(response -> response.body());
   }
 
   /**

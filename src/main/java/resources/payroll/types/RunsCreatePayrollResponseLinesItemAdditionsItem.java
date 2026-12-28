@@ -36,16 +36,23 @@ public final class RunsCreatePayrollResponseLinesItemAdditionsItem {
 
   private final Optional<String> hours;
 
+  private final Optional<String> periodFrom;
+
+  private final Optional<String> periodTo;
+
   private final Map<String, Object> additionalProperties;
 
   private RunsCreatePayrollResponseLinesItemAdditionsItem(String name, String amount,
       boolean taxable, Optional<String> paymentType, Optional<String> hours,
+      Optional<String> periodFrom, Optional<String> periodTo,
       Map<String, Object> additionalProperties) {
     this.name = name;
     this.amount = amount;
     this.taxable = taxable;
     this.paymentType = paymentType;
     this.hours = hours;
+    this.periodFrom = periodFrom;
+    this.periodTo = periodTo;
     this.additionalProperties = additionalProperties;
   }
 
@@ -74,6 +81,16 @@ public final class RunsCreatePayrollResponseLinesItemAdditionsItem {
     return hours;
   }
 
+  @JsonProperty("periodFrom")
+  public Optional<String> getPeriodFrom() {
+    return periodFrom;
+  }
+
+  @JsonProperty("periodTo")
+  public Optional<String> getPeriodTo() {
+    return periodTo;
+  }
+
   @java.lang.Override
   public boolean equals(Object other) {
     if (this == other) return true;
@@ -86,12 +103,12 @@ public final class RunsCreatePayrollResponseLinesItemAdditionsItem {
   }
 
   private boolean equalTo(RunsCreatePayrollResponseLinesItemAdditionsItem other) {
-    return name.equals(other.name) && amount.equals(other.amount) && taxable == other.taxable && paymentType.equals(other.paymentType) && hours.equals(other.hours);
+    return name.equals(other.name) && amount.equals(other.amount) && taxable == other.taxable && paymentType.equals(other.paymentType) && hours.equals(other.hours) && periodFrom.equals(other.periodFrom) && periodTo.equals(other.periodTo);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.name, this.amount, this.taxable, this.paymentType, this.hours);
+    return Objects.hash(this.name, this.amount, this.taxable, this.paymentType, this.hours, this.periodFrom, this.periodTo);
   }
 
   @java.lang.Override
@@ -131,6 +148,14 @@ public final class RunsCreatePayrollResponseLinesItemAdditionsItem {
     _FinalStage hours(Optional<String> hours);
 
     _FinalStage hours(String hours);
+
+    _FinalStage periodFrom(Optional<String> periodFrom);
+
+    _FinalStage periodFrom(String periodFrom);
+
+    _FinalStage periodTo(Optional<String> periodTo);
+
+    _FinalStage periodTo(String periodTo);
   }
 
   @JsonIgnoreProperties(
@@ -142,6 +167,10 @@ public final class RunsCreatePayrollResponseLinesItemAdditionsItem {
     private String amount;
 
     private boolean taxable;
+
+    private Optional<String> periodTo = Optional.empty();
+
+    private Optional<String> periodFrom = Optional.empty();
 
     private Optional<String> hours = Optional.empty();
 
@@ -160,6 +189,8 @@ public final class RunsCreatePayrollResponseLinesItemAdditionsItem {
       taxable(other.getTaxable());
       paymentType(other.getPaymentType());
       hours(other.getHours());
+      periodFrom(other.getPeriodFrom());
+      periodTo(other.getPeriodTo());
       return this;
     }
 
@@ -181,6 +212,38 @@ public final class RunsCreatePayrollResponseLinesItemAdditionsItem {
     @JsonSetter("taxable")
     public _FinalStage taxable(boolean taxable) {
       this.taxable = taxable;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage periodTo(String periodTo) {
+      this.periodTo = Optional.ofNullable(periodTo);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "periodTo",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage periodTo(Optional<String> periodTo) {
+      this.periodTo = periodTo;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage periodFrom(String periodFrom) {
+      this.periodFrom = Optional.ofNullable(periodFrom);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "periodFrom",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage periodFrom(Optional<String> periodFrom) {
+      this.periodFrom = periodFrom;
       return this;
     }
 
@@ -218,7 +281,7 @@ public final class RunsCreatePayrollResponseLinesItemAdditionsItem {
 
     @java.lang.Override
     public RunsCreatePayrollResponseLinesItemAdditionsItem build() {
-      return new RunsCreatePayrollResponseLinesItemAdditionsItem(name, amount, taxable, paymentType, hours, additionalProperties);
+      return new RunsCreatePayrollResponseLinesItemAdditionsItem(name, amount, taxable, paymentType, hours, periodFrom, periodTo, additionalProperties);
     }
 
     @java.lang.Override

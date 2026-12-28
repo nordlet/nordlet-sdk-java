@@ -25010,6 +25010,345 @@ client.declarations().esVerifactuDeclaracionResponsable(
 </dl>
 </details>
 
+<details><summary><code>client.declarations.huTerminationCalculate(request) -> HuTerminationCalculateDeclarationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Calculates a Hungarian termination payroll settlement (Mt. 69-70. §, 77. §, 115-125. §, 136. § (3), 148-151. §): splits worked days and release-from-work-duties periods (felmentési idő) across calendar months and scheduled base-salary changes (e.g. a 1 January raise during a December-to-January notice period), adds the 6-month wage-supplement daily average, pro-rates unused annual leave for every open year and values it at the exit távolléti díj, computes statutory severance when applicable, and returns both a full tax preview on `payDate` (SZJA, TB, szocho or KIVA) and ready-to-pass `gross` + period-tagged `additions` (`periodFrom`/`periodTo`) for `payroll/runs/create` so the monthly 2608/2708 filing automatically splits 2608M-08 and 2608M-09-02 across insurance periods.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.declarations().huTerminationCalculate(
+    HuTerminationCalculateDeclarationsRequest
+        .builder()
+        .employeeId("employeeId")
+        .terminationDate("2026-07-01")
+        .payDate("2026-07-01")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**employeeId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**terminationType:** `Optional<HuTerminationCalculateDeclarationsRequestTerminationType>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**terminationDate:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**payDate:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**noticeDate:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**releaseFrom:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**salaryChanges:** `Optional<List<HuTerminationCalculateDeclarationsRequestSalaryChangesItem>>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**childrenUnder16:** `Optional<Long>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**disabledChildren:** `Optional<Long>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**severanceMonths:** `Optional<Long>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includeWorkedPeriod:** `Optional<Boolean>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.declarations.huTerminationCertificates(request) -> HuTerminationCertificatesDeclarationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Builds the Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs and leave balances: the unified Foglalkoztatási igazolás (Flt. 36/A. §, including the prior four calendar quarters TB contribution base), NAV Adatlap (Szja tv. 46. § (5)), Szabadság elszámolás (Mt. 115-125. §), period-separated Járulékigazolás (Tbj.), and Letiltási / tartozásmentességi igazolás (Vht. 78. §). Pass `includeHtml: true` to also receive a print-ready UTF-8 HTML document.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.declarations().huTerminationCertificates(
+    HuTerminationCertificatesDeclarationsRequest
+        .builder()
+        .employeeId("employeeId")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**employeeId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**terminationDate:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**terminationType:** `Optional<HuTerminationCertificatesDeclarationsRequestTerminationType>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**taxYear:** `Optional<Long>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**childrenUnder16:** `Optional<Long>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**disabledChildren:** `Optional<Long>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**paternityLeaveDays:** `Optional<Long>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parentalLeaveDays:** `Optional<Long>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**unpaidLeaveOver30Days:** `Optional<Long>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**garnishments:** `Optional<List<HuTerminationCertificatesDeclarationsRequestGarnishmentsItem>>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includeHtml:** `Optional<Boolean>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.declarations.huKivaPreview(request) -> HuKivaPreviewDeclarationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Previews Hungarian KIVA (kisvállalati adó, Katv., 10% rate) figures for either a quarterly advance (`YYYY-Q1`..`YYYY-Q4`) or an annual settlement (`YYYY`) before generating the `26KIVA` ÁNYK XML via `declarations/calendar/submit`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.declarations().huKivaPreview(
+    HuKivaPreviewDeclarationsRequest
+        .builder()
+        .period("period")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**period:** `String` — Quarterly advance period (e.g. `2026-Q4`) or annual tax year (`2026`)
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.declarations.ieCt1Generate(request) -> IeCt1GenerateDeclarationsResponse</code></summary>
 <dl>
 <dd>
