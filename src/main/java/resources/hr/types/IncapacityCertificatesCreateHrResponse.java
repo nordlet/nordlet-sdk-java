@@ -41,23 +41,40 @@ public final class IncapacityCertificatesCreateHrResponse {
 
   private final String toDate;
 
+  private final Optional<String> type;
+
   private final Optional<String> reason;
 
   private final Optional<String> notes;
 
+  private final Optional<String> referenceBaseOverride;
+
+  private final boolean subrogation;
+
+  private final Optional<String> stateBenefitAmount;
+
+  private final Optional<String> priorLinkedCertId;
+
   private final Map<String, Object> additionalProperties;
 
   private IncapacityCertificatesCreateHrResponse(String id, String employeeId,
-      Optional<String> series, String number, String fromDate, String toDate,
-      Optional<String> reason, Optional<String> notes, Map<String, Object> additionalProperties) {
+      Optional<String> series, String number, String fromDate, String toDate, Optional<String> type,
+      Optional<String> reason, Optional<String> notes, Optional<String> referenceBaseOverride,
+      boolean subrogation, Optional<String> stateBenefitAmount, Optional<String> priorLinkedCertId,
+      Map<String, Object> additionalProperties) {
     this.id = id;
     this.employeeId = employeeId;
     this.series = series;
     this.number = number;
     this.fromDate = fromDate;
     this.toDate = toDate;
+    this.type = type;
     this.reason = reason;
     this.notes = notes;
+    this.referenceBaseOverride = referenceBaseOverride;
+    this.subrogation = subrogation;
+    this.stateBenefitAmount = stateBenefitAmount;
+    this.priorLinkedCertId = priorLinkedCertId;
     this.additionalProperties = additionalProperties;
   }
 
@@ -95,6 +112,14 @@ public final class IncapacityCertificatesCreateHrResponse {
   }
 
   @JsonIgnore
+  public Optional<String> getType() {
+    if (type == null) {
+      return Optional.empty();
+    }
+    return type;
+  }
+
+  @JsonIgnore
   public Optional<String> getReason() {
     if (reason == null) {
       return Optional.empty();
@@ -110,6 +135,35 @@ public final class IncapacityCertificatesCreateHrResponse {
     return notes;
   }
 
+  @JsonIgnore
+  public Optional<String> getReferenceBaseOverride() {
+    if (referenceBaseOverride == null) {
+      return Optional.empty();
+    }
+    return referenceBaseOverride;
+  }
+
+  @JsonProperty("subrogation")
+  public boolean getSubrogation() {
+    return subrogation;
+  }
+
+  @JsonIgnore
+  public Optional<String> getStateBenefitAmount() {
+    if (stateBenefitAmount == null) {
+      return Optional.empty();
+    }
+    return stateBenefitAmount;
+  }
+
+  @JsonIgnore
+  public Optional<String> getPriorLinkedCertId() {
+    if (priorLinkedCertId == null) {
+      return Optional.empty();
+    }
+    return priorLinkedCertId;
+  }
+
   @JsonInclude(
       value = JsonInclude.Include.CUSTOM,
       valueFilter = NullableNonemptyFilter.class
@@ -117,6 +171,15 @@ public final class IncapacityCertificatesCreateHrResponse {
   @JsonProperty("series")
   private Optional<String> _getSeries() {
     return series;
+  }
+
+  @JsonInclude(
+      value = JsonInclude.Include.CUSTOM,
+      valueFilter = NullableNonemptyFilter.class
+  )
+  @JsonProperty("type")
+  private Optional<String> _getType() {
+    return type;
   }
 
   @JsonInclude(
@@ -137,6 +200,33 @@ public final class IncapacityCertificatesCreateHrResponse {
     return notes;
   }
 
+  @JsonInclude(
+      value = JsonInclude.Include.CUSTOM,
+      valueFilter = NullableNonemptyFilter.class
+  )
+  @JsonProperty("referenceBaseOverride")
+  private Optional<String> _getReferenceBaseOverride() {
+    return referenceBaseOverride;
+  }
+
+  @JsonInclude(
+      value = JsonInclude.Include.CUSTOM,
+      valueFilter = NullableNonemptyFilter.class
+  )
+  @JsonProperty("stateBenefitAmount")
+  private Optional<String> _getStateBenefitAmount() {
+    return stateBenefitAmount;
+  }
+
+  @JsonInclude(
+      value = JsonInclude.Include.CUSTOM,
+      valueFilter = NullableNonemptyFilter.class
+  )
+  @JsonProperty("priorLinkedCertId")
+  private Optional<String> _getPriorLinkedCertId() {
+    return priorLinkedCertId;
+  }
+
   @java.lang.Override
   public boolean equals(Object other) {
     if (this == other) return true;
@@ -149,12 +239,12 @@ public final class IncapacityCertificatesCreateHrResponse {
   }
 
   private boolean equalTo(IncapacityCertificatesCreateHrResponse other) {
-    return id.equals(other.id) && employeeId.equals(other.employeeId) && series.equals(other.series) && number.equals(other.number) && fromDate.equals(other.fromDate) && toDate.equals(other.toDate) && reason.equals(other.reason) && notes.equals(other.notes);
+    return id.equals(other.id) && employeeId.equals(other.employeeId) && series.equals(other.series) && number.equals(other.number) && fromDate.equals(other.fromDate) && toDate.equals(other.toDate) && type.equals(other.type) && reason.equals(other.reason) && notes.equals(other.notes) && referenceBaseOverride.equals(other.referenceBaseOverride) && subrogation == other.subrogation && stateBenefitAmount.equals(other.stateBenefitAmount) && priorLinkedCertId.equals(other.priorLinkedCertId);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.id, this.employeeId, this.series, this.number, this.fromDate, this.toDate, this.reason, this.notes);
+    return Objects.hash(this.id, this.employeeId, this.series, this.number, this.fromDate, this.toDate, this.type, this.reason, this.notes, this.referenceBaseOverride, this.subrogation, this.stateBenefitAmount, this.priorLinkedCertId);
   }
 
   @java.lang.Override
@@ -185,7 +275,11 @@ public final class IncapacityCertificatesCreateHrResponse {
   }
 
   public interface ToDateStage {
-    _FinalStage toDate(@NotNull String toDate);
+    SubrogationStage toDate(@NotNull String toDate);
+  }
+
+  public interface SubrogationStage {
+    _FinalStage subrogation(boolean subrogation);
   }
 
   public interface _FinalStage {
@@ -201,6 +295,12 @@ public final class IncapacityCertificatesCreateHrResponse {
 
     _FinalStage series(Nullable<String> series);
 
+    _FinalStage type(Optional<String> type);
+
+    _FinalStage type(String type);
+
+    _FinalStage type(Nullable<String> type);
+
     _FinalStage reason(Optional<String> reason);
 
     _FinalStage reason(String reason);
@@ -212,12 +312,30 @@ public final class IncapacityCertificatesCreateHrResponse {
     _FinalStage notes(String notes);
 
     _FinalStage notes(Nullable<String> notes);
+
+    _FinalStage referenceBaseOverride(Optional<String> referenceBaseOverride);
+
+    _FinalStage referenceBaseOverride(String referenceBaseOverride);
+
+    _FinalStage referenceBaseOverride(Nullable<String> referenceBaseOverride);
+
+    _FinalStage stateBenefitAmount(Optional<String> stateBenefitAmount);
+
+    _FinalStage stateBenefitAmount(String stateBenefitAmount);
+
+    _FinalStage stateBenefitAmount(Nullable<String> stateBenefitAmount);
+
+    _FinalStage priorLinkedCertId(Optional<String> priorLinkedCertId);
+
+    _FinalStage priorLinkedCertId(String priorLinkedCertId);
+
+    _FinalStage priorLinkedCertId(Nullable<String> priorLinkedCertId);
   }
 
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements IdStage, EmployeeIdStage, NumberStage, FromDateStage, ToDateStage, _FinalStage {
+  public static final class Builder implements IdStage, EmployeeIdStage, NumberStage, FromDateStage, ToDateStage, SubrogationStage, _FinalStage {
     private String id;
 
     private String employeeId;
@@ -228,9 +346,19 @@ public final class IncapacityCertificatesCreateHrResponse {
 
     private String toDate;
 
+    private boolean subrogation;
+
+    private Optional<String> priorLinkedCertId = Optional.empty();
+
+    private Optional<String> stateBenefitAmount = Optional.empty();
+
+    private Optional<String> referenceBaseOverride = Optional.empty();
+
     private Optional<String> notes = Optional.empty();
 
     private Optional<String> reason = Optional.empty();
+
+    private Optional<String> type = Optional.empty();
 
     private Optional<String> series = Optional.empty();
 
@@ -248,8 +376,13 @@ public final class IncapacityCertificatesCreateHrResponse {
       number(other.getNumber());
       fromDate(other.getFromDate());
       toDate(other.getToDate());
+      type(other.getType());
       reason(other.getReason());
       notes(other.getNotes());
+      referenceBaseOverride(other.getReferenceBaseOverride());
+      subrogation(other.getSubrogation());
+      stateBenefitAmount(other.getStateBenefitAmount());
+      priorLinkedCertId(other.getPriorLinkedCertId());
       return this;
     }
 
@@ -283,8 +416,105 @@ public final class IncapacityCertificatesCreateHrResponse {
 
     @java.lang.Override
     @JsonSetter("toDate")
-    public _FinalStage toDate(@NotNull String toDate) {
+    public SubrogationStage toDate(@NotNull String toDate) {
       this.toDate = Objects.requireNonNull(toDate, "toDate must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("subrogation")
+    public _FinalStage subrogation(boolean subrogation) {
+      this.subrogation = subrogation;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage priorLinkedCertId(Nullable<String> priorLinkedCertId) {
+      if (priorLinkedCertId.isNull()) {
+        this.priorLinkedCertId = null;
+      }
+      else if (priorLinkedCertId.isEmpty()) {
+        this.priorLinkedCertId = Optional.empty();
+      }
+      else {
+        this.priorLinkedCertId = Optional.of(priorLinkedCertId.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage priorLinkedCertId(String priorLinkedCertId) {
+      this.priorLinkedCertId = Optional.ofNullable(priorLinkedCertId);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "priorLinkedCertId",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage priorLinkedCertId(Optional<String> priorLinkedCertId) {
+      this.priorLinkedCertId = priorLinkedCertId;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage stateBenefitAmount(Nullable<String> stateBenefitAmount) {
+      if (stateBenefitAmount.isNull()) {
+        this.stateBenefitAmount = null;
+      }
+      else if (stateBenefitAmount.isEmpty()) {
+        this.stateBenefitAmount = Optional.empty();
+      }
+      else {
+        this.stateBenefitAmount = Optional.of(stateBenefitAmount.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage stateBenefitAmount(String stateBenefitAmount) {
+      this.stateBenefitAmount = Optional.ofNullable(stateBenefitAmount);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "stateBenefitAmount",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage stateBenefitAmount(Optional<String> stateBenefitAmount) {
+      this.stateBenefitAmount = stateBenefitAmount;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage referenceBaseOverride(Nullable<String> referenceBaseOverride) {
+      if (referenceBaseOverride.isNull()) {
+        this.referenceBaseOverride = null;
+      }
+      else if (referenceBaseOverride.isEmpty()) {
+        this.referenceBaseOverride = Optional.empty();
+      }
+      else {
+        this.referenceBaseOverride = Optional.of(referenceBaseOverride.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage referenceBaseOverride(String referenceBaseOverride) {
+      this.referenceBaseOverride = Optional.ofNullable(referenceBaseOverride);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "referenceBaseOverride",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage referenceBaseOverride(Optional<String> referenceBaseOverride) {
+      this.referenceBaseOverride = referenceBaseOverride;
       return this;
     }
 
@@ -349,6 +579,36 @@ public final class IncapacityCertificatesCreateHrResponse {
     }
 
     @java.lang.Override
+    public _FinalStage type(Nullable<String> type) {
+      if (type.isNull()) {
+        this.type = null;
+      }
+      else if (type.isEmpty()) {
+        this.type = Optional.empty();
+      }
+      else {
+        this.type = Optional.of(type.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage type(String type) {
+      this.type = Optional.ofNullable(type);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "type",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage type(Optional<String> type) {
+      this.type = type;
+      return this;
+    }
+
+    @java.lang.Override
     public _FinalStage series(Nullable<String> series) {
       if (series.isNull()) {
         this.series = null;
@@ -380,7 +640,7 @@ public final class IncapacityCertificatesCreateHrResponse {
 
     @java.lang.Override
     public IncapacityCertificatesCreateHrResponse build() {
-      return new IncapacityCertificatesCreateHrResponse(id, employeeId, series, number, fromDate, toDate, reason, notes, additionalProperties);
+      return new IncapacityCertificatesCreateHrResponse(id, employeeId, series, number, fromDate, toDate, type, reason, notes, referenceBaseOverride, subrogation, stateBenefitAmount, priorLinkedCertId, additionalProperties);
     }
 
     @java.lang.Override

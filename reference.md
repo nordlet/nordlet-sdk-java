@@ -37505,6 +37505,49 @@ client.hr().leaveBalancesList(
 </dl>
 </details>
 
+<details><summary><code>client.hr.incapacityCertificatesTypes(request) -> IncapacityCertificatesTypesHrResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.hr().incapacityCertificatesTypes(
+    IncapacityCertificatesTypesHrRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.hr.incapacityCertificatesCreate(request) -> IncapacityCertificatesCreateHrResponse</code></summary>
 <dl>
 <dd>
@@ -37517,7 +37560,7 @@ client.hr().leaveBalancesList(
 <dl>
 <dd>
 
-Records a sick-leave certificate of an employee. Answers 422 when `toDate` is before `fromDate`. `payroll/runs/create` warns when a certificate covers working days of a month that has no timesheet.
+Records a typed incapacity or absence certificate of an employee. Pass `type` from `hr/incapacity-certificates/types` so payroll, termination calculations, tax returns (such as HU 2608M-08 / 2708M-08 rows 526-538) and employment certificates classify it accurately; `reason` is an optional human-readable note. Answers 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
 </dd>
 </dl>
 </dd>
@@ -37595,6 +37638,14 @@ client.hr().incapacityCertificatesCreate(
 <dl>
 <dd>
 
+**type:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **reason:** `Optional<String>` 
     
 </dd>
@@ -37604,6 +37655,244 @@ client.hr().incapacityCertificatesCreate(
 <dd>
 
 **notes:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**referenceBaseOverride:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subrogation:** `Optional<Boolean>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stateBenefitAmount:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priorLinkedCertId:** `Optional<String>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.hr.incapacityCertificatesUpdate(request) -> IncapacityCertificatesUpdateHrResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates an existing incapacity certificate (for example to set its `type` from `hr/incapacity-certificates/types` or adjust its dates). Answers 404 when not found and 422 when `toDate` is before `fromDate` or `type` is not valid for the company country.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.hr().incapacityCertificatesUpdate(
+    IncapacityCertificatesUpdateHrRequest
+        .builder()
+        .id("id")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**series:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**number:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fromDate:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**toDate:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**type:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reason:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**notes:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**referenceBaseOverride:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subrogation:** `Optional<Boolean>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stateBenefitAmount:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priorLinkedCertId:** `Optional<String>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.hr.incapacityCertificatesDelete(request) -> IncapacityCertificatesDeleteHrResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an incapacity certificate.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.hr().incapacityCertificatesDelete(
+    IncapacityCertificatesDeleteHrRequest
+        .builder()
+        .id("id")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` 
     
 </dd>
 </dl>
@@ -37627,7 +37916,7 @@ client.hr().incapacityCertificatesCreate(
 <dl>
 <dd>
 
-Lists incapacity certificates; filterable by `employeeId` and `number`, sortable by `fromDate` and `number`.
+Lists incapacity certificates; filterable by `employeeId`, `number` and `type`, sortable by `fromDate` and `number`.
 </dd>
 </dl>
 </dd>
@@ -41047,6 +41336,154 @@ client.payroll().paymentsExport(
 <dd>
 
 **locale:** `Optional<PaymentsExportPayrollRequestLocale>` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.payroll.terminationsCalculate(request) -> TerminationsCalculatePayrollResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing & exit certificate deadlines) for any supported Nordlet country.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.payroll().terminationsCalculate(
+    TerminationsCalculatePayrollRequest
+        .builder()
+        .employeeId("employeeId")
+        .terminationDate("2026-07-01")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**employeeId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**terminationDate:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**unusedLeaveDays:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**leaveDivisorDays:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**severanceAmount:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**unworkedNoticeDays:** `Optional<Long>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**payPeriodDays:** `Optional<Long>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**statutoryRedundancyPay:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**yearsOfService:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priorYearHolidayBase:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**currentYearHolidayBase:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ytdSocialSecurityWages:** `Optional<String>` 
     
 </dd>
 </dl>
@@ -62520,7 +62957,7 @@ client.account().companiesContext(
 <dl>
 <dd>
 
-Change the profile of the active company; owners and admins may call it. Only the fields sent are changed, and the nullable ones can be sent as null to clear them. `logo` stores a base64-encoded image as a file of the company and sets `logoFileId`. The country, base currency, sandbox flag and cash-basis flag are fixed at creation. Refused with 422 when, with the stored values, the company would have both `fiscalYearEndDay` and `fiscalYearWeekday`, or `fiscalYearWeekday` without `fiscalYearWeekRule`. `identifiers` replaces the stored set; an entry that is not an identifier of a company in the company's country or does not have its format is refused with 422. An API key changes the company named in the `x-nordlet-company` header, needs the `account:write` scope and the owner or admin role there, and may send only `code`, `vatCode`, `smeExemptionNumber`, `identifiers`, `legalForm`, `registryName`, `incorporatedOn`, `shareCapital`, `address`, `email`, `phone`, `accountsKeptBy`, `bookkeeperName`, `auditorName`, `auditorRegistrationNumber`, `auditRequired`; any other field is refused with 403.
+Change the profile of the active company; owners and admins may call it. Only the fields sent are changed, and the nullable ones can be sent as null to clear them. `logo` stores a base64-encoded image as a file of the company and sets `logoFileId`. The country, base currency, sandbox flag and cash-basis flag are fixed at creation. Refused with 422 when, with the stored values, the company would have both `fiscalYearEndDay` and `fiscalYearWeekday`, or `fiscalYearWeekday` without `fiscalYearWeekRule`. `identifiers` replaces the stored set; an entry that is not an identifier of a company in the company's country or does not have its format is refused with 422. An API key changes the company named in the `x-nordlet-company` header, needs the `account:admin` scope and the owner or admin role there, and may send only `code`, `vatCode`, `smeExemptionNumber`, `identifiers`, `filingOptions`, `legalForm`, `registryName`, `incorporatedOn`, `shareCapital`, `address`, `email`, `phone`, `accountsKeptBy`, `bookkeeperName`, `auditorName`, `auditorRegistrationNumber`, `auditRequired`; any other field is refused with 403.
 </dd>
 </dl>
 </dd>

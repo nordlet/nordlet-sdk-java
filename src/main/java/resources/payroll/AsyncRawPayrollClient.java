@@ -38,6 +38,7 @@ import com.nordlet.api.resources.payroll.requests.RunsListPayrollRequest;
 import com.nordlet.api.resources.payroll.requests.RunsReversePayrollRequest;
 import com.nordlet.api.resources.payroll.requests.SchedulesCreatePayrollRequest;
 import com.nordlet.api.resources.payroll.requests.SchedulesListPayrollRequest;
+import com.nordlet.api.resources.payroll.requests.TerminationsCalculatePayrollRequest;
 import com.nordlet.api.resources.payroll.types.CalcPayrollResponse;
 import com.nordlet.api.resources.payroll.types.DepartmentsCreatePayrollResponse;
 import com.nordlet.api.resources.payroll.types.DepartmentsListPayrollResponse;
@@ -53,6 +54,7 @@ import com.nordlet.api.resources.payroll.types.RunsListPayrollResponse;
 import com.nordlet.api.resources.payroll.types.RunsReversePayrollResponse;
 import com.nordlet.api.resources.payroll.types.SchedulesCreatePayrollResponse;
 import com.nordlet.api.resources.payroll.types.SchedulesListPayrollResponse;
+import com.nordlet.api.resources.payroll.types.TerminationsCalculatePayrollResponse;
 import com.nordlet.api.types.ErrorResponse;
 import java.io.IOException;
 import java.lang.Object;
@@ -1643,4 +1645,103 @@ public class AsyncRawPayrollClient {
                                   });
                                   return future;
                                 }
-                              }
+
+                                /**
+                                 * Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing &amp; exit certificate deadlines) for any supported Nordlet country.
+                                 */
+                                public CompletableFuture<NordletApiHttpResponse<TerminationsCalculatePayrollResponse>> terminationsCalculate(
+                                    TerminationsCalculatePayrollRequest request) {
+                                  return terminationsCalculate(request,null);
+                                }
+
+                                /**
+                                 * Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing &amp; exit certificate deadlines) for any supported Nordlet country.
+                                 */
+                                public CompletableFuture<NordletApiHttpResponse<TerminationsCalculatePayrollResponse>> terminationsCalculate(
+                                    TerminationsCalculatePayrollRequest request,
+                                    RequestOptions requestOptions) {
+                                  HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
+
+                                    .addPathSegments("v1/payroll/terminations/calculate");if (requestOptions != null) {
+                                      requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                                        httpUrl.addQueryParameter(_key, _value);
+                                      } );
+                                    }
+                                    RequestBody body;
+                                    try {
+                                      body = RequestBody.create(ObjectMappers.JSON_MAPPER.writeValueAsBytes(request), MediaTypes.APPLICATION_JSON);
+                                    }
+                                    catch(JsonProcessingException e) {
+                                      throw new NordletApiException("Failed to serialize request", e);
+                                    }
+                                    Request okhttpRequest = new Request.Builder()
+                                      .url(httpUrl.build())
+                                      .method("POST", body)
+                                      .headers(Headers.of(clientOptions.headers(requestOptions)))
+                                      .addHeader("Content-Type", "application/json")
+                                      .addHeader("Accept", "application/json")
+                                      .build();
+                                    OkHttpClient client = clientOptions.httpClient();
+                                    if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+                                      client = clientOptions.httpClientWithTimeout(requestOptions);
+                                    }
+                                    if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+                                      okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
+                                    }
+                                    CompletableFuture<NordletApiHttpResponse<TerminationsCalculatePayrollResponse>> future = new CompletableFuture<>();
+                                    client.newCall(okhttpRequest).enqueue(new Callback() {
+                                      @Override
+                                      public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                                        try (ResponseBody responseBody = response.body()) {
+                                          String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                                          if (response.isSuccessful()) {
+                                            future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TerminationsCalculatePayrollResponse.class), response));
+                                            return;
+                                          }
+                                          try {
+                                            switch (response.code()) {
+                                              case 400:future.completeExceptionally(new BadRequestError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                              return;
+                                              case 401:future.completeExceptionally(new UnauthorizedError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                              return;
+                                              case 402:future.completeExceptionally(new PaymentRequiredError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                              return;
+                                              case 403:future.completeExceptionally(new ForbiddenError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                              return;
+                                              case 404:future.completeExceptionally(new NotFoundError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                              return;
+                                              case 409:future.completeExceptionally(new ConflictError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                              return;
+                                              case 413:future.completeExceptionally(new ContentTooLargeError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                              return;
+                                              case 422:future.completeExceptionally(new UnprocessableEntityError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                              return;
+                                              case 429:future.completeExceptionally(new TooManyRequestsError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                              return;
+                                              case 500:future.completeExceptionally(new InternalServerError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                              return;
+                                            }
+                                          }
+                                          catch (JsonProcessingException ignored) {
+                                            // unable to map error response, throwing generic error
+                                          }
+                                          Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                                          future.completeExceptionally(new NordletApiApiException("Error with status code " + response.code(), response.code(), errorBody, response));
+                                          return;
+                                        }
+                                        catch (JsonProcessingException e) {
+                                          future.completeExceptionally(new NordletApiException("Failed to deserialize response: " + e.getMessage(), e));
+                                        }
+                                        catch (IOException e) {
+                                          future.completeExceptionally(new NordletApiException("Network error executing HTTP request", e));
+                                        }
+                                      }
+
+                                      @Override
+                                      public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                                        future.completeExceptionally(new NordletApiException("Network error executing HTTP request", e));
+                                      }
+                                    });
+                                    return future;
+                                  }
+                                }

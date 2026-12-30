@@ -21,6 +21,7 @@ import com.nordlet.api.resources.payroll.requests.RunsListPayrollRequest;
 import com.nordlet.api.resources.payroll.requests.RunsReversePayrollRequest;
 import com.nordlet.api.resources.payroll.requests.SchedulesCreatePayrollRequest;
 import com.nordlet.api.resources.payroll.requests.SchedulesListPayrollRequest;
+import com.nordlet.api.resources.payroll.requests.TerminationsCalculatePayrollRequest;
 import com.nordlet.api.resources.payroll.types.CalcPayrollResponse;
 import com.nordlet.api.resources.payroll.types.DepartmentsCreatePayrollResponse;
 import com.nordlet.api.resources.payroll.types.DepartmentsListPayrollResponse;
@@ -36,6 +37,7 @@ import com.nordlet.api.resources.payroll.types.RunsListPayrollResponse;
 import com.nordlet.api.resources.payroll.types.RunsReversePayrollResponse;
 import com.nordlet.api.resources.payroll.types.SchedulesCreatePayrollResponse;
 import com.nordlet.api.resources.payroll.types.SchedulesListPayrollResponse;
+import com.nordlet.api.resources.payroll.types.TerminationsCalculatePayrollResponse;
 import java.util.concurrent.CompletableFuture;
 
 public class AsyncPayrollClient {
@@ -376,5 +378,21 @@ public class AsyncPayrollClient {
   public CompletableFuture<PaymentsExportPayrollResponse> paymentsExport(
       PaymentsExportPayrollRequest request, RequestOptions requestOptions) {
     return this.rawClient.paymentsExport(request, requestOptions).thenApply(response -> response.body());
+  }
+
+  /**
+   * Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing &amp; exit certificate deadlines) for any supported Nordlet country.
+   */
+  public CompletableFuture<TerminationsCalculatePayrollResponse> terminationsCalculate(
+      TerminationsCalculatePayrollRequest request) {
+    return this.rawClient.terminationsCalculate(request).thenApply(response -> response.body());
+  }
+
+  /**
+   * Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing &amp; exit certificate deadlines) for any supported Nordlet country.
+   */
+  public CompletableFuture<TerminationsCalculatePayrollResponse> terminationsCalculate(
+      TerminationsCalculatePayrollRequest request, RequestOptions requestOptions) {
+    return this.rawClient.terminationsCalculate(request, requestOptions).thenApply(response -> response.body());
   }
 }

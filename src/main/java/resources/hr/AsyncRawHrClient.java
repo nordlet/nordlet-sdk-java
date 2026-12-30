@@ -44,7 +44,10 @@ import com.nordlet.api.resources.hr.requests.EmployeesRecordsListHrRequest;
 import com.nordlet.api.resources.hr.requests.EmployeesRecordsUpdateHrRequest;
 import com.nordlet.api.resources.hr.requests.EmployeesUpdateHrRequest;
 import com.nordlet.api.resources.hr.requests.IncapacityCertificatesCreateHrRequest;
+import com.nordlet.api.resources.hr.requests.IncapacityCertificatesDeleteHrRequest;
 import com.nordlet.api.resources.hr.requests.IncapacityCertificatesListHrRequest;
+import com.nordlet.api.resources.hr.requests.IncapacityCertificatesTypesHrRequest;
+import com.nordlet.api.resources.hr.requests.IncapacityCertificatesUpdateHrRequest;
 import com.nordlet.api.resources.hr.requests.LeaveBalancesListHrRequest;
 import com.nordlet.api.resources.hr.requests.LeaveBalancesSetHrRequest;
 import com.nordlet.api.resources.hr.requests.PerDiemRatesCreateHrRequest;
@@ -79,7 +82,10 @@ import com.nordlet.api.resources.hr.types.EmployeesRecordsListHrResponse;
 import com.nordlet.api.resources.hr.types.EmployeesRecordsUpdateHrResponse;
 import com.nordlet.api.resources.hr.types.EmployeesUpdateHrResponse;
 import com.nordlet.api.resources.hr.types.IncapacityCertificatesCreateHrResponse;
+import com.nordlet.api.resources.hr.types.IncapacityCertificatesDeleteHrResponse;
 import com.nordlet.api.resources.hr.types.IncapacityCertificatesListHrResponse;
+import com.nordlet.api.resources.hr.types.IncapacityCertificatesTypesHrResponse;
+import com.nordlet.api.resources.hr.types.IncapacityCertificatesUpdateHrResponse;
 import com.nordlet.api.resources.hr.types.LeaveBalancesListHrResponse;
 import com.nordlet.api.resources.hr.types.LeaveBalancesSetHrResponse;
 import com.nordlet.api.resources.hr.types.PerDiemRatesCreateHrResponse;
@@ -1668,22 +1674,38 @@ public class AsyncRawHrClient {
                                 }
 
                                 /**
-                                 * Records a sick-leave certificate of an employee. Answers 422 when <code>toDate</code> is before <code>fromDate</code>. <code>payroll/runs/create</code> warns when a certificate covers working days of a month that has no timesheet.
+                                 * Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
                                  */
-                                public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesCreateHrResponse>> incapacityCertificatesCreate(
-                                    IncapacityCertificatesCreateHrRequest request) {
-                                  return incapacityCertificatesCreate(request,null);
+                                public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesTypesHrResponse>> incapacityCertificatesTypes(
+                                    ) {
+                                  return incapacityCertificatesTypes(IncapacityCertificatesTypesHrRequest.builder().build());
                                 }
 
                                 /**
-                                 * Records a sick-leave certificate of an employee. Answers 422 when <code>toDate</code> is before <code>fromDate</code>. <code>payroll/runs/create</code> warns when a certificate covers working days of a month that has no timesheet.
+                                 * Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
                                  */
-                                public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesCreateHrResponse>> incapacityCertificatesCreate(
-                                    IncapacityCertificatesCreateHrRequest request,
+                                public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesTypesHrResponse>> incapacityCertificatesTypes(
+                                    RequestOptions requestOptions) {
+                                  return incapacityCertificatesTypes(IncapacityCertificatesTypesHrRequest.builder().build(),requestOptions);
+                                }
+
+                                /**
+                                 * Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+                                 */
+                                public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesTypesHrResponse>> incapacityCertificatesTypes(
+                                    IncapacityCertificatesTypesHrRequest request) {
+                                  return incapacityCertificatesTypes(request,null);
+                                }
+
+                                /**
+                                 * Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+                                 */
+                                public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesTypesHrResponse>> incapacityCertificatesTypes(
+                                    IncapacityCertificatesTypesHrRequest request,
                                     RequestOptions requestOptions) {
                                   HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                    .addPathSegments("v1/hr/incapacity-certificates/create");if (requestOptions != null) {
+                                    .addPathSegments("v1/hr/incapacity-certificates/types");if (requestOptions != null) {
                                       requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                         httpUrl.addQueryParameter(_key, _value);
                                       } );
@@ -1709,14 +1731,14 @@ public class AsyncRawHrClient {
                                     if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                       okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                     }
-                                    CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesCreateHrResponse>> future = new CompletableFuture<>();
+                                    CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesTypesHrResponse>> future = new CompletableFuture<>();
                                     client.newCall(okhttpRequest).enqueue(new Callback() {
                                       @Override
                                       public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                         try (ResponseBody responseBody = response.body()) {
                                           String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                           if (response.isSuccessful()) {
-                                            future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, IncapacityCertificatesCreateHrResponse.class), response));
+                                            future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, IncapacityCertificatesTypesHrResponse.class), response));
                                             return;
                                           }
                                           try {
@@ -1767,38 +1789,22 @@ public class AsyncRawHrClient {
                                   }
 
                                   /**
-                                   * Lists incapacity certificates; filterable by <code>employeeId</code> and <code>number</code>, sortable by <code>fromDate</code> and <code>number</code>.
+                                   * Records a typed incapacity or absence certificate of an employee. Pass <code>type</code> from <code>hr/incapacity-certificates/types</code> so payroll, termination calculations, tax returns (such as HU 2608M-08 / 2708M-08 rows 526-538) and employment certificates classify it accurately; <code>reason</code> is an optional human-readable note. Answers 422 when <code>toDate</code> is before <code>fromDate</code> or <code>type</code> is not valid for the company country.
                                    */
-                                  public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesListHrResponse>> incapacityCertificatesList(
-                                      ) {
-                                    return incapacityCertificatesList(IncapacityCertificatesListHrRequest.builder().build());
+                                  public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesCreateHrResponse>> incapacityCertificatesCreate(
+                                      IncapacityCertificatesCreateHrRequest request) {
+                                    return incapacityCertificatesCreate(request,null);
                                   }
 
                                   /**
-                                   * Lists incapacity certificates; filterable by <code>employeeId</code> and <code>number</code>, sortable by <code>fromDate</code> and <code>number</code>.
+                                   * Records a typed incapacity or absence certificate of an employee. Pass <code>type</code> from <code>hr/incapacity-certificates/types</code> so payroll, termination calculations, tax returns (such as HU 2608M-08 / 2708M-08 rows 526-538) and employment certificates classify it accurately; <code>reason</code> is an optional human-readable note. Answers 422 when <code>toDate</code> is before <code>fromDate</code> or <code>type</code> is not valid for the company country.
                                    */
-                                  public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesListHrResponse>> incapacityCertificatesList(
-                                      RequestOptions requestOptions) {
-                                    return incapacityCertificatesList(IncapacityCertificatesListHrRequest.builder().build(),requestOptions);
-                                  }
-
-                                  /**
-                                   * Lists incapacity certificates; filterable by <code>employeeId</code> and <code>number</code>, sortable by <code>fromDate</code> and <code>number</code>.
-                                   */
-                                  public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesListHrResponse>> incapacityCertificatesList(
-                                      IncapacityCertificatesListHrRequest request) {
-                                    return incapacityCertificatesList(request,null);
-                                  }
-
-                                  /**
-                                   * Lists incapacity certificates; filterable by <code>employeeId</code> and <code>number</code>, sortable by <code>fromDate</code> and <code>number</code>.
-                                   */
-                                  public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesListHrResponse>> incapacityCertificatesList(
-                                      IncapacityCertificatesListHrRequest request,
+                                  public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesCreateHrResponse>> incapacityCertificatesCreate(
+                                      IncapacityCertificatesCreateHrRequest request,
                                       RequestOptions requestOptions) {
                                     HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                      .addPathSegments("v1/hr/incapacity-certificates/list");if (requestOptions != null) {
+                                      .addPathSegments("v1/hr/incapacity-certificates/create");if (requestOptions != null) {
                                         requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                           httpUrl.addQueryParameter(_key, _value);
                                         } );
@@ -1824,14 +1830,14 @@ public class AsyncRawHrClient {
                                       if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                         okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                       }
-                                      CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesListHrResponse>> future = new CompletableFuture<>();
+                                      CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesCreateHrResponse>> future = new CompletableFuture<>();
                                       client.newCall(okhttpRequest).enqueue(new Callback() {
                                         @Override
                                         public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                           try (ResponseBody responseBody = response.body()) {
                                             String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                             if (response.isSuccessful()) {
-                                              future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, IncapacityCertificatesListHrResponse.class), response));
+                                              future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, IncapacityCertificatesCreateHrResponse.class), response));
                                               return;
                                             }
                                             try {
@@ -1882,22 +1888,22 @@ public class AsyncRawHrClient {
                                     }
 
                                     /**
-                                     * Adds the company's daily per diem rate for a destination country from <code>validFrom</code>; <code>hr/business-trips/create</code> takes the latest rate valid on the trip's start date. Answers 409 when a rate for that country already starts on that date.
+                                     * Updates an existing incapacity certificate (for example to set its <code>type</code> from <code>hr/incapacity-certificates/types</code> or adjust its dates). Answers 404 when not found and 422 when <code>toDate</code> is before <code>fromDate</code> or <code>type</code> is not valid for the company country.
                                      */
-                                    public CompletableFuture<NordletApiHttpResponse<PerDiemRatesCreateHrResponse>> perDiemRatesCreate(
-                                        PerDiemRatesCreateHrRequest request) {
-                                      return perDiemRatesCreate(request,null);
+                                    public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesUpdateHrResponse>> incapacityCertificatesUpdate(
+                                        IncapacityCertificatesUpdateHrRequest request) {
+                                      return incapacityCertificatesUpdate(request,null);
                                     }
 
                                     /**
-                                     * Adds the company's daily per diem rate for a destination country from <code>validFrom</code>; <code>hr/business-trips/create</code> takes the latest rate valid on the trip's start date. Answers 409 when a rate for that country already starts on that date.
+                                     * Updates an existing incapacity certificate (for example to set its <code>type</code> from <code>hr/incapacity-certificates/types</code> or adjust its dates). Answers 404 when not found and 422 when <code>toDate</code> is before <code>fromDate</code> or <code>type</code> is not valid for the company country.
                                      */
-                                    public CompletableFuture<NordletApiHttpResponse<PerDiemRatesCreateHrResponse>> perDiemRatesCreate(
-                                        PerDiemRatesCreateHrRequest request,
+                                    public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesUpdateHrResponse>> incapacityCertificatesUpdate(
+                                        IncapacityCertificatesUpdateHrRequest request,
                                         RequestOptions requestOptions) {
                                       HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                        .addPathSegments("v1/hr/per-diem-rates/create");if (requestOptions != null) {
+                                        .addPathSegments("v1/hr/incapacity-certificates/update");if (requestOptions != null) {
                                           requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                             httpUrl.addQueryParameter(_key, _value);
                                           } );
@@ -1923,14 +1929,14 @@ public class AsyncRawHrClient {
                                         if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                           okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                         }
-                                        CompletableFuture<NordletApiHttpResponse<PerDiemRatesCreateHrResponse>> future = new CompletableFuture<>();
+                                        CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesUpdateHrResponse>> future = new CompletableFuture<>();
                                         client.newCall(okhttpRequest).enqueue(new Callback() {
                                           @Override
                                           public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                             try (ResponseBody responseBody = response.body()) {
                                               String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                               if (response.isSuccessful()) {
-                                                future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PerDiemRatesCreateHrResponse.class), response));
+                                                future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, IncapacityCertificatesUpdateHrResponse.class), response));
                                                 return;
                                               }
                                               try {
@@ -1981,38 +1987,22 @@ public class AsyncRawHrClient {
                                       }
 
                                       /**
-                                       * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
+                                       * Deletes an incapacity certificate.
                                        */
-                                      public CompletableFuture<NordletApiHttpResponse<PerDiemRatesListHrResponse>> perDiemRatesList(
-                                          ) {
-                                        return perDiemRatesList(PerDiemRatesListHrRequest.builder().build());
+                                      public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesDeleteHrResponse>> incapacityCertificatesDelete(
+                                          IncapacityCertificatesDeleteHrRequest request) {
+                                        return incapacityCertificatesDelete(request,null);
                                       }
 
                                       /**
-                                       * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
+                                       * Deletes an incapacity certificate.
                                        */
-                                      public CompletableFuture<NordletApiHttpResponse<PerDiemRatesListHrResponse>> perDiemRatesList(
-                                          RequestOptions requestOptions) {
-                                        return perDiemRatesList(PerDiemRatesListHrRequest.builder().build(),requestOptions);
-                                      }
-
-                                      /**
-                                       * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
-                                       */
-                                      public CompletableFuture<NordletApiHttpResponse<PerDiemRatesListHrResponse>> perDiemRatesList(
-                                          PerDiemRatesListHrRequest request) {
-                                        return perDiemRatesList(request,null);
-                                      }
-
-                                      /**
-                                       * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
-                                       */
-                                      public CompletableFuture<NordletApiHttpResponse<PerDiemRatesListHrResponse>> perDiemRatesList(
-                                          PerDiemRatesListHrRequest request,
+                                      public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesDeleteHrResponse>> incapacityCertificatesDelete(
+                                          IncapacityCertificatesDeleteHrRequest request,
                                           RequestOptions requestOptions) {
                                         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                          .addPathSegments("v1/hr/per-diem-rates/list");if (requestOptions != null) {
+                                          .addPathSegments("v1/hr/incapacity-certificates/delete");if (requestOptions != null) {
                                             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                               httpUrl.addQueryParameter(_key, _value);
                                             } );
@@ -2038,14 +2028,14 @@ public class AsyncRawHrClient {
                                           if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                             okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                           }
-                                          CompletableFuture<NordletApiHttpResponse<PerDiemRatesListHrResponse>> future = new CompletableFuture<>();
+                                          CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesDeleteHrResponse>> future = new CompletableFuture<>();
                                           client.newCall(okhttpRequest).enqueue(new Callback() {
                                             @Override
                                             public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                               try (ResponseBody responseBody = response.body()) {
                                                 String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                 if (response.isSuccessful()) {
-                                                  future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PerDiemRatesListHrResponse.class), response));
+                                                  future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, IncapacityCertificatesDeleteHrResponse.class), response));
                                                   return;
                                                 }
                                                 try {
@@ -2096,22 +2086,38 @@ public class AsyncRawHrClient {
                                         }
 
                                         /**
-                                         * Deletes a per diem rate.
+                                         * Lists incapacity certificates; filterable by <code>employeeId</code>, <code>number</code> and <code>type</code>, sortable by <code>fromDate</code> and <code>number</code>.
                                          */
-                                        public CompletableFuture<NordletApiHttpResponse<PerDiemRatesDeleteHrResponse>> perDiemRatesDelete(
-                                            PerDiemRatesDeleteHrRequest request) {
-                                          return perDiemRatesDelete(request,null);
+                                        public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesListHrResponse>> incapacityCertificatesList(
+                                            ) {
+                                          return incapacityCertificatesList(IncapacityCertificatesListHrRequest.builder().build());
                                         }
 
                                         /**
-                                         * Deletes a per diem rate.
+                                         * Lists incapacity certificates; filterable by <code>employeeId</code>, <code>number</code> and <code>type</code>, sortable by <code>fromDate</code> and <code>number</code>.
                                          */
-                                        public CompletableFuture<NordletApiHttpResponse<PerDiemRatesDeleteHrResponse>> perDiemRatesDelete(
-                                            PerDiemRatesDeleteHrRequest request,
+                                        public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesListHrResponse>> incapacityCertificatesList(
+                                            RequestOptions requestOptions) {
+                                          return incapacityCertificatesList(IncapacityCertificatesListHrRequest.builder().build(),requestOptions);
+                                        }
+
+                                        /**
+                                         * Lists incapacity certificates; filterable by <code>employeeId</code>, <code>number</code> and <code>type</code>, sortable by <code>fromDate</code> and <code>number</code>.
+                                         */
+                                        public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesListHrResponse>> incapacityCertificatesList(
+                                            IncapacityCertificatesListHrRequest request) {
+                                          return incapacityCertificatesList(request,null);
+                                        }
+
+                                        /**
+                                         * Lists incapacity certificates; filterable by <code>employeeId</code>, <code>number</code> and <code>type</code>, sortable by <code>fromDate</code> and <code>number</code>.
+                                         */
+                                        public CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesListHrResponse>> incapacityCertificatesList(
+                                            IncapacityCertificatesListHrRequest request,
                                             RequestOptions requestOptions) {
                                           HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                            .addPathSegments("v1/hr/per-diem-rates/delete");if (requestOptions != null) {
+                                            .addPathSegments("v1/hr/incapacity-certificates/list");if (requestOptions != null) {
                                               requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                 httpUrl.addQueryParameter(_key, _value);
                                               } );
@@ -2137,14 +2143,14 @@ public class AsyncRawHrClient {
                                             if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                               okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                             }
-                                            CompletableFuture<NordletApiHttpResponse<PerDiemRatesDeleteHrResponse>> future = new CompletableFuture<>();
+                                            CompletableFuture<NordletApiHttpResponse<IncapacityCertificatesListHrResponse>> future = new CompletableFuture<>();
                                             client.newCall(okhttpRequest).enqueue(new Callback() {
                                               @Override
                                               public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                 try (ResponseBody responseBody = response.body()) {
                                                   String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                   if (response.isSuccessful()) {
-                                                    future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PerDiemRatesDeleteHrResponse.class), response));
+                                                    future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, IncapacityCertificatesListHrResponse.class), response));
                                                     return;
                                                   }
                                                   try {
@@ -2195,22 +2201,22 @@ public class AsyncRawHrClient {
                                           }
 
                                           /**
-                                           * Stores the trip as a draft with <code>days</code> counted as calendar days, both ends included, and <code>perDiemAmount</code> as the days times the company's rate for the destination valid on the start date (<code>hr/per-diem-rates/create</code>). Answers 422 when the trip ends before it starts or no rate covers the destination on that date, and 409 when the employee already has a trip overlapping the dates.
+                                           * Adds the company's daily per diem rate for a destination country from <code>validFrom</code>; <code>hr/business-trips/create</code> takes the latest rate valid on the trip's start date. Answers 409 when a rate for that country already starts on that date.
                                            */
-                                          public CompletableFuture<NordletApiHttpResponse<BusinessTripsCreateHrResponse>> businessTripsCreate(
-                                              BusinessTripsCreateHrRequest request) {
-                                            return businessTripsCreate(request,null);
+                                          public CompletableFuture<NordletApiHttpResponse<PerDiemRatesCreateHrResponse>> perDiemRatesCreate(
+                                              PerDiemRatesCreateHrRequest request) {
+                                            return perDiemRatesCreate(request,null);
                                           }
 
                                           /**
-                                           * Stores the trip as a draft with <code>days</code> counted as calendar days, both ends included, and <code>perDiemAmount</code> as the days times the company's rate for the destination valid on the start date (<code>hr/per-diem-rates/create</code>). Answers 422 when the trip ends before it starts or no rate covers the destination on that date, and 409 when the employee already has a trip overlapping the dates.
+                                           * Adds the company's daily per diem rate for a destination country from <code>validFrom</code>; <code>hr/business-trips/create</code> takes the latest rate valid on the trip's start date. Answers 409 when a rate for that country already starts on that date.
                                            */
-                                          public CompletableFuture<NordletApiHttpResponse<BusinessTripsCreateHrResponse>> businessTripsCreate(
-                                              BusinessTripsCreateHrRequest request,
+                                          public CompletableFuture<NordletApiHttpResponse<PerDiemRatesCreateHrResponse>> perDiemRatesCreate(
+                                              PerDiemRatesCreateHrRequest request,
                                               RequestOptions requestOptions) {
                                             HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                              .addPathSegments("v1/hr/business-trips/create");if (requestOptions != null) {
+                                              .addPathSegments("v1/hr/per-diem-rates/create");if (requestOptions != null) {
                                                 requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                   httpUrl.addQueryParameter(_key, _value);
                                                 } );
@@ -2236,14 +2242,14 @@ public class AsyncRawHrClient {
                                               if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                 okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                               }
-                                              CompletableFuture<NordletApiHttpResponse<BusinessTripsCreateHrResponse>> future = new CompletableFuture<>();
+                                              CompletableFuture<NordletApiHttpResponse<PerDiemRatesCreateHrResponse>> future = new CompletableFuture<>();
                                               client.newCall(okhttpRequest).enqueue(new Callback() {
                                                 @Override
                                                 public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                   try (ResponseBody responseBody = response.body()) {
                                                     String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                     if (response.isSuccessful()) {
-                                                      future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsCreateHrResponse.class), response));
+                                                      future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PerDiemRatesCreateHrResponse.class), response));
                                                       return;
                                                     }
                                                     try {
@@ -2294,22 +2300,38 @@ public class AsyncRawHrClient {
                                             }
 
                                             /**
-                                             * Reads one business trip.
+                                             * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
                                              */
-                                            public CompletableFuture<NordletApiHttpResponse<BusinessTripsGetHrResponse>> businessTripsGet(
-                                                BusinessTripsGetHrRequest request) {
-                                              return businessTripsGet(request,null);
+                                            public CompletableFuture<NordletApiHttpResponse<PerDiemRatesListHrResponse>> perDiemRatesList(
+                                                ) {
+                                              return perDiemRatesList(PerDiemRatesListHrRequest.builder().build());
                                             }
 
                                             /**
-                                             * Reads one business trip.
+                                             * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
                                              */
-                                            public CompletableFuture<NordletApiHttpResponse<BusinessTripsGetHrResponse>> businessTripsGet(
-                                                BusinessTripsGetHrRequest request,
+                                            public CompletableFuture<NordletApiHttpResponse<PerDiemRatesListHrResponse>> perDiemRatesList(
+                                                RequestOptions requestOptions) {
+                                              return perDiemRatesList(PerDiemRatesListHrRequest.builder().build(),requestOptions);
+                                            }
+
+                                            /**
+                                             * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
+                                             */
+                                            public CompletableFuture<NordletApiHttpResponse<PerDiemRatesListHrResponse>> perDiemRatesList(
+                                                PerDiemRatesListHrRequest request) {
+                                              return perDiemRatesList(request,null);
+                                            }
+
+                                            /**
+                                             * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
+                                             */
+                                            public CompletableFuture<NordletApiHttpResponse<PerDiemRatesListHrResponse>> perDiemRatesList(
+                                                PerDiemRatesListHrRequest request,
                                                 RequestOptions requestOptions) {
                                               HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                .addPathSegments("v1/hr/business-trips/get");if (requestOptions != null) {
+                                                .addPathSegments("v1/hr/per-diem-rates/list");if (requestOptions != null) {
                                                   requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                     httpUrl.addQueryParameter(_key, _value);
                                                   } );
@@ -2335,14 +2357,14 @@ public class AsyncRawHrClient {
                                                 if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                   okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                                 }
-                                                CompletableFuture<NordletApiHttpResponse<BusinessTripsGetHrResponse>> future = new CompletableFuture<>();
+                                                CompletableFuture<NordletApiHttpResponse<PerDiemRatesListHrResponse>> future = new CompletableFuture<>();
                                                 client.newCall(okhttpRequest).enqueue(new Callback() {
                                                   @Override
                                                   public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                     try (ResponseBody responseBody = response.body()) {
                                                       String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                       if (response.isSuccessful()) {
-                                                        future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsGetHrResponse.class), response));
+                                                        future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PerDiemRatesListHrResponse.class), response));
                                                         return;
                                                       }
                                                       try {
@@ -2393,38 +2415,22 @@ public class AsyncRawHrClient {
                                               }
 
                                               /**
-                                               * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
+                                               * Deletes a per diem rate.
                                                */
-                                              public CompletableFuture<NordletApiHttpResponse<BusinessTripsListHrResponse>> businessTripsList(
-                                                  ) {
-                                                return businessTripsList(BusinessTripsListHrRequest.builder().build());
+                                              public CompletableFuture<NordletApiHttpResponse<PerDiemRatesDeleteHrResponse>> perDiemRatesDelete(
+                                                  PerDiemRatesDeleteHrRequest request) {
+                                                return perDiemRatesDelete(request,null);
                                               }
 
                                               /**
-                                               * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
+                                               * Deletes a per diem rate.
                                                */
-                                              public CompletableFuture<NordletApiHttpResponse<BusinessTripsListHrResponse>> businessTripsList(
-                                                  RequestOptions requestOptions) {
-                                                return businessTripsList(BusinessTripsListHrRequest.builder().build(),requestOptions);
-                                              }
-
-                                              /**
-                                               * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
-                                               */
-                                              public CompletableFuture<NordletApiHttpResponse<BusinessTripsListHrResponse>> businessTripsList(
-                                                  BusinessTripsListHrRequest request) {
-                                                return businessTripsList(request,null);
-                                              }
-
-                                              /**
-                                               * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
-                                               */
-                                              public CompletableFuture<NordletApiHttpResponse<BusinessTripsListHrResponse>> businessTripsList(
-                                                  BusinessTripsListHrRequest request,
+                                              public CompletableFuture<NordletApiHttpResponse<PerDiemRatesDeleteHrResponse>> perDiemRatesDelete(
+                                                  PerDiemRatesDeleteHrRequest request,
                                                   RequestOptions requestOptions) {
                                                 HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                  .addPathSegments("v1/hr/business-trips/list");if (requestOptions != null) {
+                                                  .addPathSegments("v1/hr/per-diem-rates/delete");if (requestOptions != null) {
                                                     requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                       httpUrl.addQueryParameter(_key, _value);
                                                     } );
@@ -2450,14 +2456,14 @@ public class AsyncRawHrClient {
                                                   if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                     okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                                   }
-                                                  CompletableFuture<NordletApiHttpResponse<BusinessTripsListHrResponse>> future = new CompletableFuture<>();
+                                                  CompletableFuture<NordletApiHttpResponse<PerDiemRatesDeleteHrResponse>> future = new CompletableFuture<>();
                                                   client.newCall(okhttpRequest).enqueue(new Callback() {
                                                     @Override
                                                     public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                       try (ResponseBody responseBody = response.body()) {
                                                         String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                         if (response.isSuccessful()) {
-                                                          future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsListHrResponse.class), response));
+                                                          future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PerDiemRatesDeleteHrResponse.class), response));
                                                           return;
                                                         }
                                                         try {
@@ -2508,22 +2514,22 @@ public class AsyncRawHrClient {
                                                 }
 
                                                 /**
-                                                 * Sets the trip's status to <code>approved</code>. <code>payroll/runs/create</code> without explicit lines adds the per diem of every approved trip ending in the run month as an untaxed addition and sets the trip's <code>payrollRunId</code>; reversing or cancelling the run releases the trip again. Answers 409 when the trip is not a draft.
+                                                 * Stores the trip as a draft with <code>days</code> counted as calendar days, both ends included, and <code>perDiemAmount</code> as the days times the company's rate for the destination valid on the start date (<code>hr/per-diem-rates/create</code>). Answers 422 when the trip ends before it starts or no rate covers the destination on that date, and 409 when the employee already has a trip overlapping the dates.
                                                  */
-                                                public CompletableFuture<NordletApiHttpResponse<BusinessTripsApproveHrResponse>> businessTripsApprove(
-                                                    BusinessTripsApproveHrRequest request) {
-                                                  return businessTripsApprove(request,null);
+                                                public CompletableFuture<NordletApiHttpResponse<BusinessTripsCreateHrResponse>> businessTripsCreate(
+                                                    BusinessTripsCreateHrRequest request) {
+                                                  return businessTripsCreate(request,null);
                                                 }
 
                                                 /**
-                                                 * Sets the trip's status to <code>approved</code>. <code>payroll/runs/create</code> without explicit lines adds the per diem of every approved trip ending in the run month as an untaxed addition and sets the trip's <code>payrollRunId</code>; reversing or cancelling the run releases the trip again. Answers 409 when the trip is not a draft.
+                                                 * Stores the trip as a draft with <code>days</code> counted as calendar days, both ends included, and <code>perDiemAmount</code> as the days times the company's rate for the destination valid on the start date (<code>hr/per-diem-rates/create</code>). Answers 422 when the trip ends before it starts or no rate covers the destination on that date, and 409 when the employee already has a trip overlapping the dates.
                                                  */
-                                                public CompletableFuture<NordletApiHttpResponse<BusinessTripsApproveHrResponse>> businessTripsApprove(
-                                                    BusinessTripsApproveHrRequest request,
+                                                public CompletableFuture<NordletApiHttpResponse<BusinessTripsCreateHrResponse>> businessTripsCreate(
+                                                    BusinessTripsCreateHrRequest request,
                                                     RequestOptions requestOptions) {
                                                   HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                    .addPathSegments("v1/hr/business-trips/approve");if (requestOptions != null) {
+                                                    .addPathSegments("v1/hr/business-trips/create");if (requestOptions != null) {
                                                       requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                         httpUrl.addQueryParameter(_key, _value);
                                                       } );
@@ -2549,14 +2555,14 @@ public class AsyncRawHrClient {
                                                     if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                       okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                                     }
-                                                    CompletableFuture<NordletApiHttpResponse<BusinessTripsApproveHrResponse>> future = new CompletableFuture<>();
+                                                    CompletableFuture<NordletApiHttpResponse<BusinessTripsCreateHrResponse>> future = new CompletableFuture<>();
                                                     client.newCall(okhttpRequest).enqueue(new Callback() {
                                                       @Override
                                                       public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                         try (ResponseBody responseBody = response.body()) {
                                                           String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                           if (response.isSuccessful()) {
-                                                            future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsApproveHrResponse.class), response));
+                                                            future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsCreateHrResponse.class), response));
                                                             return;
                                                           }
                                                           try {
@@ -2607,22 +2613,22 @@ public class AsyncRawHrClient {
                                                   }
 
                                                   /**
-                                                   * Deletes a draft trip; answers 409 when the trip is not a draft.
+                                                   * Reads one business trip.
                                                    */
-                                                  public CompletableFuture<NordletApiHttpResponse<BusinessTripsDeleteHrResponse>> businessTripsDelete(
-                                                      BusinessTripsDeleteHrRequest request) {
-                                                    return businessTripsDelete(request,null);
+                                                  public CompletableFuture<NordletApiHttpResponse<BusinessTripsGetHrResponse>> businessTripsGet(
+                                                      BusinessTripsGetHrRequest request) {
+                                                    return businessTripsGet(request,null);
                                                   }
 
                                                   /**
-                                                   * Deletes a draft trip; answers 409 when the trip is not a draft.
+                                                   * Reads one business trip.
                                                    */
-                                                  public CompletableFuture<NordletApiHttpResponse<BusinessTripsDeleteHrResponse>> businessTripsDelete(
-                                                      BusinessTripsDeleteHrRequest request,
+                                                  public CompletableFuture<NordletApiHttpResponse<BusinessTripsGetHrResponse>> businessTripsGet(
+                                                      BusinessTripsGetHrRequest request,
                                                       RequestOptions requestOptions) {
                                                     HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                      .addPathSegments("v1/hr/business-trips/delete");if (requestOptions != null) {
+                                                      .addPathSegments("v1/hr/business-trips/get");if (requestOptions != null) {
                                                         requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                           httpUrl.addQueryParameter(_key, _value);
                                                         } );
@@ -2648,14 +2654,14 @@ public class AsyncRawHrClient {
                                                       if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                         okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                                       }
-                                                      CompletableFuture<NordletApiHttpResponse<BusinessTripsDeleteHrResponse>> future = new CompletableFuture<>();
+                                                      CompletableFuture<NordletApiHttpResponse<BusinessTripsGetHrResponse>> future = new CompletableFuture<>();
                                                       client.newCall(okhttpRequest).enqueue(new Callback() {
                                                         @Override
                                                         public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                           try (ResponseBody responseBody = response.body()) {
                                                             String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                             if (response.isSuccessful()) {
-                                                              future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsDeleteHrResponse.class), response));
+                                                              future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsGetHrResponse.class), response));
                                                               return;
                                                             }
                                                             try {
@@ -2706,22 +2712,38 @@ public class AsyncRawHrClient {
                                                     }
 
                                                     /**
-                                                     * Adds an education, qualification, certificate or training record to an employee, optionally linked to one of the company's uploaded files (<code>fileId</code>).
+                                                     * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
                                                      */
-                                                    public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsCreateHrResponse>> employeesRecordsCreate(
-                                                        EmployeesRecordsCreateHrRequest request) {
-                                                      return employeesRecordsCreate(request,null);
+                                                    public CompletableFuture<NordletApiHttpResponse<BusinessTripsListHrResponse>> businessTripsList(
+                                                        ) {
+                                                      return businessTripsList(BusinessTripsListHrRequest.builder().build());
                                                     }
 
                                                     /**
-                                                     * Adds an education, qualification, certificate or training record to an employee, optionally linked to one of the company's uploaded files (<code>fileId</code>).
+                                                     * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
                                                      */
-                                                    public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsCreateHrResponse>> employeesRecordsCreate(
-                                                        EmployeesRecordsCreateHrRequest request,
+                                                    public CompletableFuture<NordletApiHttpResponse<BusinessTripsListHrResponse>> businessTripsList(
+                                                        RequestOptions requestOptions) {
+                                                      return businessTripsList(BusinessTripsListHrRequest.builder().build(),requestOptions);
+                                                    }
+
+                                                    /**
+                                                     * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
+                                                     */
+                                                    public CompletableFuture<NordletApiHttpResponse<BusinessTripsListHrResponse>> businessTripsList(
+                                                        BusinessTripsListHrRequest request) {
+                                                      return businessTripsList(request,null);
+                                                    }
+
+                                                    /**
+                                                     * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
+                                                     */
+                                                    public CompletableFuture<NordletApiHttpResponse<BusinessTripsListHrResponse>> businessTripsList(
+                                                        BusinessTripsListHrRequest request,
                                                         RequestOptions requestOptions) {
                                                       HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                        .addPathSegments("v1/hr/employees/records/create");if (requestOptions != null) {
+                                                        .addPathSegments("v1/hr/business-trips/list");if (requestOptions != null) {
                                                           requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                             httpUrl.addQueryParameter(_key, _value);
                                                           } );
@@ -2747,14 +2769,14 @@ public class AsyncRawHrClient {
                                                         if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                           okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                                         }
-                                                        CompletableFuture<NordletApiHttpResponse<EmployeesRecordsCreateHrResponse>> future = new CompletableFuture<>();
+                                                        CompletableFuture<NordletApiHttpResponse<BusinessTripsListHrResponse>> future = new CompletableFuture<>();
                                                         client.newCall(okhttpRequest).enqueue(new Callback() {
                                                           @Override
                                                           public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                             try (ResponseBody responseBody = response.body()) {
                                                               String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                               if (response.isSuccessful()) {
-                                                                future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsCreateHrResponse.class), response));
+                                                                future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsListHrResponse.class), response));
                                                                 return;
                                                               }
                                                               try {
@@ -2805,22 +2827,22 @@ public class AsyncRawHrClient {
                                                       }
 
                                                       /**
-                                                       * Changes the given fields of an employee record; <code>issuedAt</code>, <code>validUntil</code> and <code>fileId</code> can be cleared with null.
+                                                       * Sets the trip's status to <code>approved</code>. <code>payroll/runs/create</code> without explicit lines adds the per diem of every approved trip ending in the run month as an untaxed addition and sets the trip's <code>payrollRunId</code>; reversing or cancelling the run releases the trip again. Answers 409 when the trip is not a draft.
                                                        */
-                                                      public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsUpdateHrResponse>> employeesRecordsUpdate(
-                                                          EmployeesRecordsUpdateHrRequest request) {
-                                                        return employeesRecordsUpdate(request,null);
+                                                      public CompletableFuture<NordletApiHttpResponse<BusinessTripsApproveHrResponse>> businessTripsApprove(
+                                                          BusinessTripsApproveHrRequest request) {
+                                                        return businessTripsApprove(request,null);
                                                       }
 
                                                       /**
-                                                       * Changes the given fields of an employee record; <code>issuedAt</code>, <code>validUntil</code> and <code>fileId</code> can be cleared with null.
+                                                       * Sets the trip's status to <code>approved</code>. <code>payroll/runs/create</code> without explicit lines adds the per diem of every approved trip ending in the run month as an untaxed addition and sets the trip's <code>payrollRunId</code>; reversing or cancelling the run releases the trip again. Answers 409 when the trip is not a draft.
                                                        */
-                                                      public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsUpdateHrResponse>> employeesRecordsUpdate(
-                                                          EmployeesRecordsUpdateHrRequest request,
+                                                      public CompletableFuture<NordletApiHttpResponse<BusinessTripsApproveHrResponse>> businessTripsApprove(
+                                                          BusinessTripsApproveHrRequest request,
                                                           RequestOptions requestOptions) {
                                                         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                          .addPathSegments("v1/hr/employees/records/update");if (requestOptions != null) {
+                                                          .addPathSegments("v1/hr/business-trips/approve");if (requestOptions != null) {
                                                             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                               httpUrl.addQueryParameter(_key, _value);
                                                             } );
@@ -2846,14 +2868,14 @@ public class AsyncRawHrClient {
                                                           if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                             okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                                           }
-                                                          CompletableFuture<NordletApiHttpResponse<EmployeesRecordsUpdateHrResponse>> future = new CompletableFuture<>();
+                                                          CompletableFuture<NordletApiHttpResponse<BusinessTripsApproveHrResponse>> future = new CompletableFuture<>();
                                                           client.newCall(okhttpRequest).enqueue(new Callback() {
                                                             @Override
                                                             public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                               try (ResponseBody responseBody = response.body()) {
                                                                 String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                 if (response.isSuccessful()) {
-                                                                  future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsUpdateHrResponse.class), response));
+                                                                  future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsApproveHrResponse.class), response));
                                                                   return;
                                                                 }
                                                                 try {
@@ -2904,22 +2926,22 @@ public class AsyncRawHrClient {
                                                         }
 
                                                         /**
-                                                         * Deletes an employee record.
+                                                         * Deletes a draft trip; answers 409 when the trip is not a draft.
                                                          */
-                                                        public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsDeleteHrResponse>> employeesRecordsDelete(
-                                                            EmployeesRecordsDeleteHrRequest request) {
-                                                          return employeesRecordsDelete(request,null);
+                                                        public CompletableFuture<NordletApiHttpResponse<BusinessTripsDeleteHrResponse>> businessTripsDelete(
+                                                            BusinessTripsDeleteHrRequest request) {
+                                                          return businessTripsDelete(request,null);
                                                         }
 
                                                         /**
-                                                         * Deletes an employee record.
+                                                         * Deletes a draft trip; answers 409 when the trip is not a draft.
                                                          */
-                                                        public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsDeleteHrResponse>> employeesRecordsDelete(
-                                                            EmployeesRecordsDeleteHrRequest request,
+                                                        public CompletableFuture<NordletApiHttpResponse<BusinessTripsDeleteHrResponse>> businessTripsDelete(
+                                                            BusinessTripsDeleteHrRequest request,
                                                             RequestOptions requestOptions) {
                                                           HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                            .addPathSegments("v1/hr/employees/records/delete");if (requestOptions != null) {
+                                                            .addPathSegments("v1/hr/business-trips/delete");if (requestOptions != null) {
                                                               requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                 httpUrl.addQueryParameter(_key, _value);
                                                               } );
@@ -2945,14 +2967,14 @@ public class AsyncRawHrClient {
                                                             if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                               okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                                             }
-                                                            CompletableFuture<NordletApiHttpResponse<EmployeesRecordsDeleteHrResponse>> future = new CompletableFuture<>();
+                                                            CompletableFuture<NordletApiHttpResponse<BusinessTripsDeleteHrResponse>> future = new CompletableFuture<>();
                                                             client.newCall(okhttpRequest).enqueue(new Callback() {
                                                               @Override
                                                               public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                                 try (ResponseBody responseBody = response.body()) {
                                                                   String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                   if (response.isSuccessful()) {
-                                                                    future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsDeleteHrResponse.class), response));
+                                                                    future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsDeleteHrResponse.class), response));
                                                                     return;
                                                                   }
                                                                   try {
@@ -3003,38 +3025,22 @@ public class AsyncRawHrClient {
                                                           }
 
                                                           /**
-                                                           * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
+                                                           * Adds an education, qualification, certificate or training record to an employee, optionally linked to one of the company's uploaded files (<code>fileId</code>).
                                                            */
-                                                          public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsListHrResponse>> employeesRecordsList(
-                                                              ) {
-                                                            return employeesRecordsList(EmployeesRecordsListHrRequest.builder().build());
+                                                          public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsCreateHrResponse>> employeesRecordsCreate(
+                                                              EmployeesRecordsCreateHrRequest request) {
+                                                            return employeesRecordsCreate(request,null);
                                                           }
 
                                                           /**
-                                                           * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
+                                                           * Adds an education, qualification, certificate or training record to an employee, optionally linked to one of the company's uploaded files (<code>fileId</code>).
                                                            */
-                                                          public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsListHrResponse>> employeesRecordsList(
-                                                              RequestOptions requestOptions) {
-                                                            return employeesRecordsList(EmployeesRecordsListHrRequest.builder().build(),requestOptions);
-                                                          }
-
-                                                          /**
-                                                           * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
-                                                           */
-                                                          public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsListHrResponse>> employeesRecordsList(
-                                                              EmployeesRecordsListHrRequest request) {
-                                                            return employeesRecordsList(request,null);
-                                                          }
-
-                                                          /**
-                                                           * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
-                                                           */
-                                                          public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsListHrResponse>> employeesRecordsList(
-                                                              EmployeesRecordsListHrRequest request,
+                                                          public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsCreateHrResponse>> employeesRecordsCreate(
+                                                              EmployeesRecordsCreateHrRequest request,
                                                               RequestOptions requestOptions) {
                                                             HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                              .addPathSegments("v1/hr/employees/records/list");if (requestOptions != null) {
+                                                              .addPathSegments("v1/hr/employees/records/create");if (requestOptions != null) {
                                                                 requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                   httpUrl.addQueryParameter(_key, _value);
                                                                 } );
@@ -3060,14 +3066,14 @@ public class AsyncRawHrClient {
                                                               if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                                 okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                                               }
-                                                              CompletableFuture<NordletApiHttpResponse<EmployeesRecordsListHrResponse>> future = new CompletableFuture<>();
+                                                              CompletableFuture<NordletApiHttpResponse<EmployeesRecordsCreateHrResponse>> future = new CompletableFuture<>();
                                                               client.newCall(okhttpRequest).enqueue(new Callback() {
                                                                 @Override
                                                                 public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                                   try (ResponseBody responseBody = response.body()) {
                                                                     String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                     if (response.isSuccessful()) {
-                                                                      future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsListHrResponse.class), response));
+                                                                      future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsCreateHrResponse.class), response));
                                                                       return;
                                                                     }
                                                                     try {
@@ -3118,22 +3124,22 @@ public class AsyncRawHrClient {
                                                             }
 
                                                             /**
-                                                             * Lists the files uploaded against an employee, newest first.
+                                                             * Changes the given fields of an employee record; <code>issuedAt</code>, <code>validUntil</code> and <code>fileId</code> can be cleared with null.
                                                              */
-                                                            public CompletableFuture<NordletApiHttpResponse<EmployeesAttachmentsListHrResponse>> employeesAttachmentsList(
-                                                                EmployeesAttachmentsListHrRequest request) {
-                                                              return employeesAttachmentsList(request,null);
+                                                            public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsUpdateHrResponse>> employeesRecordsUpdate(
+                                                                EmployeesRecordsUpdateHrRequest request) {
+                                                              return employeesRecordsUpdate(request,null);
                                                             }
 
                                                             /**
-                                                             * Lists the files uploaded against an employee, newest first.
+                                                             * Changes the given fields of an employee record; <code>issuedAt</code>, <code>validUntil</code> and <code>fileId</code> can be cleared with null.
                                                              */
-                                                            public CompletableFuture<NordletApiHttpResponse<EmployeesAttachmentsListHrResponse>> employeesAttachmentsList(
-                                                                EmployeesAttachmentsListHrRequest request,
+                                                            public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsUpdateHrResponse>> employeesRecordsUpdate(
+                                                                EmployeesRecordsUpdateHrRequest request,
                                                                 RequestOptions requestOptions) {
                                                               HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                .addPathSegments("v1/hr/employees/attachments/list");if (requestOptions != null) {
+                                                                .addPathSegments("v1/hr/employees/records/update");if (requestOptions != null) {
                                                                   requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                     httpUrl.addQueryParameter(_key, _value);
                                                                   } );
@@ -3159,14 +3165,14 @@ public class AsyncRawHrClient {
                                                                 if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                                   okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                                                 }
-                                                                CompletableFuture<NordletApiHttpResponse<EmployeesAttachmentsListHrResponse>> future = new CompletableFuture<>();
+                                                                CompletableFuture<NordletApiHttpResponse<EmployeesRecordsUpdateHrResponse>> future = new CompletableFuture<>();
                                                                 client.newCall(okhttpRequest).enqueue(new Callback() {
                                                                   @Override
                                                                   public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                                     try (ResponseBody responseBody = response.body()) {
                                                                       String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                       if (response.isSuccessful()) {
-                                                                        future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesAttachmentsListHrResponse.class), response));
+                                                                        future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsUpdateHrResponse.class), response));
                                                                         return;
                                                                       }
                                                                       try {
@@ -3217,22 +3223,22 @@ public class AsyncRawHrClient {
                                                               }
 
                                                               /**
-                                                               * Builds the timesheet of the month for every employee with a contract in it, or for one employee with <code>employeeId</code>, replacing any existing timesheet: the Monday to Friday days within the contract get the contract's daily hours (its weekly hours over five), and the public holidays of the company's country (of its region, from the address <code>subdivision</code>, where they differ) are <code>holiday</code> days with 0 hours. Answers 422 when no contract covers the month.
+                                                               * Deletes an employee record.
                                                                */
-                                                              public CompletableFuture<NordletApiHttpResponse<TimesheetsGenerateHrResponse>> timesheetsGenerate(
-                                                                  TimesheetsGenerateHrRequest request) {
-                                                                return timesheetsGenerate(request,null);
+                                                              public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsDeleteHrResponse>> employeesRecordsDelete(
+                                                                  EmployeesRecordsDeleteHrRequest request) {
+                                                                return employeesRecordsDelete(request,null);
                                                               }
 
                                                               /**
-                                                               * Builds the timesheet of the month for every employee with a contract in it, or for one employee with <code>employeeId</code>, replacing any existing timesheet: the Monday to Friday days within the contract get the contract's daily hours (its weekly hours over five), and the public holidays of the company's country (of its region, from the address <code>subdivision</code>, where they differ) are <code>holiday</code> days with 0 hours. Answers 422 when no contract covers the month.
+                                                               * Deletes an employee record.
                                                                */
-                                                              public CompletableFuture<NordletApiHttpResponse<TimesheetsGenerateHrResponse>> timesheetsGenerate(
-                                                                  TimesheetsGenerateHrRequest request,
+                                                              public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsDeleteHrResponse>> employeesRecordsDelete(
+                                                                  EmployeesRecordsDeleteHrRequest request,
                                                                   RequestOptions requestOptions) {
                                                                 HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                  .addPathSegments("v1/hr/timesheets/generate");if (requestOptions != null) {
+                                                                  .addPathSegments("v1/hr/employees/records/delete");if (requestOptions != null) {
                                                                     requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                       httpUrl.addQueryParameter(_key, _value);
                                                                     } );
@@ -3258,14 +3264,14 @@ public class AsyncRawHrClient {
                                                                   if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                                     okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                                                   }
-                                                                  CompletableFuture<NordletApiHttpResponse<TimesheetsGenerateHrResponse>> future = new CompletableFuture<>();
+                                                                  CompletableFuture<NordletApiHttpResponse<EmployeesRecordsDeleteHrResponse>> future = new CompletableFuture<>();
                                                                   client.newCall(okhttpRequest).enqueue(new Callback() {
                                                                     @Override
                                                                     public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                                       try (ResponseBody responseBody = response.body()) {
                                                                         String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                         if (response.isSuccessful()) {
-                                                                          future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsGenerateHrResponse.class), response));
+                                                                          future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsDeleteHrResponse.class), response));
                                                                           return;
                                                                         }
                                                                         try {
@@ -3316,22 +3322,38 @@ public class AsyncRawHrClient {
                                                                 }
 
                                                                 /**
-                                                                 * Creates or replaces the timesheet of an employee for a month from the given days; <code>workedDays</code> and <code>workedHours</code> count the <code>work</code> and <code>business_trip</code> days with hours. Answers 422 for a day outside the month, a day given twice or more than 24 hours in a day. <code>payroll/runs/create</code> reads the timesheets of the months a run's period touches for the paid days, the days worked and the business-trip days of the period.
+                                                                 * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
                                                                  */
-                                                                public CompletableFuture<NordletApiHttpResponse<TimesheetsUpsertHrResponse>> timesheetsUpsert(
-                                                                    TimesheetsUpsertHrRequest request) {
-                                                                  return timesheetsUpsert(request,null);
+                                                                public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsListHrResponse>> employeesRecordsList(
+                                                                    ) {
+                                                                  return employeesRecordsList(EmployeesRecordsListHrRequest.builder().build());
                                                                 }
 
                                                                 /**
-                                                                 * Creates or replaces the timesheet of an employee for a month from the given days; <code>workedDays</code> and <code>workedHours</code> count the <code>work</code> and <code>business_trip</code> days with hours. Answers 422 for a day outside the month, a day given twice or more than 24 hours in a day. <code>payroll/runs/create</code> reads the timesheets of the months a run's period touches for the paid days, the days worked and the business-trip days of the period.
+                                                                 * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
                                                                  */
-                                                                public CompletableFuture<NordletApiHttpResponse<TimesheetsUpsertHrResponse>> timesheetsUpsert(
-                                                                    TimesheetsUpsertHrRequest request,
+                                                                public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsListHrResponse>> employeesRecordsList(
+                                                                    RequestOptions requestOptions) {
+                                                                  return employeesRecordsList(EmployeesRecordsListHrRequest.builder().build(),requestOptions);
+                                                                }
+
+                                                                /**
+                                                                 * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
+                                                                 */
+                                                                public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsListHrResponse>> employeesRecordsList(
+                                                                    EmployeesRecordsListHrRequest request) {
+                                                                  return employeesRecordsList(request,null);
+                                                                }
+
+                                                                /**
+                                                                 * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
+                                                                 */
+                                                                public CompletableFuture<NordletApiHttpResponse<EmployeesRecordsListHrResponse>> employeesRecordsList(
+                                                                    EmployeesRecordsListHrRequest request,
                                                                     RequestOptions requestOptions) {
                                                                   HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                    .addPathSegments("v1/hr/timesheets/upsert");if (requestOptions != null) {
+                                                                    .addPathSegments("v1/hr/employees/records/list");if (requestOptions != null) {
                                                                       requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                         httpUrl.addQueryParameter(_key, _value);
                                                                       } );
@@ -3357,14 +3379,14 @@ public class AsyncRawHrClient {
                                                                     if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                                       okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                                                     }
-                                                                    CompletableFuture<NordletApiHttpResponse<TimesheetsUpsertHrResponse>> future = new CompletableFuture<>();
+                                                                    CompletableFuture<NordletApiHttpResponse<EmployeesRecordsListHrResponse>> future = new CompletableFuture<>();
                                                                     client.newCall(okhttpRequest).enqueue(new Callback() {
                                                                       @Override
                                                                       public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                                         try (ResponseBody responseBody = response.body()) {
                                                                           String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                           if (response.isSuccessful()) {
-                                                                            future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsUpsertHrResponse.class), response));
+                                                                            future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsListHrResponse.class), response));
                                                                             return;
                                                                           }
                                                                           try {
@@ -3415,22 +3437,22 @@ public class AsyncRawHrClient {
                                                                   }
 
                                                                   /**
-                                                                   * Reads the timesheet of an employee for a month.
+                                                                   * Lists the files uploaded against an employee, newest first.
                                                                    */
-                                                                  public CompletableFuture<NordletApiHttpResponse<TimesheetsGetHrResponse>> timesheetsGet(
-                                                                      TimesheetsGetHrRequest request) {
-                                                                    return timesheetsGet(request,null);
+                                                                  public CompletableFuture<NordletApiHttpResponse<EmployeesAttachmentsListHrResponse>> employeesAttachmentsList(
+                                                                      EmployeesAttachmentsListHrRequest request) {
+                                                                    return employeesAttachmentsList(request,null);
                                                                   }
 
                                                                   /**
-                                                                   * Reads the timesheet of an employee for a month.
+                                                                   * Lists the files uploaded against an employee, newest first.
                                                                    */
-                                                                  public CompletableFuture<NordletApiHttpResponse<TimesheetsGetHrResponse>> timesheetsGet(
-                                                                      TimesheetsGetHrRequest request,
+                                                                  public CompletableFuture<NordletApiHttpResponse<EmployeesAttachmentsListHrResponse>> employeesAttachmentsList(
+                                                                      EmployeesAttachmentsListHrRequest request,
                                                                       RequestOptions requestOptions) {
                                                                     HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                      .addPathSegments("v1/hr/timesheets/get");if (requestOptions != null) {
+                                                                      .addPathSegments("v1/hr/employees/attachments/list");if (requestOptions != null) {
                                                                         requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                           httpUrl.addQueryParameter(_key, _value);
                                                                         } );
@@ -3456,14 +3478,14 @@ public class AsyncRawHrClient {
                                                                       if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                                         okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                                                       }
-                                                                      CompletableFuture<NordletApiHttpResponse<TimesheetsGetHrResponse>> future = new CompletableFuture<>();
+                                                                      CompletableFuture<NordletApiHttpResponse<EmployeesAttachmentsListHrResponse>> future = new CompletableFuture<>();
                                                                       client.newCall(okhttpRequest).enqueue(new Callback() {
                                                                         @Override
                                                                         public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                                           try (ResponseBody responseBody = response.body()) {
                                                                             String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                             if (response.isSuccessful()) {
-                                                                              future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsGetHrResponse.class), response));
+                                                                              future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesAttachmentsListHrResponse.class), response));
                                                                               return;
                                                                             }
                                                                             try {
@@ -3514,22 +3536,22 @@ public class AsyncRawHrClient {
                                                                     }
 
                                                                     /**
-                                                                     * Lists the timesheets of a month, ordered by employee name.
+                                                                     * Builds the timesheet of the month for every employee with a contract in it, or for one employee with <code>employeeId</code>, replacing any existing timesheet: the Monday to Friday days within the contract get the contract's daily hours (its weekly hours over five), and the public holidays of the company's country (of its region, from the address <code>subdivision</code>, where they differ) are <code>holiday</code> days with 0 hours. Answers 422 when no contract covers the month.
                                                                      */
-                                                                    public CompletableFuture<NordletApiHttpResponse<TimesheetsListHrResponse>> timesheetsList(
-                                                                        TimesheetsListHrRequest request) {
-                                                                      return timesheetsList(request,null);
+                                                                    public CompletableFuture<NordletApiHttpResponse<TimesheetsGenerateHrResponse>> timesheetsGenerate(
+                                                                        TimesheetsGenerateHrRequest request) {
+                                                                      return timesheetsGenerate(request,null);
                                                                     }
 
                                                                     /**
-                                                                     * Lists the timesheets of a month, ordered by employee name.
+                                                                     * Builds the timesheet of the month for every employee with a contract in it, or for one employee with <code>employeeId</code>, replacing any existing timesheet: the Monday to Friday days within the contract get the contract's daily hours (its weekly hours over five), and the public holidays of the company's country (of its region, from the address <code>subdivision</code>, where they differ) are <code>holiday</code> days with 0 hours. Answers 422 when no contract covers the month.
                                                                      */
-                                                                    public CompletableFuture<NordletApiHttpResponse<TimesheetsListHrResponse>> timesheetsList(
-                                                                        TimesheetsListHrRequest request,
+                                                                    public CompletableFuture<NordletApiHttpResponse<TimesheetsGenerateHrResponse>> timesheetsGenerate(
+                                                                        TimesheetsGenerateHrRequest request,
                                                                         RequestOptions requestOptions) {
                                                                       HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                        .addPathSegments("v1/hr/timesheets/list");if (requestOptions != null) {
+                                                                        .addPathSegments("v1/hr/timesheets/generate");if (requestOptions != null) {
                                                                           requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                             httpUrl.addQueryParameter(_key, _value);
                                                                           } );
@@ -3555,14 +3577,14 @@ public class AsyncRawHrClient {
                                                                         if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                                           okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                                                         }
-                                                                        CompletableFuture<NordletApiHttpResponse<TimesheetsListHrResponse>> future = new CompletableFuture<>();
+                                                                        CompletableFuture<NordletApiHttpResponse<TimesheetsGenerateHrResponse>> future = new CompletableFuture<>();
                                                                         client.newCall(okhttpRequest).enqueue(new Callback() {
                                                                           @Override
                                                                           public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                                             try (ResponseBody responseBody = response.body()) {
                                                                               String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                               if (response.isSuccessful()) {
-                                                                                future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsListHrResponse.class), response));
+                                                                                future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsGenerateHrResponse.class), response));
                                                                                 return;
                                                                               }
                                                                               try {
@@ -3613,22 +3635,22 @@ public class AsyncRawHrClient {
                                                                       }
 
                                                                       /**
-                                                                       * Deletes a timesheet.
+                                                                       * Creates or replaces the timesheet of an employee for a month from the given days; <code>workedDays</code> and <code>workedHours</code> count the <code>work</code> and <code>business_trip</code> days with hours. Answers 422 for a day outside the month, a day given twice or more than 24 hours in a day. <code>payroll/runs/create</code> reads the timesheets of the months a run's period touches for the paid days, the days worked and the business-trip days of the period.
                                                                        */
-                                                                      public CompletableFuture<NordletApiHttpResponse<TimesheetsDeleteHrResponse>> timesheetsDelete(
-                                                                          TimesheetsDeleteHrRequest request) {
-                                                                        return timesheetsDelete(request,null);
+                                                                      public CompletableFuture<NordletApiHttpResponse<TimesheetsUpsertHrResponse>> timesheetsUpsert(
+                                                                          TimesheetsUpsertHrRequest request) {
+                                                                        return timesheetsUpsert(request,null);
                                                                       }
 
                                                                       /**
-                                                                       * Deletes a timesheet.
+                                                                       * Creates or replaces the timesheet of an employee for a month from the given days; <code>workedDays</code> and <code>workedHours</code> count the <code>work</code> and <code>business_trip</code> days with hours. Answers 422 for a day outside the month, a day given twice or more than 24 hours in a day. <code>payroll/runs/create</code> reads the timesheets of the months a run's period touches for the paid days, the days worked and the business-trip days of the period.
                                                                        */
-                                                                      public CompletableFuture<NordletApiHttpResponse<TimesheetsDeleteHrResponse>> timesheetsDelete(
-                                                                          TimesheetsDeleteHrRequest request,
+                                                                      public CompletableFuture<NordletApiHttpResponse<TimesheetsUpsertHrResponse>> timesheetsUpsert(
+                                                                          TimesheetsUpsertHrRequest request,
                                                                           RequestOptions requestOptions) {
                                                                         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                          .addPathSegments("v1/hr/timesheets/delete");if (requestOptions != null) {
+                                                                          .addPathSegments("v1/hr/timesheets/upsert");if (requestOptions != null) {
                                                                             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                               httpUrl.addQueryParameter(_key, _value);
                                                                             } );
@@ -3654,14 +3676,14 @@ public class AsyncRawHrClient {
                                                                           if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
                                                                             okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
                                                                           }
-                                                                          CompletableFuture<NordletApiHttpResponse<TimesheetsDeleteHrResponse>> future = new CompletableFuture<>();
+                                                                          CompletableFuture<NordletApiHttpResponse<TimesheetsUpsertHrResponse>> future = new CompletableFuture<>();
                                                                           client.newCall(okhttpRequest).enqueue(new Callback() {
                                                                             @Override
                                                                             public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
                                                                               try (ResponseBody responseBody = response.body()) {
                                                                                 String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                                 if (response.isSuccessful()) {
-                                                                                  future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsDeleteHrResponse.class), response));
+                                                                                  future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsUpsertHrResponse.class), response));
                                                                                   return;
                                                                                 }
                                                                                 try {
@@ -3710,4 +3732,301 @@ public class AsyncRawHrClient {
                                                                           });
                                                                           return future;
                                                                         }
-                                                                      }
+
+                                                                        /**
+                                                                         * Reads the timesheet of an employee for a month.
+                                                                         */
+                                                                        public CompletableFuture<NordletApiHttpResponse<TimesheetsGetHrResponse>> timesheetsGet(
+                                                                            TimesheetsGetHrRequest request) {
+                                                                          return timesheetsGet(request,null);
+                                                                        }
+
+                                                                        /**
+                                                                         * Reads the timesheet of an employee for a month.
+                                                                         */
+                                                                        public CompletableFuture<NordletApiHttpResponse<TimesheetsGetHrResponse>> timesheetsGet(
+                                                                            TimesheetsGetHrRequest request,
+                                                                            RequestOptions requestOptions) {
+                                                                          HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
+
+                                                                            .addPathSegments("v1/hr/timesheets/get");if (requestOptions != null) {
+                                                                              requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                                                                                httpUrl.addQueryParameter(_key, _value);
+                                                                              } );
+                                                                            }
+                                                                            RequestBody body;
+                                                                            try {
+                                                                              body = RequestBody.create(ObjectMappers.JSON_MAPPER.writeValueAsBytes(request), MediaTypes.APPLICATION_JSON);
+                                                                            }
+                                                                            catch(JsonProcessingException e) {
+                                                                              throw new NordletApiException("Failed to serialize request", e);
+                                                                            }
+                                                                            Request okhttpRequest = new Request.Builder()
+                                                                              .url(httpUrl.build())
+                                                                              .method("POST", body)
+                                                                              .headers(Headers.of(clientOptions.headers(requestOptions)))
+                                                                              .addHeader("Content-Type", "application/json")
+                                                                              .addHeader("Accept", "application/json")
+                                                                              .build();
+                                                                            OkHttpClient client = clientOptions.httpClient();
+                                                                            if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+                                                                              client = clientOptions.httpClientWithTimeout(requestOptions);
+                                                                            }
+                                                                            if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+                                                                              okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
+                                                                            }
+                                                                            CompletableFuture<NordletApiHttpResponse<TimesheetsGetHrResponse>> future = new CompletableFuture<>();
+                                                                            client.newCall(okhttpRequest).enqueue(new Callback() {
+                                                                              @Override
+                                                                              public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                                                                                try (ResponseBody responseBody = response.body()) {
+                                                                                  String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                                                                                  if (response.isSuccessful()) {
+                                                                                    future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsGetHrResponse.class), response));
+                                                                                    return;
+                                                                                  }
+                                                                                  try {
+                                                                                    switch (response.code()) {
+                                                                                      case 400:future.completeExceptionally(new BadRequestError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                      return;
+                                                                                      case 401:future.completeExceptionally(new UnauthorizedError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                      return;
+                                                                                      case 402:future.completeExceptionally(new PaymentRequiredError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                      return;
+                                                                                      case 403:future.completeExceptionally(new ForbiddenError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                      return;
+                                                                                      case 404:future.completeExceptionally(new NotFoundError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                      return;
+                                                                                      case 409:future.completeExceptionally(new ConflictError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                      return;
+                                                                                      case 413:future.completeExceptionally(new ContentTooLargeError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                      return;
+                                                                                      case 422:future.completeExceptionally(new UnprocessableEntityError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                      return;
+                                                                                      case 429:future.completeExceptionally(new TooManyRequestsError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                      return;
+                                                                                      case 500:future.completeExceptionally(new InternalServerError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                      return;
+                                                                                    }
+                                                                                  }
+                                                                                  catch (JsonProcessingException ignored) {
+                                                                                    // unable to map error response, throwing generic error
+                                                                                  }
+                                                                                  Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                                                                                  future.completeExceptionally(new NordletApiApiException("Error with status code " + response.code(), response.code(), errorBody, response));
+                                                                                  return;
+                                                                                }
+                                                                                catch (JsonProcessingException e) {
+                                                                                  future.completeExceptionally(new NordletApiException("Failed to deserialize response: " + e.getMessage(), e));
+                                                                                }
+                                                                                catch (IOException e) {
+                                                                                  future.completeExceptionally(new NordletApiException("Network error executing HTTP request", e));
+                                                                                }
+                                                                              }
+
+                                                                              @Override
+                                                                              public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                                                                                future.completeExceptionally(new NordletApiException("Network error executing HTTP request", e));
+                                                                              }
+                                                                            });
+                                                                            return future;
+                                                                          }
+
+                                                                          /**
+                                                                           * Lists the timesheets of a month, ordered by employee name.
+                                                                           */
+                                                                          public CompletableFuture<NordletApiHttpResponse<TimesheetsListHrResponse>> timesheetsList(
+                                                                              TimesheetsListHrRequest request) {
+                                                                            return timesheetsList(request,null);
+                                                                          }
+
+                                                                          /**
+                                                                           * Lists the timesheets of a month, ordered by employee name.
+                                                                           */
+                                                                          public CompletableFuture<NordletApiHttpResponse<TimesheetsListHrResponse>> timesheetsList(
+                                                                              TimesheetsListHrRequest request,
+                                                                              RequestOptions requestOptions) {
+                                                                            HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
+
+                                                                              .addPathSegments("v1/hr/timesheets/list");if (requestOptions != null) {
+                                                                                requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                                                                                  httpUrl.addQueryParameter(_key, _value);
+                                                                                } );
+                                                                              }
+                                                                              RequestBody body;
+                                                                              try {
+                                                                                body = RequestBody.create(ObjectMappers.JSON_MAPPER.writeValueAsBytes(request), MediaTypes.APPLICATION_JSON);
+                                                                              }
+                                                                              catch(JsonProcessingException e) {
+                                                                                throw new NordletApiException("Failed to serialize request", e);
+                                                                              }
+                                                                              Request okhttpRequest = new Request.Builder()
+                                                                                .url(httpUrl.build())
+                                                                                .method("POST", body)
+                                                                                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                                                                                .addHeader("Content-Type", "application/json")
+                                                                                .addHeader("Accept", "application/json")
+                                                                                .build();
+                                                                              OkHttpClient client = clientOptions.httpClient();
+                                                                              if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+                                                                                client = clientOptions.httpClientWithTimeout(requestOptions);
+                                                                              }
+                                                                              if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+                                                                                okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
+                                                                              }
+                                                                              CompletableFuture<NordletApiHttpResponse<TimesheetsListHrResponse>> future = new CompletableFuture<>();
+                                                                              client.newCall(okhttpRequest).enqueue(new Callback() {
+                                                                                @Override
+                                                                                public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                                                                                  try (ResponseBody responseBody = response.body()) {
+                                                                                    String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                                                                                    if (response.isSuccessful()) {
+                                                                                      future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsListHrResponse.class), response));
+                                                                                      return;
+                                                                                    }
+                                                                                    try {
+                                                                                      switch (response.code()) {
+                                                                                        case 400:future.completeExceptionally(new BadRequestError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                        return;
+                                                                                        case 401:future.completeExceptionally(new UnauthorizedError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                        return;
+                                                                                        case 402:future.completeExceptionally(new PaymentRequiredError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                        return;
+                                                                                        case 403:future.completeExceptionally(new ForbiddenError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                        return;
+                                                                                        case 404:future.completeExceptionally(new NotFoundError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                        return;
+                                                                                        case 409:future.completeExceptionally(new ConflictError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                        return;
+                                                                                        case 413:future.completeExceptionally(new ContentTooLargeError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                        return;
+                                                                                        case 422:future.completeExceptionally(new UnprocessableEntityError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                        return;
+                                                                                        case 429:future.completeExceptionally(new TooManyRequestsError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                        return;
+                                                                                        case 500:future.completeExceptionally(new InternalServerError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                        return;
+                                                                                      }
+                                                                                    }
+                                                                                    catch (JsonProcessingException ignored) {
+                                                                                      // unable to map error response, throwing generic error
+                                                                                    }
+                                                                                    Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                                                                                    future.completeExceptionally(new NordletApiApiException("Error with status code " + response.code(), response.code(), errorBody, response));
+                                                                                    return;
+                                                                                  }
+                                                                                  catch (JsonProcessingException e) {
+                                                                                    future.completeExceptionally(new NordletApiException("Failed to deserialize response: " + e.getMessage(), e));
+                                                                                  }
+                                                                                  catch (IOException e) {
+                                                                                    future.completeExceptionally(new NordletApiException("Network error executing HTTP request", e));
+                                                                                  }
+                                                                                }
+
+                                                                                @Override
+                                                                                public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                                                                                  future.completeExceptionally(new NordletApiException("Network error executing HTTP request", e));
+                                                                                }
+                                                                              });
+                                                                              return future;
+                                                                            }
+
+                                                                            /**
+                                                                             * Deletes a timesheet.
+                                                                             */
+                                                                            public CompletableFuture<NordletApiHttpResponse<TimesheetsDeleteHrResponse>> timesheetsDelete(
+                                                                                TimesheetsDeleteHrRequest request) {
+                                                                              return timesheetsDelete(request,null);
+                                                                            }
+
+                                                                            /**
+                                                                             * Deletes a timesheet.
+                                                                             */
+                                                                            public CompletableFuture<NordletApiHttpResponse<TimesheetsDeleteHrResponse>> timesheetsDelete(
+                                                                                TimesheetsDeleteHrRequest request,
+                                                                                RequestOptions requestOptions) {
+                                                                              HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
+
+                                                                                .addPathSegments("v1/hr/timesheets/delete");if (requestOptions != null) {
+                                                                                  requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                                                                                    httpUrl.addQueryParameter(_key, _value);
+                                                                                  } );
+                                                                                }
+                                                                                RequestBody body;
+                                                                                try {
+                                                                                  body = RequestBody.create(ObjectMappers.JSON_MAPPER.writeValueAsBytes(request), MediaTypes.APPLICATION_JSON);
+                                                                                }
+                                                                                catch(JsonProcessingException e) {
+                                                                                  throw new NordletApiException("Failed to serialize request", e);
+                                                                                }
+                                                                                Request okhttpRequest = new Request.Builder()
+                                                                                  .url(httpUrl.build())
+                                                                                  .method("POST", body)
+                                                                                  .headers(Headers.of(clientOptions.headers(requestOptions)))
+                                                                                  .addHeader("Content-Type", "application/json")
+                                                                                  .addHeader("Accept", "application/json")
+                                                                                  .build();
+                                                                                OkHttpClient client = clientOptions.httpClient();
+                                                                                if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+                                                                                  client = clientOptions.httpClientWithTimeout(requestOptions);
+                                                                                }
+                                                                                if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+                                                                                  okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
+                                                                                }
+                                                                                CompletableFuture<NordletApiHttpResponse<TimesheetsDeleteHrResponse>> future = new CompletableFuture<>();
+                                                                                client.newCall(okhttpRequest).enqueue(new Callback() {
+                                                                                  @Override
+                                                                                  public void onResponse(@NotNull Call call, @NotNull Response response) throws IOException {
+                                                                                    try (ResponseBody responseBody = response.body()) {
+                                                                                      String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                                                                                      if (response.isSuccessful()) {
+                                                                                        future.complete(new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsDeleteHrResponse.class), response));
+                                                                                        return;
+                                                                                      }
+                                                                                      try {
+                                                                                        switch (response.code()) {
+                                                                                          case 400:future.completeExceptionally(new BadRequestError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                          return;
+                                                                                          case 401:future.completeExceptionally(new UnauthorizedError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                          return;
+                                                                                          case 402:future.completeExceptionally(new PaymentRequiredError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                          return;
+                                                                                          case 403:future.completeExceptionally(new ForbiddenError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                          return;
+                                                                                          case 404:future.completeExceptionally(new NotFoundError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                          return;
+                                                                                          case 409:future.completeExceptionally(new ConflictError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                          return;
+                                                                                          case 413:future.completeExceptionally(new ContentTooLargeError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                          return;
+                                                                                          case 422:future.completeExceptionally(new UnprocessableEntityError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                          return;
+                                                                                          case 429:future.completeExceptionally(new TooManyRequestsError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                          return;
+                                                                                          case 500:future.completeExceptionally(new InternalServerError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response));
+                                                                                          return;
+                                                                                        }
+                                                                                      }
+                                                                                      catch (JsonProcessingException ignored) {
+                                                                                        // unable to map error response, throwing generic error
+                                                                                      }
+                                                                                      Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                                                                                      future.completeExceptionally(new NordletApiApiException("Error with status code " + response.code(), response.code(), errorBody, response));
+                                                                                      return;
+                                                                                    }
+                                                                                    catch (JsonProcessingException e) {
+                                                                                      future.completeExceptionally(new NordletApiException("Failed to deserialize response: " + e.getMessage(), e));
+                                                                                    }
+                                                                                    catch (IOException e) {
+                                                                                      future.completeExceptionally(new NordletApiException("Network error executing HTTP request", e));
+                                                                                    }
+                                                                                  }
+
+                                                                                  @Override
+                                                                                  public void onFailure(@NotNull Call call, @NotNull IOException e) {
+                                                                                    future.completeExceptionally(new NordletApiException("Network error executing HTTP request", e));
+                                                                                  }
+                                                                                });
+                                                                                return future;
+                                                                              }
+                                                                            }

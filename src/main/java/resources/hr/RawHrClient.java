@@ -44,7 +44,10 @@ import com.nordlet.api.resources.hr.requests.EmployeesRecordsListHrRequest;
 import com.nordlet.api.resources.hr.requests.EmployeesRecordsUpdateHrRequest;
 import com.nordlet.api.resources.hr.requests.EmployeesUpdateHrRequest;
 import com.nordlet.api.resources.hr.requests.IncapacityCertificatesCreateHrRequest;
+import com.nordlet.api.resources.hr.requests.IncapacityCertificatesDeleteHrRequest;
 import com.nordlet.api.resources.hr.requests.IncapacityCertificatesListHrRequest;
+import com.nordlet.api.resources.hr.requests.IncapacityCertificatesTypesHrRequest;
+import com.nordlet.api.resources.hr.requests.IncapacityCertificatesUpdateHrRequest;
 import com.nordlet.api.resources.hr.requests.LeaveBalancesListHrRequest;
 import com.nordlet.api.resources.hr.requests.LeaveBalancesSetHrRequest;
 import com.nordlet.api.resources.hr.requests.PerDiemRatesCreateHrRequest;
@@ -79,7 +82,10 @@ import com.nordlet.api.resources.hr.types.EmployeesRecordsListHrResponse;
 import com.nordlet.api.resources.hr.types.EmployeesRecordsUpdateHrResponse;
 import com.nordlet.api.resources.hr.types.EmployeesUpdateHrResponse;
 import com.nordlet.api.resources.hr.types.IncapacityCertificatesCreateHrResponse;
+import com.nordlet.api.resources.hr.types.IncapacityCertificatesDeleteHrResponse;
 import com.nordlet.api.resources.hr.types.IncapacityCertificatesListHrResponse;
+import com.nordlet.api.resources.hr.types.IncapacityCertificatesTypesHrResponse;
+import com.nordlet.api.resources.hr.types.IncapacityCertificatesUpdateHrResponse;
 import com.nordlet.api.resources.hr.types.LeaveBalancesListHrResponse;
 import com.nordlet.api.resources.hr.types.LeaveBalancesSetHrResponse;
 import com.nordlet.api.resources.hr.types.PerDiemRatesCreateHrResponse;
@@ -1315,22 +1321,38 @@ public class RawHrClient {
                                 }
 
                                 /**
-                                 * Records a sick-leave certificate of an employee. Answers 422 when <code>toDate</code> is before <code>fromDate</code>. <code>payroll/runs/create</code> warns when a certificate covers working days of a month that has no timesheet.
+                                 * Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
                                  */
-                                public NordletApiHttpResponse<IncapacityCertificatesCreateHrResponse> incapacityCertificatesCreate(
-                                    IncapacityCertificatesCreateHrRequest request) {
-                                  return incapacityCertificatesCreate(request,null);
+                                public NordletApiHttpResponse<IncapacityCertificatesTypesHrResponse> incapacityCertificatesTypes(
+                                    ) {
+                                  return incapacityCertificatesTypes(IncapacityCertificatesTypesHrRequest.builder().build());
                                 }
 
                                 /**
-                                 * Records a sick-leave certificate of an employee. Answers 422 when <code>toDate</code> is before <code>fromDate</code>. <code>payroll/runs/create</code> warns when a certificate covers working days of a month that has no timesheet.
+                                 * Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
                                  */
-                                public NordletApiHttpResponse<IncapacityCertificatesCreateHrResponse> incapacityCertificatesCreate(
-                                    IncapacityCertificatesCreateHrRequest request,
+                                public NordletApiHttpResponse<IncapacityCertificatesTypesHrResponse> incapacityCertificatesTypes(
+                                    RequestOptions requestOptions) {
+                                  return incapacityCertificatesTypes(IncapacityCertificatesTypesHrRequest.builder().build(),requestOptions);
+                                }
+
+                                /**
+                                 * Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+                                 */
+                                public NordletApiHttpResponse<IncapacityCertificatesTypesHrResponse> incapacityCertificatesTypes(
+                                    IncapacityCertificatesTypesHrRequest request) {
+                                  return incapacityCertificatesTypes(request,null);
+                                }
+
+                                /**
+                                 * Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+                                 */
+                                public NordletApiHttpResponse<IncapacityCertificatesTypesHrResponse> incapacityCertificatesTypes(
+                                    IncapacityCertificatesTypesHrRequest request,
                                     RequestOptions requestOptions) {
                                   HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                    .addPathSegments("v1/hr/incapacity-certificates/create");if (requestOptions != null) {
+                                    .addPathSegments("v1/hr/incapacity-certificates/types");if (requestOptions != null) {
                                       requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                         httpUrl.addQueryParameter(_key, _value);
                                       } );
@@ -1360,7 +1382,7 @@ public class RawHrClient {
                                       ResponseBody responseBody = response.body();
                                       String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                       if (response.isSuccessful()) {
-                                        return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, IncapacityCertificatesCreateHrResponse.class), response);
+                                        return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, IncapacityCertificatesTypesHrResponse.class), response);
                                       }
                                       try {
                                         switch (response.code()) {
@@ -1391,38 +1413,22 @@ public class RawHrClient {
                                   }
 
                                   /**
-                                   * Lists incapacity certificates; filterable by <code>employeeId</code> and <code>number</code>, sortable by <code>fromDate</code> and <code>number</code>.
+                                   * Records a typed incapacity or absence certificate of an employee. Pass <code>type</code> from <code>hr/incapacity-certificates/types</code> so payroll, termination calculations, tax returns (such as HU 2608M-08 / 2708M-08 rows 526-538) and employment certificates classify it accurately; <code>reason</code> is an optional human-readable note. Answers 422 when <code>toDate</code> is before <code>fromDate</code> or <code>type</code> is not valid for the company country.
                                    */
-                                  public NordletApiHttpResponse<IncapacityCertificatesListHrResponse> incapacityCertificatesList(
-                                      ) {
-                                    return incapacityCertificatesList(IncapacityCertificatesListHrRequest.builder().build());
+                                  public NordletApiHttpResponse<IncapacityCertificatesCreateHrResponse> incapacityCertificatesCreate(
+                                      IncapacityCertificatesCreateHrRequest request) {
+                                    return incapacityCertificatesCreate(request,null);
                                   }
 
                                   /**
-                                   * Lists incapacity certificates; filterable by <code>employeeId</code> and <code>number</code>, sortable by <code>fromDate</code> and <code>number</code>.
+                                   * Records a typed incapacity or absence certificate of an employee. Pass <code>type</code> from <code>hr/incapacity-certificates/types</code> so payroll, termination calculations, tax returns (such as HU 2608M-08 / 2708M-08 rows 526-538) and employment certificates classify it accurately; <code>reason</code> is an optional human-readable note. Answers 422 when <code>toDate</code> is before <code>fromDate</code> or <code>type</code> is not valid for the company country.
                                    */
-                                  public NordletApiHttpResponse<IncapacityCertificatesListHrResponse> incapacityCertificatesList(
-                                      RequestOptions requestOptions) {
-                                    return incapacityCertificatesList(IncapacityCertificatesListHrRequest.builder().build(),requestOptions);
-                                  }
-
-                                  /**
-                                   * Lists incapacity certificates; filterable by <code>employeeId</code> and <code>number</code>, sortable by <code>fromDate</code> and <code>number</code>.
-                                   */
-                                  public NordletApiHttpResponse<IncapacityCertificatesListHrResponse> incapacityCertificatesList(
-                                      IncapacityCertificatesListHrRequest request) {
-                                    return incapacityCertificatesList(request,null);
-                                  }
-
-                                  /**
-                                   * Lists incapacity certificates; filterable by <code>employeeId</code> and <code>number</code>, sortable by <code>fromDate</code> and <code>number</code>.
-                                   */
-                                  public NordletApiHttpResponse<IncapacityCertificatesListHrResponse> incapacityCertificatesList(
-                                      IncapacityCertificatesListHrRequest request,
+                                  public NordletApiHttpResponse<IncapacityCertificatesCreateHrResponse> incapacityCertificatesCreate(
+                                      IncapacityCertificatesCreateHrRequest request,
                                       RequestOptions requestOptions) {
                                     HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                      .addPathSegments("v1/hr/incapacity-certificates/list");if (requestOptions != null) {
+                                      .addPathSegments("v1/hr/incapacity-certificates/create");if (requestOptions != null) {
                                         requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                           httpUrl.addQueryParameter(_key, _value);
                                         } );
@@ -1452,7 +1458,7 @@ public class RawHrClient {
                                         ResponseBody responseBody = response.body();
                                         String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                         if (response.isSuccessful()) {
-                                          return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, IncapacityCertificatesListHrResponse.class), response);
+                                          return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, IncapacityCertificatesCreateHrResponse.class), response);
                                         }
                                         try {
                                           switch (response.code()) {
@@ -1483,22 +1489,22 @@ public class RawHrClient {
                                     }
 
                                     /**
-                                     * Adds the company's daily per diem rate for a destination country from <code>validFrom</code>; <code>hr/business-trips/create</code> takes the latest rate valid on the trip's start date. Answers 409 when a rate for that country already starts on that date.
+                                     * Updates an existing incapacity certificate (for example to set its <code>type</code> from <code>hr/incapacity-certificates/types</code> or adjust its dates). Answers 404 when not found and 422 when <code>toDate</code> is before <code>fromDate</code> or <code>type</code> is not valid for the company country.
                                      */
-                                    public NordletApiHttpResponse<PerDiemRatesCreateHrResponse> perDiemRatesCreate(
-                                        PerDiemRatesCreateHrRequest request) {
-                                      return perDiemRatesCreate(request,null);
+                                    public NordletApiHttpResponse<IncapacityCertificatesUpdateHrResponse> incapacityCertificatesUpdate(
+                                        IncapacityCertificatesUpdateHrRequest request) {
+                                      return incapacityCertificatesUpdate(request,null);
                                     }
 
                                     /**
-                                     * Adds the company's daily per diem rate for a destination country from <code>validFrom</code>; <code>hr/business-trips/create</code> takes the latest rate valid on the trip's start date. Answers 409 when a rate for that country already starts on that date.
+                                     * Updates an existing incapacity certificate (for example to set its <code>type</code> from <code>hr/incapacity-certificates/types</code> or adjust its dates). Answers 404 when not found and 422 when <code>toDate</code> is before <code>fromDate</code> or <code>type</code> is not valid for the company country.
                                      */
-                                    public NordletApiHttpResponse<PerDiemRatesCreateHrResponse> perDiemRatesCreate(
-                                        PerDiemRatesCreateHrRequest request,
+                                    public NordletApiHttpResponse<IncapacityCertificatesUpdateHrResponse> incapacityCertificatesUpdate(
+                                        IncapacityCertificatesUpdateHrRequest request,
                                         RequestOptions requestOptions) {
                                       HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                        .addPathSegments("v1/hr/per-diem-rates/create");if (requestOptions != null) {
+                                        .addPathSegments("v1/hr/incapacity-certificates/update");if (requestOptions != null) {
                                           requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                             httpUrl.addQueryParameter(_key, _value);
                                           } );
@@ -1528,7 +1534,7 @@ public class RawHrClient {
                                           ResponseBody responseBody = response.body();
                                           String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                           if (response.isSuccessful()) {
-                                            return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PerDiemRatesCreateHrResponse.class), response);
+                                            return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, IncapacityCertificatesUpdateHrResponse.class), response);
                                           }
                                           try {
                                             switch (response.code()) {
@@ -1559,38 +1565,22 @@ public class RawHrClient {
                                       }
 
                                       /**
-                                       * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
+                                       * Deletes an incapacity certificate.
                                        */
-                                      public NordletApiHttpResponse<PerDiemRatesListHrResponse> perDiemRatesList(
-                                          ) {
-                                        return perDiemRatesList(PerDiemRatesListHrRequest.builder().build());
+                                      public NordletApiHttpResponse<IncapacityCertificatesDeleteHrResponse> incapacityCertificatesDelete(
+                                          IncapacityCertificatesDeleteHrRequest request) {
+                                        return incapacityCertificatesDelete(request,null);
                                       }
 
                                       /**
-                                       * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
+                                       * Deletes an incapacity certificate.
                                        */
-                                      public NordletApiHttpResponse<PerDiemRatesListHrResponse> perDiemRatesList(
-                                          RequestOptions requestOptions) {
-                                        return perDiemRatesList(PerDiemRatesListHrRequest.builder().build(),requestOptions);
-                                      }
-
-                                      /**
-                                       * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
-                                       */
-                                      public NordletApiHttpResponse<PerDiemRatesListHrResponse> perDiemRatesList(
-                                          PerDiemRatesListHrRequest request) {
-                                        return perDiemRatesList(request,null);
-                                      }
-
-                                      /**
-                                       * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
-                                       */
-                                      public NordletApiHttpResponse<PerDiemRatesListHrResponse> perDiemRatesList(
-                                          PerDiemRatesListHrRequest request,
+                                      public NordletApiHttpResponse<IncapacityCertificatesDeleteHrResponse> incapacityCertificatesDelete(
+                                          IncapacityCertificatesDeleteHrRequest request,
                                           RequestOptions requestOptions) {
                                         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                          .addPathSegments("v1/hr/per-diem-rates/list");if (requestOptions != null) {
+                                          .addPathSegments("v1/hr/incapacity-certificates/delete");if (requestOptions != null) {
                                             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                               httpUrl.addQueryParameter(_key, _value);
                                             } );
@@ -1620,7 +1610,7 @@ public class RawHrClient {
                                             ResponseBody responseBody = response.body();
                                             String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                             if (response.isSuccessful()) {
-                                              return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PerDiemRatesListHrResponse.class), response);
+                                              return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, IncapacityCertificatesDeleteHrResponse.class), response);
                                             }
                                             try {
                                               switch (response.code()) {
@@ -1651,22 +1641,38 @@ public class RawHrClient {
                                         }
 
                                         /**
-                                         * Deletes a per diem rate.
+                                         * Lists incapacity certificates; filterable by <code>employeeId</code>, <code>number</code> and <code>type</code>, sortable by <code>fromDate</code> and <code>number</code>.
                                          */
-                                        public NordletApiHttpResponse<PerDiemRatesDeleteHrResponse> perDiemRatesDelete(
-                                            PerDiemRatesDeleteHrRequest request) {
-                                          return perDiemRatesDelete(request,null);
+                                        public NordletApiHttpResponse<IncapacityCertificatesListHrResponse> incapacityCertificatesList(
+                                            ) {
+                                          return incapacityCertificatesList(IncapacityCertificatesListHrRequest.builder().build());
                                         }
 
                                         /**
-                                         * Deletes a per diem rate.
+                                         * Lists incapacity certificates; filterable by <code>employeeId</code>, <code>number</code> and <code>type</code>, sortable by <code>fromDate</code> and <code>number</code>.
                                          */
-                                        public NordletApiHttpResponse<PerDiemRatesDeleteHrResponse> perDiemRatesDelete(
-                                            PerDiemRatesDeleteHrRequest request,
+                                        public NordletApiHttpResponse<IncapacityCertificatesListHrResponse> incapacityCertificatesList(
+                                            RequestOptions requestOptions) {
+                                          return incapacityCertificatesList(IncapacityCertificatesListHrRequest.builder().build(),requestOptions);
+                                        }
+
+                                        /**
+                                         * Lists incapacity certificates; filterable by <code>employeeId</code>, <code>number</code> and <code>type</code>, sortable by <code>fromDate</code> and <code>number</code>.
+                                         */
+                                        public NordletApiHttpResponse<IncapacityCertificatesListHrResponse> incapacityCertificatesList(
+                                            IncapacityCertificatesListHrRequest request) {
+                                          return incapacityCertificatesList(request,null);
+                                        }
+
+                                        /**
+                                         * Lists incapacity certificates; filterable by <code>employeeId</code>, <code>number</code> and <code>type</code>, sortable by <code>fromDate</code> and <code>number</code>.
+                                         */
+                                        public NordletApiHttpResponse<IncapacityCertificatesListHrResponse> incapacityCertificatesList(
+                                            IncapacityCertificatesListHrRequest request,
                                             RequestOptions requestOptions) {
                                           HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                            .addPathSegments("v1/hr/per-diem-rates/delete");if (requestOptions != null) {
+                                            .addPathSegments("v1/hr/incapacity-certificates/list");if (requestOptions != null) {
                                               requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                 httpUrl.addQueryParameter(_key, _value);
                                               } );
@@ -1696,7 +1702,7 @@ public class RawHrClient {
                                               ResponseBody responseBody = response.body();
                                               String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                               if (response.isSuccessful()) {
-                                                return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PerDiemRatesDeleteHrResponse.class), response);
+                                                return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, IncapacityCertificatesListHrResponse.class), response);
                                               }
                                               try {
                                                 switch (response.code()) {
@@ -1727,22 +1733,22 @@ public class RawHrClient {
                                           }
 
                                           /**
-                                           * Stores the trip as a draft with <code>days</code> counted as calendar days, both ends included, and <code>perDiemAmount</code> as the days times the company's rate for the destination valid on the start date (<code>hr/per-diem-rates/create</code>). Answers 422 when the trip ends before it starts or no rate covers the destination on that date, and 409 when the employee already has a trip overlapping the dates.
+                                           * Adds the company's daily per diem rate for a destination country from <code>validFrom</code>; <code>hr/business-trips/create</code> takes the latest rate valid on the trip's start date. Answers 409 when a rate for that country already starts on that date.
                                            */
-                                          public NordletApiHttpResponse<BusinessTripsCreateHrResponse> businessTripsCreate(
-                                              BusinessTripsCreateHrRequest request) {
-                                            return businessTripsCreate(request,null);
+                                          public NordletApiHttpResponse<PerDiemRatesCreateHrResponse> perDiemRatesCreate(
+                                              PerDiemRatesCreateHrRequest request) {
+                                            return perDiemRatesCreate(request,null);
                                           }
 
                                           /**
-                                           * Stores the trip as a draft with <code>days</code> counted as calendar days, both ends included, and <code>perDiemAmount</code> as the days times the company's rate for the destination valid on the start date (<code>hr/per-diem-rates/create</code>). Answers 422 when the trip ends before it starts or no rate covers the destination on that date, and 409 when the employee already has a trip overlapping the dates.
+                                           * Adds the company's daily per diem rate for a destination country from <code>validFrom</code>; <code>hr/business-trips/create</code> takes the latest rate valid on the trip's start date. Answers 409 when a rate for that country already starts on that date.
                                            */
-                                          public NordletApiHttpResponse<BusinessTripsCreateHrResponse> businessTripsCreate(
-                                              BusinessTripsCreateHrRequest request,
+                                          public NordletApiHttpResponse<PerDiemRatesCreateHrResponse> perDiemRatesCreate(
+                                              PerDiemRatesCreateHrRequest request,
                                               RequestOptions requestOptions) {
                                             HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                              .addPathSegments("v1/hr/business-trips/create");if (requestOptions != null) {
+                                              .addPathSegments("v1/hr/per-diem-rates/create");if (requestOptions != null) {
                                                 requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                   httpUrl.addQueryParameter(_key, _value);
                                                 } );
@@ -1772,7 +1778,7 @@ public class RawHrClient {
                                                 ResponseBody responseBody = response.body();
                                                 String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                 if (response.isSuccessful()) {
-                                                  return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsCreateHrResponse.class), response);
+                                                  return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PerDiemRatesCreateHrResponse.class), response);
                                                 }
                                                 try {
                                                   switch (response.code()) {
@@ -1803,22 +1809,38 @@ public class RawHrClient {
                                             }
 
                                             /**
-                                             * Reads one business trip.
+                                             * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
                                              */
-                                            public NordletApiHttpResponse<BusinessTripsGetHrResponse> businessTripsGet(
-                                                BusinessTripsGetHrRequest request) {
-                                              return businessTripsGet(request,null);
+                                            public NordletApiHttpResponse<PerDiemRatesListHrResponse> perDiemRatesList(
+                                                ) {
+                                              return perDiemRatesList(PerDiemRatesListHrRequest.builder().build());
                                             }
 
                                             /**
-                                             * Reads one business trip.
+                                             * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
                                              */
-                                            public NordletApiHttpResponse<BusinessTripsGetHrResponse> businessTripsGet(
-                                                BusinessTripsGetHrRequest request,
+                                            public NordletApiHttpResponse<PerDiemRatesListHrResponse> perDiemRatesList(
+                                                RequestOptions requestOptions) {
+                                              return perDiemRatesList(PerDiemRatesListHrRequest.builder().build(),requestOptions);
+                                            }
+
+                                            /**
+                                             * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
+                                             */
+                                            public NordletApiHttpResponse<PerDiemRatesListHrResponse> perDiemRatesList(
+                                                PerDiemRatesListHrRequest request) {
+                                              return perDiemRatesList(request,null);
+                                            }
+
+                                            /**
+                                             * Lists per diem rates; filterable by <code>countryCode</code>, sortable by <code>countryCode</code>, <code>validFrom</code> and <code>dailyAmount</code>.
+                                             */
+                                            public NordletApiHttpResponse<PerDiemRatesListHrResponse> perDiemRatesList(
+                                                PerDiemRatesListHrRequest request,
                                                 RequestOptions requestOptions) {
                                               HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                .addPathSegments("v1/hr/business-trips/get");if (requestOptions != null) {
+                                                .addPathSegments("v1/hr/per-diem-rates/list");if (requestOptions != null) {
                                                   requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                     httpUrl.addQueryParameter(_key, _value);
                                                   } );
@@ -1848,7 +1870,7 @@ public class RawHrClient {
                                                   ResponseBody responseBody = response.body();
                                                   String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                   if (response.isSuccessful()) {
-                                                    return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsGetHrResponse.class), response);
+                                                    return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PerDiemRatesListHrResponse.class), response);
                                                   }
                                                   try {
                                                     switch (response.code()) {
@@ -1879,38 +1901,22 @@ public class RawHrClient {
                                               }
 
                                               /**
-                                               * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
+                                               * Deletes a per diem rate.
                                                */
-                                              public NordletApiHttpResponse<BusinessTripsListHrResponse> businessTripsList(
-                                                  ) {
-                                                return businessTripsList(BusinessTripsListHrRequest.builder().build());
+                                              public NordletApiHttpResponse<PerDiemRatesDeleteHrResponse> perDiemRatesDelete(
+                                                  PerDiemRatesDeleteHrRequest request) {
+                                                return perDiemRatesDelete(request,null);
                                               }
 
                                               /**
-                                               * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
+                                               * Deletes a per diem rate.
                                                */
-                                              public NordletApiHttpResponse<BusinessTripsListHrResponse> businessTripsList(
-                                                  RequestOptions requestOptions) {
-                                                return businessTripsList(BusinessTripsListHrRequest.builder().build(),requestOptions);
-                                              }
-
-                                              /**
-                                               * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
-                                               */
-                                              public NordletApiHttpResponse<BusinessTripsListHrResponse> businessTripsList(
-                                                  BusinessTripsListHrRequest request) {
-                                                return businessTripsList(request,null);
-                                              }
-
-                                              /**
-                                               * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
-                                               */
-                                              public NordletApiHttpResponse<BusinessTripsListHrResponse> businessTripsList(
-                                                  BusinessTripsListHrRequest request,
+                                              public NordletApiHttpResponse<PerDiemRatesDeleteHrResponse> perDiemRatesDelete(
+                                                  PerDiemRatesDeleteHrRequest request,
                                                   RequestOptions requestOptions) {
                                                 HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                  .addPathSegments("v1/hr/business-trips/list");if (requestOptions != null) {
+                                                  .addPathSegments("v1/hr/per-diem-rates/delete");if (requestOptions != null) {
                                                     requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                       httpUrl.addQueryParameter(_key, _value);
                                                     } );
@@ -1940,7 +1946,7 @@ public class RawHrClient {
                                                     ResponseBody responseBody = response.body();
                                                     String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                     if (response.isSuccessful()) {
-                                                      return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsListHrResponse.class), response);
+                                                      return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PerDiemRatesDeleteHrResponse.class), response);
                                                     }
                                                     try {
                                                       switch (response.code()) {
@@ -1971,22 +1977,22 @@ public class RawHrClient {
                                                 }
 
                                                 /**
-                                                 * Sets the trip's status to <code>approved</code>. <code>payroll/runs/create</code> without explicit lines adds the per diem of every approved trip ending in the run month as an untaxed addition and sets the trip's <code>payrollRunId</code>; reversing or cancelling the run releases the trip again. Answers 409 when the trip is not a draft.
+                                                 * Stores the trip as a draft with <code>days</code> counted as calendar days, both ends included, and <code>perDiemAmount</code> as the days times the company's rate for the destination valid on the start date (<code>hr/per-diem-rates/create</code>). Answers 422 when the trip ends before it starts or no rate covers the destination on that date, and 409 when the employee already has a trip overlapping the dates.
                                                  */
-                                                public NordletApiHttpResponse<BusinessTripsApproveHrResponse> businessTripsApprove(
-                                                    BusinessTripsApproveHrRequest request) {
-                                                  return businessTripsApprove(request,null);
+                                                public NordletApiHttpResponse<BusinessTripsCreateHrResponse> businessTripsCreate(
+                                                    BusinessTripsCreateHrRequest request) {
+                                                  return businessTripsCreate(request,null);
                                                 }
 
                                                 /**
-                                                 * Sets the trip's status to <code>approved</code>. <code>payroll/runs/create</code> without explicit lines adds the per diem of every approved trip ending in the run month as an untaxed addition and sets the trip's <code>payrollRunId</code>; reversing or cancelling the run releases the trip again. Answers 409 when the trip is not a draft.
+                                                 * Stores the trip as a draft with <code>days</code> counted as calendar days, both ends included, and <code>perDiemAmount</code> as the days times the company's rate for the destination valid on the start date (<code>hr/per-diem-rates/create</code>). Answers 422 when the trip ends before it starts or no rate covers the destination on that date, and 409 when the employee already has a trip overlapping the dates.
                                                  */
-                                                public NordletApiHttpResponse<BusinessTripsApproveHrResponse> businessTripsApprove(
-                                                    BusinessTripsApproveHrRequest request,
+                                                public NordletApiHttpResponse<BusinessTripsCreateHrResponse> businessTripsCreate(
+                                                    BusinessTripsCreateHrRequest request,
                                                     RequestOptions requestOptions) {
                                                   HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                    .addPathSegments("v1/hr/business-trips/approve");if (requestOptions != null) {
+                                                    .addPathSegments("v1/hr/business-trips/create");if (requestOptions != null) {
                                                       requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                         httpUrl.addQueryParameter(_key, _value);
                                                       } );
@@ -2016,7 +2022,7 @@ public class RawHrClient {
                                                       ResponseBody responseBody = response.body();
                                                       String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                       if (response.isSuccessful()) {
-                                                        return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsApproveHrResponse.class), response);
+                                                        return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsCreateHrResponse.class), response);
                                                       }
                                                       try {
                                                         switch (response.code()) {
@@ -2047,22 +2053,22 @@ public class RawHrClient {
                                                   }
 
                                                   /**
-                                                   * Deletes a draft trip; answers 409 when the trip is not a draft.
+                                                   * Reads one business trip.
                                                    */
-                                                  public NordletApiHttpResponse<BusinessTripsDeleteHrResponse> businessTripsDelete(
-                                                      BusinessTripsDeleteHrRequest request) {
-                                                    return businessTripsDelete(request,null);
+                                                  public NordletApiHttpResponse<BusinessTripsGetHrResponse> businessTripsGet(
+                                                      BusinessTripsGetHrRequest request) {
+                                                    return businessTripsGet(request,null);
                                                   }
 
                                                   /**
-                                                   * Deletes a draft trip; answers 409 when the trip is not a draft.
+                                                   * Reads one business trip.
                                                    */
-                                                  public NordletApiHttpResponse<BusinessTripsDeleteHrResponse> businessTripsDelete(
-                                                      BusinessTripsDeleteHrRequest request,
+                                                  public NordletApiHttpResponse<BusinessTripsGetHrResponse> businessTripsGet(
+                                                      BusinessTripsGetHrRequest request,
                                                       RequestOptions requestOptions) {
                                                     HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                      .addPathSegments("v1/hr/business-trips/delete");if (requestOptions != null) {
+                                                      .addPathSegments("v1/hr/business-trips/get");if (requestOptions != null) {
                                                         requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                           httpUrl.addQueryParameter(_key, _value);
                                                         } );
@@ -2092,7 +2098,7 @@ public class RawHrClient {
                                                         ResponseBody responseBody = response.body();
                                                         String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                         if (response.isSuccessful()) {
-                                                          return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsDeleteHrResponse.class), response);
+                                                          return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsGetHrResponse.class), response);
                                                         }
                                                         try {
                                                           switch (response.code()) {
@@ -2123,22 +2129,38 @@ public class RawHrClient {
                                                     }
 
                                                     /**
-                                                     * Adds an education, qualification, certificate or training record to an employee, optionally linked to one of the company's uploaded files (<code>fileId</code>).
+                                                     * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
                                                      */
-                                                    public NordletApiHttpResponse<EmployeesRecordsCreateHrResponse> employeesRecordsCreate(
-                                                        EmployeesRecordsCreateHrRequest request) {
-                                                      return employeesRecordsCreate(request,null);
+                                                    public NordletApiHttpResponse<BusinessTripsListHrResponse> businessTripsList(
+                                                        ) {
+                                                      return businessTripsList(BusinessTripsListHrRequest.builder().build());
                                                     }
 
                                                     /**
-                                                     * Adds an education, qualification, certificate or training record to an employee, optionally linked to one of the company's uploaded files (<code>fileId</code>).
+                                                     * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
                                                      */
-                                                    public NordletApiHttpResponse<EmployeesRecordsCreateHrResponse> employeesRecordsCreate(
-                                                        EmployeesRecordsCreateHrRequest request,
+                                                    public NordletApiHttpResponse<BusinessTripsListHrResponse> businessTripsList(
+                                                        RequestOptions requestOptions) {
+                                                      return businessTripsList(BusinessTripsListHrRequest.builder().build(),requestOptions);
+                                                    }
+
+                                                    /**
+                                                     * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
+                                                     */
+                                                    public NordletApiHttpResponse<BusinessTripsListHrResponse> businessTripsList(
+                                                        BusinessTripsListHrRequest request) {
+                                                      return businessTripsList(request,null);
+                                                    }
+
+                                                    /**
+                                                     * Lists business trips; filterable by <code>employeeId</code>, <code>status</code>, <code>payrollRunId</code> and <code>purpose</code>, sortable by <code>startDate</code>, <code>employeeName</code> (the first and last name of the employee), <code>destinationCountryCode</code>, <code>purpose</code>, <code>perDiemAmount</code> and <code>status</code>.
+                                                     */
+                                                    public NordletApiHttpResponse<BusinessTripsListHrResponse> businessTripsList(
+                                                        BusinessTripsListHrRequest request,
                                                         RequestOptions requestOptions) {
                                                       HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                        .addPathSegments("v1/hr/employees/records/create");if (requestOptions != null) {
+                                                        .addPathSegments("v1/hr/business-trips/list");if (requestOptions != null) {
                                                           requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                             httpUrl.addQueryParameter(_key, _value);
                                                           } );
@@ -2168,7 +2190,7 @@ public class RawHrClient {
                                                           ResponseBody responseBody = response.body();
                                                           String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                           if (response.isSuccessful()) {
-                                                            return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsCreateHrResponse.class), response);
+                                                            return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsListHrResponse.class), response);
                                                           }
                                                           try {
                                                             switch (response.code()) {
@@ -2199,22 +2221,22 @@ public class RawHrClient {
                                                       }
 
                                                       /**
-                                                       * Changes the given fields of an employee record; <code>issuedAt</code>, <code>validUntil</code> and <code>fileId</code> can be cleared with null.
+                                                       * Sets the trip's status to <code>approved</code>. <code>payroll/runs/create</code> without explicit lines adds the per diem of every approved trip ending in the run month as an untaxed addition and sets the trip's <code>payrollRunId</code>; reversing or cancelling the run releases the trip again. Answers 409 when the trip is not a draft.
                                                        */
-                                                      public NordletApiHttpResponse<EmployeesRecordsUpdateHrResponse> employeesRecordsUpdate(
-                                                          EmployeesRecordsUpdateHrRequest request) {
-                                                        return employeesRecordsUpdate(request,null);
+                                                      public NordletApiHttpResponse<BusinessTripsApproveHrResponse> businessTripsApprove(
+                                                          BusinessTripsApproveHrRequest request) {
+                                                        return businessTripsApprove(request,null);
                                                       }
 
                                                       /**
-                                                       * Changes the given fields of an employee record; <code>issuedAt</code>, <code>validUntil</code> and <code>fileId</code> can be cleared with null.
+                                                       * Sets the trip's status to <code>approved</code>. <code>payroll/runs/create</code> without explicit lines adds the per diem of every approved trip ending in the run month as an untaxed addition and sets the trip's <code>payrollRunId</code>; reversing or cancelling the run releases the trip again. Answers 409 when the trip is not a draft.
                                                        */
-                                                      public NordletApiHttpResponse<EmployeesRecordsUpdateHrResponse> employeesRecordsUpdate(
-                                                          EmployeesRecordsUpdateHrRequest request,
+                                                      public NordletApiHttpResponse<BusinessTripsApproveHrResponse> businessTripsApprove(
+                                                          BusinessTripsApproveHrRequest request,
                                                           RequestOptions requestOptions) {
                                                         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                          .addPathSegments("v1/hr/employees/records/update");if (requestOptions != null) {
+                                                          .addPathSegments("v1/hr/business-trips/approve");if (requestOptions != null) {
                                                             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                               httpUrl.addQueryParameter(_key, _value);
                                                             } );
@@ -2244,7 +2266,7 @@ public class RawHrClient {
                                                             ResponseBody responseBody = response.body();
                                                             String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                             if (response.isSuccessful()) {
-                                                              return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsUpdateHrResponse.class), response);
+                                                              return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsApproveHrResponse.class), response);
                                                             }
                                                             try {
                                                               switch (response.code()) {
@@ -2275,22 +2297,22 @@ public class RawHrClient {
                                                         }
 
                                                         /**
-                                                         * Deletes an employee record.
+                                                         * Deletes a draft trip; answers 409 when the trip is not a draft.
                                                          */
-                                                        public NordletApiHttpResponse<EmployeesRecordsDeleteHrResponse> employeesRecordsDelete(
-                                                            EmployeesRecordsDeleteHrRequest request) {
-                                                          return employeesRecordsDelete(request,null);
+                                                        public NordletApiHttpResponse<BusinessTripsDeleteHrResponse> businessTripsDelete(
+                                                            BusinessTripsDeleteHrRequest request) {
+                                                          return businessTripsDelete(request,null);
                                                         }
 
                                                         /**
-                                                         * Deletes an employee record.
+                                                         * Deletes a draft trip; answers 409 when the trip is not a draft.
                                                          */
-                                                        public NordletApiHttpResponse<EmployeesRecordsDeleteHrResponse> employeesRecordsDelete(
-                                                            EmployeesRecordsDeleteHrRequest request,
+                                                        public NordletApiHttpResponse<BusinessTripsDeleteHrResponse> businessTripsDelete(
+                                                            BusinessTripsDeleteHrRequest request,
                                                             RequestOptions requestOptions) {
                                                           HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                            .addPathSegments("v1/hr/employees/records/delete");if (requestOptions != null) {
+                                                            .addPathSegments("v1/hr/business-trips/delete");if (requestOptions != null) {
                                                               requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                 httpUrl.addQueryParameter(_key, _value);
                                                               } );
@@ -2320,7 +2342,7 @@ public class RawHrClient {
                                                               ResponseBody responseBody = response.body();
                                                               String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                               if (response.isSuccessful()) {
-                                                                return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsDeleteHrResponse.class), response);
+                                                                return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, BusinessTripsDeleteHrResponse.class), response);
                                                               }
                                                               try {
                                                                 switch (response.code()) {
@@ -2351,38 +2373,22 @@ public class RawHrClient {
                                                           }
 
                                                           /**
-                                                           * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
+                                                           * Adds an education, qualification, certificate or training record to an employee, optionally linked to one of the company's uploaded files (<code>fileId</code>).
                                                            */
-                                                          public NordletApiHttpResponse<EmployeesRecordsListHrResponse> employeesRecordsList(
-                                                              ) {
-                                                            return employeesRecordsList(EmployeesRecordsListHrRequest.builder().build());
+                                                          public NordletApiHttpResponse<EmployeesRecordsCreateHrResponse> employeesRecordsCreate(
+                                                              EmployeesRecordsCreateHrRequest request) {
+                                                            return employeesRecordsCreate(request,null);
                                                           }
 
                                                           /**
-                                                           * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
+                                                           * Adds an education, qualification, certificate or training record to an employee, optionally linked to one of the company's uploaded files (<code>fileId</code>).
                                                            */
-                                                          public NordletApiHttpResponse<EmployeesRecordsListHrResponse> employeesRecordsList(
-                                                              RequestOptions requestOptions) {
-                                                            return employeesRecordsList(EmployeesRecordsListHrRequest.builder().build(),requestOptions);
-                                                          }
-
-                                                          /**
-                                                           * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
-                                                           */
-                                                          public NordletApiHttpResponse<EmployeesRecordsListHrResponse> employeesRecordsList(
-                                                              EmployeesRecordsListHrRequest request) {
-                                                            return employeesRecordsList(request,null);
-                                                          }
-
-                                                          /**
-                                                           * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
-                                                           */
-                                                          public NordletApiHttpResponse<EmployeesRecordsListHrResponse> employeesRecordsList(
-                                                              EmployeesRecordsListHrRequest request,
+                                                          public NordletApiHttpResponse<EmployeesRecordsCreateHrResponse> employeesRecordsCreate(
+                                                              EmployeesRecordsCreateHrRequest request,
                                                               RequestOptions requestOptions) {
                                                             HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                              .addPathSegments("v1/hr/employees/records/list");if (requestOptions != null) {
+                                                              .addPathSegments("v1/hr/employees/records/create");if (requestOptions != null) {
                                                                 requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                   httpUrl.addQueryParameter(_key, _value);
                                                                 } );
@@ -2412,7 +2418,7 @@ public class RawHrClient {
                                                                 ResponseBody responseBody = response.body();
                                                                 String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                 if (response.isSuccessful()) {
-                                                                  return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsListHrResponse.class), response);
+                                                                  return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsCreateHrResponse.class), response);
                                                                 }
                                                                 try {
                                                                   switch (response.code()) {
@@ -2443,22 +2449,22 @@ public class RawHrClient {
                                                             }
 
                                                             /**
-                                                             * Lists the files uploaded against an employee, newest first.
+                                                             * Changes the given fields of an employee record; <code>issuedAt</code>, <code>validUntil</code> and <code>fileId</code> can be cleared with null.
                                                              */
-                                                            public NordletApiHttpResponse<EmployeesAttachmentsListHrResponse> employeesAttachmentsList(
-                                                                EmployeesAttachmentsListHrRequest request) {
-                                                              return employeesAttachmentsList(request,null);
+                                                            public NordletApiHttpResponse<EmployeesRecordsUpdateHrResponse> employeesRecordsUpdate(
+                                                                EmployeesRecordsUpdateHrRequest request) {
+                                                              return employeesRecordsUpdate(request,null);
                                                             }
 
                                                             /**
-                                                             * Lists the files uploaded against an employee, newest first.
+                                                             * Changes the given fields of an employee record; <code>issuedAt</code>, <code>validUntil</code> and <code>fileId</code> can be cleared with null.
                                                              */
-                                                            public NordletApiHttpResponse<EmployeesAttachmentsListHrResponse> employeesAttachmentsList(
-                                                                EmployeesAttachmentsListHrRequest request,
+                                                            public NordletApiHttpResponse<EmployeesRecordsUpdateHrResponse> employeesRecordsUpdate(
+                                                                EmployeesRecordsUpdateHrRequest request,
                                                                 RequestOptions requestOptions) {
                                                               HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                .addPathSegments("v1/hr/employees/attachments/list");if (requestOptions != null) {
+                                                                .addPathSegments("v1/hr/employees/records/update");if (requestOptions != null) {
                                                                   requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                     httpUrl.addQueryParameter(_key, _value);
                                                                   } );
@@ -2488,7 +2494,7 @@ public class RawHrClient {
                                                                   ResponseBody responseBody = response.body();
                                                                   String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                   if (response.isSuccessful()) {
-                                                                    return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesAttachmentsListHrResponse.class), response);
+                                                                    return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsUpdateHrResponse.class), response);
                                                                   }
                                                                   try {
                                                                     switch (response.code()) {
@@ -2519,22 +2525,22 @@ public class RawHrClient {
                                                               }
 
                                                               /**
-                                                               * Builds the timesheet of the month for every employee with a contract in it, or for one employee with <code>employeeId</code>, replacing any existing timesheet: the Monday to Friday days within the contract get the contract's daily hours (its weekly hours over five), and the public holidays of the company's country (of its region, from the address <code>subdivision</code>, where they differ) are <code>holiday</code> days with 0 hours. Answers 422 when no contract covers the month.
+                                                               * Deletes an employee record.
                                                                */
-                                                              public NordletApiHttpResponse<TimesheetsGenerateHrResponse> timesheetsGenerate(
-                                                                  TimesheetsGenerateHrRequest request) {
-                                                                return timesheetsGenerate(request,null);
+                                                              public NordletApiHttpResponse<EmployeesRecordsDeleteHrResponse> employeesRecordsDelete(
+                                                                  EmployeesRecordsDeleteHrRequest request) {
+                                                                return employeesRecordsDelete(request,null);
                                                               }
 
                                                               /**
-                                                               * Builds the timesheet of the month for every employee with a contract in it, or for one employee with <code>employeeId</code>, replacing any existing timesheet: the Monday to Friday days within the contract get the contract's daily hours (its weekly hours over five), and the public holidays of the company's country (of its region, from the address <code>subdivision</code>, where they differ) are <code>holiday</code> days with 0 hours. Answers 422 when no contract covers the month.
+                                                               * Deletes an employee record.
                                                                */
-                                                              public NordletApiHttpResponse<TimesheetsGenerateHrResponse> timesheetsGenerate(
-                                                                  TimesheetsGenerateHrRequest request,
+                                                              public NordletApiHttpResponse<EmployeesRecordsDeleteHrResponse> employeesRecordsDelete(
+                                                                  EmployeesRecordsDeleteHrRequest request,
                                                                   RequestOptions requestOptions) {
                                                                 HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                  .addPathSegments("v1/hr/timesheets/generate");if (requestOptions != null) {
+                                                                  .addPathSegments("v1/hr/employees/records/delete");if (requestOptions != null) {
                                                                     requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                       httpUrl.addQueryParameter(_key, _value);
                                                                     } );
@@ -2564,7 +2570,7 @@ public class RawHrClient {
                                                                     ResponseBody responseBody = response.body();
                                                                     String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                     if (response.isSuccessful()) {
-                                                                      return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsGenerateHrResponse.class), response);
+                                                                      return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsDeleteHrResponse.class), response);
                                                                     }
                                                                     try {
                                                                       switch (response.code()) {
@@ -2595,22 +2601,38 @@ public class RawHrClient {
                                                                 }
 
                                                                 /**
-                                                                 * Creates or replaces the timesheet of an employee for a month from the given days; <code>workedDays</code> and <code>workedHours</code> count the <code>work</code> and <code>business_trip</code> days with hours. Answers 422 for a day outside the month, a day given twice or more than 24 hours in a day. <code>payroll/runs/create</code> reads the timesheets of the months a run's period touches for the paid days, the days worked and the business-trip days of the period.
+                                                                 * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
                                                                  */
-                                                                public NordletApiHttpResponse<TimesheetsUpsertHrResponse> timesheetsUpsert(
-                                                                    TimesheetsUpsertHrRequest request) {
-                                                                  return timesheetsUpsert(request,null);
+                                                                public NordletApiHttpResponse<EmployeesRecordsListHrResponse> employeesRecordsList(
+                                                                    ) {
+                                                                  return employeesRecordsList(EmployeesRecordsListHrRequest.builder().build());
                                                                 }
 
                                                                 /**
-                                                                 * Creates or replaces the timesheet of an employee for a month from the given days; <code>workedDays</code> and <code>workedHours</code> count the <code>work</code> and <code>business_trip</code> days with hours. Answers 422 for a day outside the month, a day given twice or more than 24 hours in a day. <code>payroll/runs/create</code> reads the timesheets of the months a run's period touches for the paid days, the days worked and the business-trip days of the period.
+                                                                 * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
                                                                  */
-                                                                public NordletApiHttpResponse<TimesheetsUpsertHrResponse> timesheetsUpsert(
-                                                                    TimesheetsUpsertHrRequest request,
+                                                                public NordletApiHttpResponse<EmployeesRecordsListHrResponse> employeesRecordsList(
+                                                                    RequestOptions requestOptions) {
+                                                                  return employeesRecordsList(EmployeesRecordsListHrRequest.builder().build(),requestOptions);
+                                                                }
+
+                                                                /**
+                                                                 * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
+                                                                 */
+                                                                public NordletApiHttpResponse<EmployeesRecordsListHrResponse> employeesRecordsList(
+                                                                    EmployeesRecordsListHrRequest request) {
+                                                                  return employeesRecordsList(request,null);
+                                                                }
+
+                                                                /**
+                                                                 * Lists employee records; filterable by <code>employeeId</code>, <code>type</code> and <code>title</code>, sortable by <code>createdAt</code> and <code>issuedAt</code>.
+                                                                 */
+                                                                public NordletApiHttpResponse<EmployeesRecordsListHrResponse> employeesRecordsList(
+                                                                    EmployeesRecordsListHrRequest request,
                                                                     RequestOptions requestOptions) {
                                                                   HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                    .addPathSegments("v1/hr/timesheets/upsert");if (requestOptions != null) {
+                                                                    .addPathSegments("v1/hr/employees/records/list");if (requestOptions != null) {
                                                                       requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                         httpUrl.addQueryParameter(_key, _value);
                                                                       } );
@@ -2640,7 +2662,7 @@ public class RawHrClient {
                                                                       ResponseBody responseBody = response.body();
                                                                       String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                       if (response.isSuccessful()) {
-                                                                        return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsUpsertHrResponse.class), response);
+                                                                        return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesRecordsListHrResponse.class), response);
                                                                       }
                                                                       try {
                                                                         switch (response.code()) {
@@ -2671,22 +2693,22 @@ public class RawHrClient {
                                                                   }
 
                                                                   /**
-                                                                   * Reads the timesheet of an employee for a month.
+                                                                   * Lists the files uploaded against an employee, newest first.
                                                                    */
-                                                                  public NordletApiHttpResponse<TimesheetsGetHrResponse> timesheetsGet(
-                                                                      TimesheetsGetHrRequest request) {
-                                                                    return timesheetsGet(request,null);
+                                                                  public NordletApiHttpResponse<EmployeesAttachmentsListHrResponse> employeesAttachmentsList(
+                                                                      EmployeesAttachmentsListHrRequest request) {
+                                                                    return employeesAttachmentsList(request,null);
                                                                   }
 
                                                                   /**
-                                                                   * Reads the timesheet of an employee for a month.
+                                                                   * Lists the files uploaded against an employee, newest first.
                                                                    */
-                                                                  public NordletApiHttpResponse<TimesheetsGetHrResponse> timesheetsGet(
-                                                                      TimesheetsGetHrRequest request,
+                                                                  public NordletApiHttpResponse<EmployeesAttachmentsListHrResponse> employeesAttachmentsList(
+                                                                      EmployeesAttachmentsListHrRequest request,
                                                                       RequestOptions requestOptions) {
                                                                     HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                      .addPathSegments("v1/hr/timesheets/get");if (requestOptions != null) {
+                                                                      .addPathSegments("v1/hr/employees/attachments/list");if (requestOptions != null) {
                                                                         requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                           httpUrl.addQueryParameter(_key, _value);
                                                                         } );
@@ -2716,7 +2738,7 @@ public class RawHrClient {
                                                                         ResponseBody responseBody = response.body();
                                                                         String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                         if (response.isSuccessful()) {
-                                                                          return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsGetHrResponse.class), response);
+                                                                          return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, EmployeesAttachmentsListHrResponse.class), response);
                                                                         }
                                                                         try {
                                                                           switch (response.code()) {
@@ -2747,22 +2769,22 @@ public class RawHrClient {
                                                                     }
 
                                                                     /**
-                                                                     * Lists the timesheets of a month, ordered by employee name.
+                                                                     * Builds the timesheet of the month for every employee with a contract in it, or for one employee with <code>employeeId</code>, replacing any existing timesheet: the Monday to Friday days within the contract get the contract's daily hours (its weekly hours over five), and the public holidays of the company's country (of its region, from the address <code>subdivision</code>, where they differ) are <code>holiday</code> days with 0 hours. Answers 422 when no contract covers the month.
                                                                      */
-                                                                    public NordletApiHttpResponse<TimesheetsListHrResponse> timesheetsList(
-                                                                        TimesheetsListHrRequest request) {
-                                                                      return timesheetsList(request,null);
+                                                                    public NordletApiHttpResponse<TimesheetsGenerateHrResponse> timesheetsGenerate(
+                                                                        TimesheetsGenerateHrRequest request) {
+                                                                      return timesheetsGenerate(request,null);
                                                                     }
 
                                                                     /**
-                                                                     * Lists the timesheets of a month, ordered by employee name.
+                                                                     * Builds the timesheet of the month for every employee with a contract in it, or for one employee with <code>employeeId</code>, replacing any existing timesheet: the Monday to Friday days within the contract get the contract's daily hours (its weekly hours over five), and the public holidays of the company's country (of its region, from the address <code>subdivision</code>, where they differ) are <code>holiday</code> days with 0 hours. Answers 422 when no contract covers the month.
                                                                      */
-                                                                    public NordletApiHttpResponse<TimesheetsListHrResponse> timesheetsList(
-                                                                        TimesheetsListHrRequest request,
+                                                                    public NordletApiHttpResponse<TimesheetsGenerateHrResponse> timesheetsGenerate(
+                                                                        TimesheetsGenerateHrRequest request,
                                                                         RequestOptions requestOptions) {
                                                                       HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                        .addPathSegments("v1/hr/timesheets/list");if (requestOptions != null) {
+                                                                        .addPathSegments("v1/hr/timesheets/generate");if (requestOptions != null) {
                                                                           requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                             httpUrl.addQueryParameter(_key, _value);
                                                                           } );
@@ -2792,7 +2814,7 @@ public class RawHrClient {
                                                                           ResponseBody responseBody = response.body();
                                                                           String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                           if (response.isSuccessful()) {
-                                                                            return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsListHrResponse.class), response);
+                                                                            return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsGenerateHrResponse.class), response);
                                                                           }
                                                                           try {
                                                                             switch (response.code()) {
@@ -2823,22 +2845,22 @@ public class RawHrClient {
                                                                       }
 
                                                                       /**
-                                                                       * Deletes a timesheet.
+                                                                       * Creates or replaces the timesheet of an employee for a month from the given days; <code>workedDays</code> and <code>workedHours</code> count the <code>work</code> and <code>business_trip</code> days with hours. Answers 422 for a day outside the month, a day given twice or more than 24 hours in a day. <code>payroll/runs/create</code> reads the timesheets of the months a run's period touches for the paid days, the days worked and the business-trip days of the period.
                                                                        */
-                                                                      public NordletApiHttpResponse<TimesheetsDeleteHrResponse> timesheetsDelete(
-                                                                          TimesheetsDeleteHrRequest request) {
-                                                                        return timesheetsDelete(request,null);
+                                                                      public NordletApiHttpResponse<TimesheetsUpsertHrResponse> timesheetsUpsert(
+                                                                          TimesheetsUpsertHrRequest request) {
+                                                                        return timesheetsUpsert(request,null);
                                                                       }
 
                                                                       /**
-                                                                       * Deletes a timesheet.
+                                                                       * Creates or replaces the timesheet of an employee for a month from the given days; <code>workedDays</code> and <code>workedHours</code> count the <code>work</code> and <code>business_trip</code> days with hours. Answers 422 for a day outside the month, a day given twice or more than 24 hours in a day. <code>payroll/runs/create</code> reads the timesheets of the months a run's period touches for the paid days, the days worked and the business-trip days of the period.
                                                                        */
-                                                                      public NordletApiHttpResponse<TimesheetsDeleteHrResponse> timesheetsDelete(
-                                                                          TimesheetsDeleteHrRequest request,
+                                                                      public NordletApiHttpResponse<TimesheetsUpsertHrResponse> timesheetsUpsert(
+                                                                          TimesheetsUpsertHrRequest request,
                                                                           RequestOptions requestOptions) {
                                                                         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                                                          .addPathSegments("v1/hr/timesheets/delete");if (requestOptions != null) {
+                                                                          .addPathSegments("v1/hr/timesheets/upsert");if (requestOptions != null) {
                                                                             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                                                               httpUrl.addQueryParameter(_key, _value);
                                                                             } );
@@ -2868,7 +2890,7 @@ public class RawHrClient {
                                                                             ResponseBody responseBody = response.body();
                                                                             String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                                                             if (response.isSuccessful()) {
-                                                                              return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsDeleteHrResponse.class), response);
+                                                                              return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsUpsertHrResponse.class), response);
                                                                             }
                                                                             try {
                                                                               switch (response.code()) {
@@ -2897,4 +2919,232 @@ public class RawHrClient {
                                                                             throw new NordletApiException("Network error executing HTTP request", e);
                                                                           }
                                                                         }
-                                                                      }
+
+                                                                        /**
+                                                                         * Reads the timesheet of an employee for a month.
+                                                                         */
+                                                                        public NordletApiHttpResponse<TimesheetsGetHrResponse> timesheetsGet(
+                                                                            TimesheetsGetHrRequest request) {
+                                                                          return timesheetsGet(request,null);
+                                                                        }
+
+                                                                        /**
+                                                                         * Reads the timesheet of an employee for a month.
+                                                                         */
+                                                                        public NordletApiHttpResponse<TimesheetsGetHrResponse> timesheetsGet(
+                                                                            TimesheetsGetHrRequest request,
+                                                                            RequestOptions requestOptions) {
+                                                                          HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
+
+                                                                            .addPathSegments("v1/hr/timesheets/get");if (requestOptions != null) {
+                                                                              requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                                                                                httpUrl.addQueryParameter(_key, _value);
+                                                                              } );
+                                                                            }
+                                                                            RequestBody body;
+                                                                            try {
+                                                                              body = RequestBody.create(ObjectMappers.JSON_MAPPER.writeValueAsBytes(request), MediaTypes.APPLICATION_JSON);
+                                                                            }
+                                                                            catch(JsonProcessingException e) {
+                                                                              throw new NordletApiException("Failed to serialize request", e);
+                                                                            }
+                                                                            Request okhttpRequest = new Request.Builder()
+                                                                              .url(httpUrl.build())
+                                                                              .method("POST", body)
+                                                                              .headers(Headers.of(clientOptions.headers(requestOptions)))
+                                                                              .addHeader("Content-Type", "application/json")
+                                                                              .addHeader("Accept", "application/json")
+                                                                              .build();
+                                                                            OkHttpClient client = clientOptions.httpClient();
+                                                                            if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+                                                                              client = clientOptions.httpClientWithTimeout(requestOptions);
+                                                                            }
+                                                                            if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+                                                                              okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
+                                                                            }
+                                                                            try (Response response = client.newCall(okhttpRequest).execute()) {
+                                                                              ResponseBody responseBody = response.body();
+                                                                              String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                                                                              if (response.isSuccessful()) {
+                                                                                return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsGetHrResponse.class), response);
+                                                                              }
+                                                                              try {
+                                                                                switch (response.code()) {
+                                                                                  case 400:throw new BadRequestError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                  case 401:throw new UnauthorizedError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                  case 402:throw new PaymentRequiredError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                  case 403:throw new ForbiddenError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                  case 404:throw new NotFoundError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                  case 409:throw new ConflictError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                  case 413:throw new ContentTooLargeError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                  case 422:throw new UnprocessableEntityError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                  case 429:throw new TooManyRequestsError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                  case 500:throw new InternalServerError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                }
+                                                                              }
+                                                                              catch (JsonProcessingException ignored) {
+                                                                                // unable to map error response, throwing generic error
+                                                                              }
+                                                                              Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                                                                              throw new NordletApiApiException("Error with status code " + response.code(), response.code(), errorBody, response);
+                                                                            }
+                                                                            catch (JsonProcessingException e) {
+                                                                              throw new NordletApiException("Failed to deserialize response: " + e.getMessage(), e);
+                                                                            }
+                                                                            catch (IOException e) {
+                                                                              throw new NordletApiException("Network error executing HTTP request", e);
+                                                                            }
+                                                                          }
+
+                                                                          /**
+                                                                           * Lists the timesheets of a month, ordered by employee name.
+                                                                           */
+                                                                          public NordletApiHttpResponse<TimesheetsListHrResponse> timesheetsList(
+                                                                              TimesheetsListHrRequest request) {
+                                                                            return timesheetsList(request,null);
+                                                                          }
+
+                                                                          /**
+                                                                           * Lists the timesheets of a month, ordered by employee name.
+                                                                           */
+                                                                          public NordletApiHttpResponse<TimesheetsListHrResponse> timesheetsList(
+                                                                              TimesheetsListHrRequest request,
+                                                                              RequestOptions requestOptions) {
+                                                                            HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
+
+                                                                              .addPathSegments("v1/hr/timesheets/list");if (requestOptions != null) {
+                                                                                requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                                                                                  httpUrl.addQueryParameter(_key, _value);
+                                                                                } );
+                                                                              }
+                                                                              RequestBody body;
+                                                                              try {
+                                                                                body = RequestBody.create(ObjectMappers.JSON_MAPPER.writeValueAsBytes(request), MediaTypes.APPLICATION_JSON);
+                                                                              }
+                                                                              catch(JsonProcessingException e) {
+                                                                                throw new NordletApiException("Failed to serialize request", e);
+                                                                              }
+                                                                              Request okhttpRequest = new Request.Builder()
+                                                                                .url(httpUrl.build())
+                                                                                .method("POST", body)
+                                                                                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                                                                                .addHeader("Content-Type", "application/json")
+                                                                                .addHeader("Accept", "application/json")
+                                                                                .build();
+                                                                              OkHttpClient client = clientOptions.httpClient();
+                                                                              if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+                                                                                client = clientOptions.httpClientWithTimeout(requestOptions);
+                                                                              }
+                                                                              if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+                                                                                okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
+                                                                              }
+                                                                              try (Response response = client.newCall(okhttpRequest).execute()) {
+                                                                                ResponseBody responseBody = response.body();
+                                                                                String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                                                                                if (response.isSuccessful()) {
+                                                                                  return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsListHrResponse.class), response);
+                                                                                }
+                                                                                try {
+                                                                                  switch (response.code()) {
+                                                                                    case 400:throw new BadRequestError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                    case 401:throw new UnauthorizedError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                    case 402:throw new PaymentRequiredError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                    case 403:throw new ForbiddenError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                    case 404:throw new NotFoundError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                    case 409:throw new ConflictError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                    case 413:throw new ContentTooLargeError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                    case 422:throw new UnprocessableEntityError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                    case 429:throw new TooManyRequestsError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                    case 500:throw new InternalServerError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                  }
+                                                                                }
+                                                                                catch (JsonProcessingException ignored) {
+                                                                                  // unable to map error response, throwing generic error
+                                                                                }
+                                                                                Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                                                                                throw new NordletApiApiException("Error with status code " + response.code(), response.code(), errorBody, response);
+                                                                              }
+                                                                              catch (JsonProcessingException e) {
+                                                                                throw new NordletApiException("Failed to deserialize response: " + e.getMessage(), e);
+                                                                              }
+                                                                              catch (IOException e) {
+                                                                                throw new NordletApiException("Network error executing HTTP request", e);
+                                                                              }
+                                                                            }
+
+                                                                            /**
+                                                                             * Deletes a timesheet.
+                                                                             */
+                                                                            public NordletApiHttpResponse<TimesheetsDeleteHrResponse> timesheetsDelete(
+                                                                                TimesheetsDeleteHrRequest request) {
+                                                                              return timesheetsDelete(request,null);
+                                                                            }
+
+                                                                            /**
+                                                                             * Deletes a timesheet.
+                                                                             */
+                                                                            public NordletApiHttpResponse<TimesheetsDeleteHrResponse> timesheetsDelete(
+                                                                                TimesheetsDeleteHrRequest request,
+                                                                                RequestOptions requestOptions) {
+                                                                              HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
+
+                                                                                .addPathSegments("v1/hr/timesheets/delete");if (requestOptions != null) {
+                                                                                  requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                                                                                    httpUrl.addQueryParameter(_key, _value);
+                                                                                  } );
+                                                                                }
+                                                                                RequestBody body;
+                                                                                try {
+                                                                                  body = RequestBody.create(ObjectMappers.JSON_MAPPER.writeValueAsBytes(request), MediaTypes.APPLICATION_JSON);
+                                                                                }
+                                                                                catch(JsonProcessingException e) {
+                                                                                  throw new NordletApiException("Failed to serialize request", e);
+                                                                                }
+                                                                                Request okhttpRequest = new Request.Builder()
+                                                                                  .url(httpUrl.build())
+                                                                                  .method("POST", body)
+                                                                                  .headers(Headers.of(clientOptions.headers(requestOptions)))
+                                                                                  .addHeader("Content-Type", "application/json")
+                                                                                  .addHeader("Accept", "application/json")
+                                                                                  .build();
+                                                                                OkHttpClient client = clientOptions.httpClient();
+                                                                                if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+                                                                                  client = clientOptions.httpClientWithTimeout(requestOptions);
+                                                                                }
+                                                                                if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+                                                                                  okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
+                                                                                }
+                                                                                try (Response response = client.newCall(okhttpRequest).execute()) {
+                                                                                  ResponseBody responseBody = response.body();
+                                                                                  String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                                                                                  if (response.isSuccessful()) {
+                                                                                    return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TimesheetsDeleteHrResponse.class), response);
+                                                                                  }
+                                                                                  try {
+                                                                                    switch (response.code()) {
+                                                                                      case 400:throw new BadRequestError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                      case 401:throw new UnauthorizedError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                      case 402:throw new PaymentRequiredError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                      case 403:throw new ForbiddenError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                      case 404:throw new NotFoundError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                      case 409:throw new ConflictError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                      case 413:throw new ContentTooLargeError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                      case 422:throw new UnprocessableEntityError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                      case 429:throw new TooManyRequestsError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                      case 500:throw new InternalServerError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                                                                    }
+                                                                                  }
+                                                                                  catch (JsonProcessingException ignored) {
+                                                                                    // unable to map error response, throwing generic error
+                                                                                  }
+                                                                                  Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                                                                                  throw new NordletApiApiException("Error with status code " + response.code(), response.code(), errorBody, response);
+                                                                                }
+                                                                                catch (JsonProcessingException e) {
+                                                                                  throw new NordletApiException("Failed to deserialize response: " + e.getMessage(), e);
+                                                                                }
+                                                                                catch (IOException e) {
+                                                                                  throw new NordletApiException("Network error executing HTTP request", e);
+                                                                                }
+                                                                              }
+                                                                            }

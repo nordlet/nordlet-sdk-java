@@ -27,7 +27,10 @@ import com.nordlet.api.resources.hr.requests.EmployeesRecordsListHrRequest;
 import com.nordlet.api.resources.hr.requests.EmployeesRecordsUpdateHrRequest;
 import com.nordlet.api.resources.hr.requests.EmployeesUpdateHrRequest;
 import com.nordlet.api.resources.hr.requests.IncapacityCertificatesCreateHrRequest;
+import com.nordlet.api.resources.hr.requests.IncapacityCertificatesDeleteHrRequest;
 import com.nordlet.api.resources.hr.requests.IncapacityCertificatesListHrRequest;
+import com.nordlet.api.resources.hr.requests.IncapacityCertificatesTypesHrRequest;
+import com.nordlet.api.resources.hr.requests.IncapacityCertificatesUpdateHrRequest;
 import com.nordlet.api.resources.hr.requests.LeaveBalancesListHrRequest;
 import com.nordlet.api.resources.hr.requests.LeaveBalancesSetHrRequest;
 import com.nordlet.api.resources.hr.requests.PerDiemRatesCreateHrRequest;
@@ -62,7 +65,10 @@ import com.nordlet.api.resources.hr.types.EmployeesRecordsListHrResponse;
 import com.nordlet.api.resources.hr.types.EmployeesRecordsUpdateHrResponse;
 import com.nordlet.api.resources.hr.types.EmployeesUpdateHrResponse;
 import com.nordlet.api.resources.hr.types.IncapacityCertificatesCreateHrResponse;
+import com.nordlet.api.resources.hr.types.IncapacityCertificatesDeleteHrResponse;
 import com.nordlet.api.resources.hr.types.IncapacityCertificatesListHrResponse;
+import com.nordlet.api.resources.hr.types.IncapacityCertificatesTypesHrResponse;
+import com.nordlet.api.resources.hr.types.IncapacityCertificatesUpdateHrResponse;
 import com.nordlet.api.resources.hr.types.LeaveBalancesListHrResponse;
 import com.nordlet.api.resources.hr.types.LeaveBalancesSetHrResponse;
 import com.nordlet.api.resources.hr.types.PerDiemRatesCreateHrResponse;
@@ -403,7 +409,38 @@ public class AsyncHrClient {
   }
 
   /**
-   * Records a sick-leave certificate of an employee. Answers 422 when <code>toDate</code> is before <code>fromDate</code>. <code>payroll/runs/create</code> warns when a certificate covers working days of a month that has no timesheet.
+   * Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+   */
+  public CompletableFuture<IncapacityCertificatesTypesHrResponse> incapacityCertificatesTypes() {
+    return this.rawClient.incapacityCertificatesTypes().thenApply(response -> response.body());
+  }
+
+  /**
+   * Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+   */
+  public CompletableFuture<IncapacityCertificatesTypesHrResponse> incapacityCertificatesTypes(
+      RequestOptions requestOptions) {
+    return this.rawClient.incapacityCertificatesTypes(requestOptions).thenApply(response -> response.body());
+  }
+
+  /**
+   * Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+   */
+  public CompletableFuture<IncapacityCertificatesTypesHrResponse> incapacityCertificatesTypes(
+      IncapacityCertificatesTypesHrRequest request) {
+    return this.rawClient.incapacityCertificatesTypes(request).thenApply(response -> response.body());
+  }
+
+  /**
+   * Lists the typed incapacity and unpaid-absence categories supported for the active company country (e.g. employer-paid sick leave, state-paid sick benefit, work-accident sick benefit, maternity/childcare benefits, unpaid leave), with their localized labels, employer pay rate and national filing reporting code.
+   */
+  public CompletableFuture<IncapacityCertificatesTypesHrResponse> incapacityCertificatesTypes(
+      IncapacityCertificatesTypesHrRequest request, RequestOptions requestOptions) {
+    return this.rawClient.incapacityCertificatesTypes(request, requestOptions).thenApply(response -> response.body());
+  }
+
+  /**
+   * Records a typed incapacity or absence certificate of an employee. Pass <code>type</code> from <code>hr/incapacity-certificates/types</code> so payroll, termination calculations, tax returns (such as HU 2608M-08 / 2708M-08 rows 526-538) and employment certificates classify it accurately; <code>reason</code> is an optional human-readable note. Answers 422 when <code>toDate</code> is before <code>fromDate</code> or <code>type</code> is not valid for the company country.
    */
   public CompletableFuture<IncapacityCertificatesCreateHrResponse> incapacityCertificatesCreate(
       IncapacityCertificatesCreateHrRequest request) {
@@ -411,7 +448,7 @@ public class AsyncHrClient {
   }
 
   /**
-   * Records a sick-leave certificate of an employee. Answers 422 when <code>toDate</code> is before <code>fromDate</code>. <code>payroll/runs/create</code> warns when a certificate covers working days of a month that has no timesheet.
+   * Records a typed incapacity or absence certificate of an employee. Pass <code>type</code> from <code>hr/incapacity-certificates/types</code> so payroll, termination calculations, tax returns (such as HU 2608M-08 / 2708M-08 rows 526-538) and employment certificates classify it accurately; <code>reason</code> is an optional human-readable note. Answers 422 when <code>toDate</code> is before <code>fromDate</code> or <code>type</code> is not valid for the company country.
    */
   public CompletableFuture<IncapacityCertificatesCreateHrResponse> incapacityCertificatesCreate(
       IncapacityCertificatesCreateHrRequest request, RequestOptions requestOptions) {
@@ -419,14 +456,46 @@ public class AsyncHrClient {
   }
 
   /**
-   * Lists incapacity certificates; filterable by <code>employeeId</code> and <code>number</code>, sortable by <code>fromDate</code> and <code>number</code>.
+   * Updates an existing incapacity certificate (for example to set its <code>type</code> from <code>hr/incapacity-certificates/types</code> or adjust its dates). Answers 404 when not found and 422 when <code>toDate</code> is before <code>fromDate</code> or <code>type</code> is not valid for the company country.
+   */
+  public CompletableFuture<IncapacityCertificatesUpdateHrResponse> incapacityCertificatesUpdate(
+      IncapacityCertificatesUpdateHrRequest request) {
+    return this.rawClient.incapacityCertificatesUpdate(request).thenApply(response -> response.body());
+  }
+
+  /**
+   * Updates an existing incapacity certificate (for example to set its <code>type</code> from <code>hr/incapacity-certificates/types</code> or adjust its dates). Answers 404 when not found and 422 when <code>toDate</code> is before <code>fromDate</code> or <code>type</code> is not valid for the company country.
+   */
+  public CompletableFuture<IncapacityCertificatesUpdateHrResponse> incapacityCertificatesUpdate(
+      IncapacityCertificatesUpdateHrRequest request, RequestOptions requestOptions) {
+    return this.rawClient.incapacityCertificatesUpdate(request, requestOptions).thenApply(response -> response.body());
+  }
+
+  /**
+   * Deletes an incapacity certificate.
+   */
+  public CompletableFuture<IncapacityCertificatesDeleteHrResponse> incapacityCertificatesDelete(
+      IncapacityCertificatesDeleteHrRequest request) {
+    return this.rawClient.incapacityCertificatesDelete(request).thenApply(response -> response.body());
+  }
+
+  /**
+   * Deletes an incapacity certificate.
+   */
+  public CompletableFuture<IncapacityCertificatesDeleteHrResponse> incapacityCertificatesDelete(
+      IncapacityCertificatesDeleteHrRequest request, RequestOptions requestOptions) {
+    return this.rawClient.incapacityCertificatesDelete(request, requestOptions).thenApply(response -> response.body());
+  }
+
+  /**
+   * Lists incapacity certificates; filterable by <code>employeeId</code>, <code>number</code> and <code>type</code>, sortable by <code>fromDate</code> and <code>number</code>.
    */
   public CompletableFuture<IncapacityCertificatesListHrResponse> incapacityCertificatesList() {
     return this.rawClient.incapacityCertificatesList().thenApply(response -> response.body());
   }
 
   /**
-   * Lists incapacity certificates; filterable by <code>employeeId</code> and <code>number</code>, sortable by <code>fromDate</code> and <code>number</code>.
+   * Lists incapacity certificates; filterable by <code>employeeId</code>, <code>number</code> and <code>type</code>, sortable by <code>fromDate</code> and <code>number</code>.
    */
   public CompletableFuture<IncapacityCertificatesListHrResponse> incapacityCertificatesList(
       RequestOptions requestOptions) {
@@ -434,7 +503,7 @@ public class AsyncHrClient {
   }
 
   /**
-   * Lists incapacity certificates; filterable by <code>employeeId</code> and <code>number</code>, sortable by <code>fromDate</code> and <code>number</code>.
+   * Lists incapacity certificates; filterable by <code>employeeId</code>, <code>number</code> and <code>type</code>, sortable by <code>fromDate</code> and <code>number</code>.
    */
   public CompletableFuture<IncapacityCertificatesListHrResponse> incapacityCertificatesList(
       IncapacityCertificatesListHrRequest request) {
@@ -442,7 +511,7 @@ public class AsyncHrClient {
   }
 
   /**
-   * Lists incapacity certificates; filterable by <code>employeeId</code> and <code>number</code>, sortable by <code>fromDate</code> and <code>number</code>.
+   * Lists incapacity certificates; filterable by <code>employeeId</code>, <code>number</code> and <code>type</code>, sortable by <code>fromDate</code> and <code>number</code>.
    */
   public CompletableFuture<IncapacityCertificatesListHrResponse> incapacityCertificatesList(
       IncapacityCertificatesListHrRequest request, RequestOptions requestOptions) {

@@ -37,7 +37,7 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
   private final String priorFourQuartersTotalBase;
 
-  private final long priorFourQuartersInsuredMonths;
+  private final double priorFourQuartersInsuredMonths;
 
   private final long paternityLeaveDays;
 
@@ -54,7 +54,7 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
       HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee employee,
       HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment employment,
       List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem> priorFourQuarters,
-      String priorFourQuartersTotalBase, long priorFourQuartersInsuredMonths,
+      String priorFourQuartersTotalBase, double priorFourQuartersInsuredMonths,
       long paternityLeaveDays, long parentalLeaveDays, long unpaidLeaveOver30Days,
       HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary ytdSummary,
       Map<String, Object> additionalProperties) {
@@ -101,7 +101,7 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   }
 
   @JsonProperty("priorFourQuartersInsuredMonths")
-  public long getPriorFourQuartersInsuredMonths() {
+  public double getPriorFourQuartersInsuredMonths() {
     return priorFourQuartersInsuredMonths;
   }
 
@@ -179,7 +179,7 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   }
 
   public interface PriorFourQuartersInsuredMonthsStage {
-    PaternityLeaveDaysStage priorFourQuartersInsuredMonths(long priorFourQuartersInsuredMonths);
+    PaternityLeaveDaysStage priorFourQuartersInsuredMonths(double priorFourQuartersInsuredMonths);
   }
 
   public interface PaternityLeaveDaysStage {
@@ -228,7 +228,7 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     private String priorFourQuartersTotalBase;
 
-    private long priorFourQuartersInsuredMonths;
+    private double priorFourQuartersInsuredMonths;
 
     private long paternityLeaveDays;
 
@@ -297,7 +297,7 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     @java.lang.Override
     @JsonSetter("priorFourQuartersInsuredMonths")
     public PaternityLeaveDaysStage priorFourQuartersInsuredMonths(
-        long priorFourQuartersInsuredMonths) {
+        double priorFourQuartersInsuredMonths) {
       this.priorFourQuartersInsuredMonths = priorFourQuartersInsuredMonths;
       return this;
     }

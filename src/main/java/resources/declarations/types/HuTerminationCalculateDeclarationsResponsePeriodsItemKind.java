@@ -12,6 +12,8 @@ import java.lang.String;
 public final class HuTerminationCalculateDeclarationsResponsePeriodsItemKind {
   public static final HuTerminationCalculateDeclarationsResponsePeriodsItemKind RELEASE = new HuTerminationCalculateDeclarationsResponsePeriodsItemKind(Value.RELEASE, "release");
 
+  public static final HuTerminationCalculateDeclarationsResponsePeriodsItemKind SICK_EMPLOYER = new HuTerminationCalculateDeclarationsResponsePeriodsItemKind(Value.SICK_EMPLOYER, "sick_employer");
+
   public static final HuTerminationCalculateDeclarationsResponsePeriodsItemKind WORKED = new HuTerminationCalculateDeclarationsResponsePeriodsItemKind(Value.WORKED, "worked");
 
   private final Value value;
@@ -48,6 +50,8 @@ public final class HuTerminationCalculateDeclarationsResponsePeriodsItemKind {
     switch (value) {
       case RELEASE:
         return visitor.visitRelease();
+      case SICK_EMPLOYER:
+        return visitor.visitSickEmployer();
       case WORKED:
         return visitor.visitWorked();
       case UNKNOWN:
@@ -63,6 +67,8 @@ public final class HuTerminationCalculateDeclarationsResponsePeriodsItemKind {
     switch (value) {
       case "release":
         return RELEASE;
+      case "sick_employer":
+        return SICK_EMPLOYER;
       case "worked":
         return WORKED;
       default:
@@ -73,6 +79,8 @@ public final class HuTerminationCalculateDeclarationsResponsePeriodsItemKind {
   public enum Value {
     WORKED,
 
+    SICK_EMPLOYER,
+
     RELEASE,
 
     UNKNOWN
@@ -80,6 +88,8 @@ public final class HuTerminationCalculateDeclarationsResponsePeriodsItemKind {
 
   public interface Visitor<T> {
     T visitWorked();
+
+    T visitSickEmployer();
 
     T visitRelease();
 

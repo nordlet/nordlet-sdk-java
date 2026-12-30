@@ -28,12 +28,12 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
   private final String contributionBase;
 
-  private final long insuredMonths;
+  private final double insuredMonths;
 
   private final Map<String, Object> additionalProperties;
 
   private HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem(
-      String quarter, String contributionBase, long insuredMonths,
+      String quarter, String contributionBase, double insuredMonths,
       Map<String, Object> additionalProperties) {
     this.quarter = quarter;
     this.contributionBase = contributionBase;
@@ -52,7 +52,7 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   }
 
   @JsonProperty("insuredMonths")
-  public long getInsuredMonths() {
+  public double getInsuredMonths() {
     return insuredMonths;
   }
 
@@ -98,7 +98,7 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   }
 
   public interface InsuredMonthsStage {
-    _FinalStage insuredMonths(long insuredMonths);
+    _FinalStage insuredMonths(double insuredMonths);
   }
 
   public interface _FinalStage {
@@ -118,7 +118,7 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     private String contributionBase;
 
-    private long insuredMonths;
+    private double insuredMonths;
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -151,7 +151,7 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     @java.lang.Override
     @JsonSetter("insuredMonths")
-    public _FinalStage insuredMonths(long insuredMonths) {
+    public _FinalStage insuredMonths(double insuredMonths) {
       this.insuredMonths = insuredMonths;
       return this;
     }
