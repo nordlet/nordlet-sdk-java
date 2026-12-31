@@ -48,6 +48,8 @@ public final class HuTerminationCertificatesDeclarationsResponse {
 
   private final HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolas letiltasiIgazolas;
 
+  private final HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap tartasiKotelezettsegAdatlap;
+
   private final Optional<String> html;
 
   private final List<String> warnings;
@@ -65,6 +67,7 @@ public final class HuTerminationCertificatesDeclarationsResponse {
       HuTerminationCertificatesDeclarationsResponseSzabadsagElszamolas szabadsagElszamolas,
       HuTerminationCertificatesDeclarationsResponseJarulekIgazolas jarulekIgazolas,
       HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolas letiltasiIgazolas,
+      HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap tartasiKotelezettsegAdatlap,
       Optional<String> html, List<String> warnings, String source,
       Map<String, Object> additionalProperties) {
     this.issuedOn = issuedOn;
@@ -77,6 +80,7 @@ public final class HuTerminationCertificatesDeclarationsResponse {
     this.szabadsagElszamolas = szabadsagElszamolas;
     this.jarulekIgazolas = jarulekIgazolas;
     this.letiltasiIgazolas = letiltasiIgazolas;
+    this.tartasiKotelezettsegAdatlap = tartasiKotelezettsegAdatlap;
     this.html = html;
     this.warnings = warnings;
     this.source = source;
@@ -134,6 +138,12 @@ public final class HuTerminationCertificatesDeclarationsResponse {
     return letiltasiIgazolas;
   }
 
+  @JsonProperty("tartasiKotelezettsegAdatlap")
+  public HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap getTartasiKotelezettsegAdatlap(
+      ) {
+    return tartasiKotelezettsegAdatlap;
+  }
+
   @JsonProperty("html")
   public Optional<String> getHtml() {
     return html;
@@ -161,12 +171,12 @@ public final class HuTerminationCertificatesDeclarationsResponse {
   }
 
   private boolean equalTo(HuTerminationCertificatesDeclarationsResponse other) {
-    return issuedOn.equals(other.issuedOn) && taxYear == other.taxYear && terminationDate.equals(other.terminationDate) && terminationType.equals(other.terminationType) && terminationGroundLabel.equals(other.terminationGroundLabel) && foglalkoztatasiIgazolas.equals(other.foglalkoztatasiIgazolas) && navAdatlap.equals(other.navAdatlap) && szabadsagElszamolas.equals(other.szabadsagElszamolas) && jarulekIgazolas.equals(other.jarulekIgazolas) && letiltasiIgazolas.equals(other.letiltasiIgazolas) && html.equals(other.html) && warnings.equals(other.warnings) && source.equals(other.source);
+    return issuedOn.equals(other.issuedOn) && taxYear == other.taxYear && terminationDate.equals(other.terminationDate) && terminationType.equals(other.terminationType) && terminationGroundLabel.equals(other.terminationGroundLabel) && foglalkoztatasiIgazolas.equals(other.foglalkoztatasiIgazolas) && navAdatlap.equals(other.navAdatlap) && szabadsagElszamolas.equals(other.szabadsagElszamolas) && jarulekIgazolas.equals(other.jarulekIgazolas) && letiltasiIgazolas.equals(other.letiltasiIgazolas) && tartasiKotelezettsegAdatlap.equals(other.tartasiKotelezettsegAdatlap) && html.equals(other.html) && warnings.equals(other.warnings) && source.equals(other.source);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.issuedOn, this.taxYear, this.terminationDate, this.terminationType, this.terminationGroundLabel, this.foglalkoztatasiIgazolas, this.navAdatlap, this.szabadsagElszamolas, this.jarulekIgazolas, this.letiltasiIgazolas, this.html, this.warnings, this.source);
+    return Objects.hash(this.issuedOn, this.taxYear, this.terminationDate, this.terminationType, this.terminationGroundLabel, this.foglalkoztatasiIgazolas, this.navAdatlap, this.szabadsagElszamolas, this.jarulekIgazolas, this.letiltasiIgazolas, this.tartasiKotelezettsegAdatlap, this.html, this.warnings, this.source);
   }
 
   @java.lang.Override
@@ -222,8 +232,13 @@ public final class HuTerminationCertificatesDeclarationsResponse {
   }
 
   public interface LetiltasiIgazolasStage {
-    SourceStage letiltasiIgazolas(
+    TartasiKotelezettsegAdatlapStage letiltasiIgazolas(
         @NotNull HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolas letiltasiIgazolas);
+  }
+
+  public interface TartasiKotelezettsegAdatlapStage {
+    SourceStage tartasiKotelezettsegAdatlap(
+        @NotNull HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap tartasiKotelezettsegAdatlap);
   }
 
   public interface SourceStage {
@@ -251,7 +266,7 @@ public final class HuTerminationCertificatesDeclarationsResponse {
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements IssuedOnStage, TaxYearStage, TerminationDateStage, TerminationTypeStage, TerminationGroundLabelStage, FoglalkoztatasiIgazolasStage, NavAdatlapStage, SzabadsagElszamolasStage, JarulekIgazolasStage, LetiltasiIgazolasStage, SourceStage, _FinalStage {
+  public static final class Builder implements IssuedOnStage, TaxYearStage, TerminationDateStage, TerminationTypeStage, TerminationGroundLabelStage, FoglalkoztatasiIgazolasStage, NavAdatlapStage, SzabadsagElszamolasStage, JarulekIgazolasStage, LetiltasiIgazolasStage, TartasiKotelezettsegAdatlapStage, SourceStage, _FinalStage {
     private String issuedOn;
 
     private long taxYear;
@@ -271,6 +286,8 @@ public final class HuTerminationCertificatesDeclarationsResponse {
     private HuTerminationCertificatesDeclarationsResponseJarulekIgazolas jarulekIgazolas;
 
     private HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolas letiltasiIgazolas;
+
+    private HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap tartasiKotelezettsegAdatlap;
 
     private String source;
 
@@ -296,6 +313,7 @@ public final class HuTerminationCertificatesDeclarationsResponse {
       szabadsagElszamolas(other.getSzabadsagElszamolas());
       jarulekIgazolas(other.getJarulekIgazolas());
       letiltasiIgazolas(other.getLetiltasiIgazolas());
+      tartasiKotelezettsegAdatlap(other.getTartasiKotelezettsegAdatlap());
       html(other.getHtml());
       warnings(other.getWarnings());
       source(other.getSource());
@@ -373,9 +391,17 @@ public final class HuTerminationCertificatesDeclarationsResponse {
 
     @java.lang.Override
     @JsonSetter("letiltasiIgazolas")
-    public SourceStage letiltasiIgazolas(
+    public TartasiKotelezettsegAdatlapStage letiltasiIgazolas(
         @NotNull HuTerminationCertificatesDeclarationsResponseLetiltasiIgazolas letiltasiIgazolas) {
       this.letiltasiIgazolas = Objects.requireNonNull(letiltasiIgazolas, "letiltasiIgazolas must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("tartasiKotelezettsegAdatlap")
+    public SourceStage tartasiKotelezettsegAdatlap(
+        @NotNull HuTerminationCertificatesDeclarationsResponseTartasiKotelezettsegAdatlap tartasiKotelezettsegAdatlap) {
+      this.tartasiKotelezettsegAdatlap = Objects.requireNonNull(tartasiKotelezettsegAdatlap, "tartasiKotelezettsegAdatlap must not be null");
       return this;
     }
 
@@ -431,7 +457,7 @@ public final class HuTerminationCertificatesDeclarationsResponse {
 
     @java.lang.Override
     public HuTerminationCertificatesDeclarationsResponse build() {
-      return new HuTerminationCertificatesDeclarationsResponse(issuedOn, taxYear, terminationDate, terminationType, terminationGroundLabel, foglalkoztatasiIgazolas, navAdatlap, szabadsagElszamolas, jarulekIgazolas, letiltasiIgazolas, html, warnings, source, additionalProperties);
+      return new HuTerminationCertificatesDeclarationsResponse(issuedOn, taxYear, terminationDate, terminationType, terminationGroundLabel, foglalkoztatasiIgazolas, navAdatlap, szabadsagElszamolas, jarulekIgazolas, letiltasiIgazolas, tartasiKotelezettsegAdatlap, html, warnings, source, additionalProperties);
     }
 
     @java.lang.Override

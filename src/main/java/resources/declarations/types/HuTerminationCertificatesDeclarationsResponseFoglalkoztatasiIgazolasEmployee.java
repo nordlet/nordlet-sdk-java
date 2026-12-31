@@ -31,7 +31,13 @@ import org.jetbrains.annotations.NotNull;
 public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee {
   private final String name;
 
+  private final Optional<String> birthName;
+
+  private final Optional<String> birthPlace;
+
   private final Optional<String> birthDate;
+
+  private final Optional<String> motherName;
 
   private final Optional<String> taxId;
 
@@ -42,10 +48,14 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   private final Map<String, Object> additionalProperties;
 
   private HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee(String name,
-      Optional<String> birthDate, Optional<String> taxId, Optional<String> socialSecurityNumber,
+      Optional<String> birthName, Optional<String> birthPlace, Optional<String> birthDate,
+      Optional<String> motherName, Optional<String> taxId, Optional<String> socialSecurityNumber,
       Optional<String> address, Map<String, Object> additionalProperties) {
     this.name = name;
+    this.birthName = birthName;
+    this.birthPlace = birthPlace;
     this.birthDate = birthDate;
+    this.motherName = motherName;
     this.taxId = taxId;
     this.socialSecurityNumber = socialSecurityNumber;
     this.address = address;
@@ -58,11 +68,35 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   }
 
   @JsonIgnore
+  public Optional<String> getBirthName() {
+    if (birthName == null) {
+      return Optional.empty();
+    }
+    return birthName;
+  }
+
+  @JsonIgnore
+  public Optional<String> getBirthPlace() {
+    if (birthPlace == null) {
+      return Optional.empty();
+    }
+    return birthPlace;
+  }
+
+  @JsonIgnore
   public Optional<String> getBirthDate() {
     if (birthDate == null) {
       return Optional.empty();
     }
     return birthDate;
+  }
+
+  @JsonIgnore
+  public Optional<String> getMotherName() {
+    if (motherName == null) {
+      return Optional.empty();
+    }
+    return motherName;
   }
 
   @JsonIgnore
@@ -93,9 +127,36 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
       value = JsonInclude.Include.CUSTOM,
       valueFilter = NullableNonemptyFilter.class
   )
+  @JsonProperty("birthName")
+  private Optional<String> _getBirthName() {
+    return birthName;
+  }
+
+  @JsonInclude(
+      value = JsonInclude.Include.CUSTOM,
+      valueFilter = NullableNonemptyFilter.class
+  )
+  @JsonProperty("birthPlace")
+  private Optional<String> _getBirthPlace() {
+    return birthPlace;
+  }
+
+  @JsonInclude(
+      value = JsonInclude.Include.CUSTOM,
+      valueFilter = NullableNonemptyFilter.class
+  )
   @JsonProperty("birthDate")
   private Optional<String> _getBirthDate() {
     return birthDate;
+  }
+
+  @JsonInclude(
+      value = JsonInclude.Include.CUSTOM,
+      valueFilter = NullableNonemptyFilter.class
+  )
+  @JsonProperty("motherName")
+  private Optional<String> _getMotherName() {
+    return motherName;
   }
 
   @JsonInclude(
@@ -138,12 +199,12 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
   private boolean equalTo(
       HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee other) {
-    return name.equals(other.name) && birthDate.equals(other.birthDate) && taxId.equals(other.taxId) && socialSecurityNumber.equals(other.socialSecurityNumber) && address.equals(other.address);
+    return name.equals(other.name) && birthName.equals(other.birthName) && birthPlace.equals(other.birthPlace) && birthDate.equals(other.birthDate) && motherName.equals(other.motherName) && taxId.equals(other.taxId) && socialSecurityNumber.equals(other.socialSecurityNumber) && address.equals(other.address);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.name, this.birthDate, this.taxId, this.socialSecurityNumber, this.address);
+    return Objects.hash(this.name, this.birthName, this.birthPlace, this.birthDate, this.motherName, this.taxId, this.socialSecurityNumber, this.address);
   }
 
   @java.lang.Override
@@ -169,11 +230,29 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+    _FinalStage birthName(Optional<String> birthName);
+
+    _FinalStage birthName(String birthName);
+
+    _FinalStage birthName(Nullable<String> birthName);
+
+    _FinalStage birthPlace(Optional<String> birthPlace);
+
+    _FinalStage birthPlace(String birthPlace);
+
+    _FinalStage birthPlace(Nullable<String> birthPlace);
+
     _FinalStage birthDate(Optional<String> birthDate);
 
     _FinalStage birthDate(String birthDate);
 
     _FinalStage birthDate(Nullable<String> birthDate);
+
+    _FinalStage motherName(Optional<String> motherName);
+
+    _FinalStage motherName(String motherName);
+
+    _FinalStage motherName(Nullable<String> motherName);
 
     _FinalStage taxId(Optional<String> taxId);
 
@@ -206,7 +285,13 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     private Optional<String> taxId = Optional.empty();
 
+    private Optional<String> motherName = Optional.empty();
+
     private Optional<String> birthDate = Optional.empty();
+
+    private Optional<String> birthPlace = Optional.empty();
+
+    private Optional<String> birthName = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -218,7 +303,10 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     public Builder from(
         HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee other) {
       name(other.getName());
+      birthName(other.getBirthName());
+      birthPlace(other.getBirthPlace());
       birthDate(other.getBirthDate());
+      motherName(other.getMotherName());
       taxId(other.getTaxId());
       socialSecurityNumber(other.getSocialSecurityNumber());
       address(other.getAddress());
@@ -323,6 +411,36 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     }
 
     @java.lang.Override
+    public _FinalStage motherName(Nullable<String> motherName) {
+      if (motherName.isNull()) {
+        this.motherName = null;
+      }
+      else if (motherName.isEmpty()) {
+        this.motherName = Optional.empty();
+      }
+      else {
+        this.motherName = Optional.of(motherName.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage motherName(String motherName) {
+      this.motherName = Optional.ofNullable(motherName);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "motherName",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage motherName(Optional<String> motherName) {
+      this.motherName = motherName;
+      return this;
+    }
+
+    @java.lang.Override
     public _FinalStage birthDate(Nullable<String> birthDate) {
       if (birthDate.isNull()) {
         this.birthDate = null;
@@ -353,8 +471,68 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     }
 
     @java.lang.Override
+    public _FinalStage birthPlace(Nullable<String> birthPlace) {
+      if (birthPlace.isNull()) {
+        this.birthPlace = null;
+      }
+      else if (birthPlace.isEmpty()) {
+        this.birthPlace = Optional.empty();
+      }
+      else {
+        this.birthPlace = Optional.of(birthPlace.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage birthPlace(String birthPlace) {
+      this.birthPlace = Optional.ofNullable(birthPlace);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "birthPlace",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage birthPlace(Optional<String> birthPlace) {
+      this.birthPlace = birthPlace;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage birthName(Nullable<String> birthName) {
+      if (birthName.isNull()) {
+        this.birthName = null;
+      }
+      else if (birthName.isEmpty()) {
+        this.birthName = Optional.empty();
+      }
+      else {
+        this.birthName = Optional.of(birthName.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage birthName(String birthName) {
+      this.birthName = Optional.ofNullable(birthName);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "birthName",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage birthName(Optional<String> birthName) {
+      this.birthName = birthName;
+      return this;
+    }
+
+    @java.lang.Override
     public HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee build() {
-      return new HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee(name, birthDate, taxId, socialSecurityNumber, address, additionalProperties);
+      return new HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee(name, birthName, birthPlace, birthDate, motherName, taxId, socialSecurityNumber, address, additionalProperties);
     }
 
     @java.lang.Override

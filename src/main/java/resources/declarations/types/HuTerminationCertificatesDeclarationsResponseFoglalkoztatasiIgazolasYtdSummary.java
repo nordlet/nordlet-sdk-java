@@ -6,17 +6,22 @@ package com.nordlet.api.resources.declarations.types;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.nordlet.api.core.Nullable;
+import com.nordlet.api.core.NullableNonemptyFilter;
 import com.nordlet.api.core.ObjectMappers;
 import java.lang.Object;
 import java.lang.String;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
@@ -26,6 +31,10 @@ import org.jetbrains.annotations.NotNull;
 public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary {
   private final long taxYear;
 
+  private final Optional<String> insurancePeriodStart;
+
+  private final Optional<String> insurancePeriodEnd;
+
   private final String grossIncome;
 
   private final String withheldSzja;
@@ -34,6 +43,10 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
   private final String withheldTb;
 
+  private final String otherPeriodContributionBase;
+
+  private final String otherPeriodWithheldTb;
+
   private final String familyContributionRelief;
 
   private final String payableTb;
@@ -41,14 +54,19 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   private final Map<String, Object> additionalProperties;
 
   private HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary(
-      long taxYear, String grossIncome, String withheldSzja, String contributionBase,
-      String withheldTb, String familyContributionRelief, String payableTb,
-      Map<String, Object> additionalProperties) {
+      long taxYear, Optional<String> insurancePeriodStart, Optional<String> insurancePeriodEnd,
+      String grossIncome, String withheldSzja, String contributionBase, String withheldTb,
+      String otherPeriodContributionBase, String otherPeriodWithheldTb,
+      String familyContributionRelief, String payableTb, Map<String, Object> additionalProperties) {
     this.taxYear = taxYear;
+    this.insurancePeriodStart = insurancePeriodStart;
+    this.insurancePeriodEnd = insurancePeriodEnd;
     this.grossIncome = grossIncome;
     this.withheldSzja = withheldSzja;
     this.contributionBase = contributionBase;
     this.withheldTb = withheldTb;
+    this.otherPeriodContributionBase = otherPeriodContributionBase;
+    this.otherPeriodWithheldTb = otherPeriodWithheldTb;
     this.familyContributionRelief = familyContributionRelief;
     this.payableTb = payableTb;
     this.additionalProperties = additionalProperties;
@@ -57,6 +75,22 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   @JsonProperty("taxYear")
   public long getTaxYear() {
     return taxYear;
+  }
+
+  @JsonIgnore
+  public Optional<String> getInsurancePeriodStart() {
+    if (insurancePeriodStart == null) {
+      return Optional.empty();
+    }
+    return insurancePeriodStart;
+  }
+
+  @JsonIgnore
+  public Optional<String> getInsurancePeriodEnd() {
+    if (insurancePeriodEnd == null) {
+      return Optional.empty();
+    }
+    return insurancePeriodEnd;
   }
 
   @JsonProperty("grossIncome")
@@ -79,6 +113,16 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     return withheldTb;
   }
 
+  @JsonProperty("otherPeriodContributionBase")
+  public String getOtherPeriodContributionBase() {
+    return otherPeriodContributionBase;
+  }
+
+  @JsonProperty("otherPeriodWithheldTb")
+  public String getOtherPeriodWithheldTb() {
+    return otherPeriodWithheldTb;
+  }
+
   @JsonProperty("familyContributionRelief")
   public String getFamilyContributionRelief() {
     return familyContributionRelief;
@@ -87,6 +131,24 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   @JsonProperty("payableTb")
   public String getPayableTb() {
     return payableTb;
+  }
+
+  @JsonInclude(
+      value = JsonInclude.Include.CUSTOM,
+      valueFilter = NullableNonemptyFilter.class
+  )
+  @JsonProperty("insurancePeriodStart")
+  private Optional<String> _getInsurancePeriodStart() {
+    return insurancePeriodStart;
+  }
+
+  @JsonInclude(
+      value = JsonInclude.Include.CUSTOM,
+      valueFilter = NullableNonemptyFilter.class
+  )
+  @JsonProperty("insurancePeriodEnd")
+  private Optional<String> _getInsurancePeriodEnd() {
+    return insurancePeriodEnd;
   }
 
   @java.lang.Override
@@ -102,12 +164,12 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
   private boolean equalTo(
       HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary other) {
-    return taxYear == other.taxYear && grossIncome.equals(other.grossIncome) && withheldSzja.equals(other.withheldSzja) && contributionBase.equals(other.contributionBase) && withheldTb.equals(other.withheldTb) && familyContributionRelief.equals(other.familyContributionRelief) && payableTb.equals(other.payableTb);
+    return taxYear == other.taxYear && insurancePeriodStart.equals(other.insurancePeriodStart) && insurancePeriodEnd.equals(other.insurancePeriodEnd) && grossIncome.equals(other.grossIncome) && withheldSzja.equals(other.withheldSzja) && contributionBase.equals(other.contributionBase) && withheldTb.equals(other.withheldTb) && otherPeriodContributionBase.equals(other.otherPeriodContributionBase) && otherPeriodWithheldTb.equals(other.otherPeriodWithheldTb) && familyContributionRelief.equals(other.familyContributionRelief) && payableTb.equals(other.payableTb);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.taxYear, this.grossIncome, this.withheldSzja, this.contributionBase, this.withheldTb, this.familyContributionRelief, this.payableTb);
+    return Objects.hash(this.taxYear, this.insurancePeriodStart, this.insurancePeriodEnd, this.grossIncome, this.withheldSzja, this.contributionBase, this.withheldTb, this.otherPeriodContributionBase, this.otherPeriodWithheldTb, this.familyContributionRelief, this.payableTb);
   }
 
   @java.lang.Override
@@ -139,7 +201,16 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   }
 
   public interface WithheldTbStage {
-    FamilyContributionReliefStage withheldTb(@NotNull String withheldTb);
+    OtherPeriodContributionBaseStage withheldTb(@NotNull String withheldTb);
+  }
+
+  public interface OtherPeriodContributionBaseStage {
+    OtherPeriodWithheldTbStage otherPeriodContributionBase(
+        @NotNull String otherPeriodContributionBase);
+  }
+
+  public interface OtherPeriodWithheldTbStage {
+    FamilyContributionReliefStage otherPeriodWithheldTb(@NotNull String otherPeriodWithheldTb);
   }
 
   public interface FamilyContributionReliefStage {
@@ -156,12 +227,24 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     _FinalStage additionalProperty(String key, Object value);
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+    _FinalStage insurancePeriodStart(Optional<String> insurancePeriodStart);
+
+    _FinalStage insurancePeriodStart(String insurancePeriodStart);
+
+    _FinalStage insurancePeriodStart(Nullable<String> insurancePeriodStart);
+
+    _FinalStage insurancePeriodEnd(Optional<String> insurancePeriodEnd);
+
+    _FinalStage insurancePeriodEnd(String insurancePeriodEnd);
+
+    _FinalStage insurancePeriodEnd(Nullable<String> insurancePeriodEnd);
   }
 
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements TaxYearStage, GrossIncomeStage, WithheldSzjaStage, ContributionBaseStage, WithheldTbStage, FamilyContributionReliefStage, PayableTbStage, _FinalStage {
+  public static final class Builder implements TaxYearStage, GrossIncomeStage, WithheldSzjaStage, ContributionBaseStage, WithheldTbStage, OtherPeriodContributionBaseStage, OtherPeriodWithheldTbStage, FamilyContributionReliefStage, PayableTbStage, _FinalStage {
     private long taxYear;
 
     private String grossIncome;
@@ -172,9 +255,17 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     private String withheldTb;
 
+    private String otherPeriodContributionBase;
+
+    private String otherPeriodWithheldTb;
+
     private String familyContributionRelief;
 
     private String payableTb;
+
+    private Optional<String> insurancePeriodEnd = Optional.empty();
+
+    private Optional<String> insurancePeriodStart = Optional.empty();
 
     @JsonAnySetter
     private Map<String, Object> additionalProperties = new HashMap<>();
@@ -186,10 +277,14 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     public Builder from(
         HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary other) {
       taxYear(other.getTaxYear());
+      insurancePeriodStart(other.getInsurancePeriodStart());
+      insurancePeriodEnd(other.getInsurancePeriodEnd());
       grossIncome(other.getGrossIncome());
       withheldSzja(other.getWithheldSzja());
       contributionBase(other.getContributionBase());
       withheldTb(other.getWithheldTb());
+      otherPeriodContributionBase(other.getOtherPeriodContributionBase());
+      otherPeriodWithheldTb(other.getOtherPeriodWithheldTb());
       familyContributionRelief(other.getFamilyContributionRelief());
       payableTb(other.getPayableTb());
       return this;
@@ -225,8 +320,24 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     @java.lang.Override
     @JsonSetter("withheldTb")
-    public FamilyContributionReliefStage withheldTb(@NotNull String withheldTb) {
+    public OtherPeriodContributionBaseStage withheldTb(@NotNull String withheldTb) {
       this.withheldTb = Objects.requireNonNull(withheldTb, "withheldTb must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("otherPeriodContributionBase")
+    public OtherPeriodWithheldTbStage otherPeriodContributionBase(
+        @NotNull String otherPeriodContributionBase) {
+      this.otherPeriodContributionBase = Objects.requireNonNull(otherPeriodContributionBase, "otherPeriodContributionBase must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("otherPeriodWithheldTb")
+    public FamilyContributionReliefStage otherPeriodWithheldTb(
+        @NotNull String otherPeriodWithheldTb) {
+      this.otherPeriodWithheldTb = Objects.requireNonNull(otherPeriodWithheldTb, "otherPeriodWithheldTb must not be null");
       return this;
     }
 
@@ -245,8 +356,68 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     }
 
     @java.lang.Override
+    public _FinalStage insurancePeriodEnd(Nullable<String> insurancePeriodEnd) {
+      if (insurancePeriodEnd.isNull()) {
+        this.insurancePeriodEnd = null;
+      }
+      else if (insurancePeriodEnd.isEmpty()) {
+        this.insurancePeriodEnd = Optional.empty();
+      }
+      else {
+        this.insurancePeriodEnd = Optional.of(insurancePeriodEnd.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage insurancePeriodEnd(String insurancePeriodEnd) {
+      this.insurancePeriodEnd = Optional.ofNullable(insurancePeriodEnd);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "insurancePeriodEnd",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage insurancePeriodEnd(Optional<String> insurancePeriodEnd) {
+      this.insurancePeriodEnd = insurancePeriodEnd;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage insurancePeriodStart(Nullable<String> insurancePeriodStart) {
+      if (insurancePeriodStart.isNull()) {
+        this.insurancePeriodStart = null;
+      }
+      else if (insurancePeriodStart.isEmpty()) {
+        this.insurancePeriodStart = Optional.empty();
+      }
+      else {
+        this.insurancePeriodStart = Optional.of(insurancePeriodStart.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage insurancePeriodStart(String insurancePeriodStart) {
+      this.insurancePeriodStart = Optional.ofNullable(insurancePeriodStart);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "insurancePeriodStart",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage insurancePeriodStart(Optional<String> insurancePeriodStart) {
+      this.insurancePeriodStart = insurancePeriodStart;
+      return this;
+    }
+
+    @java.lang.Override
     public HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary build() {
-      return new HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary(taxYear, grossIncome, withheldSzja, contributionBase, withheldTb, familyContributionRelief, payableTb, additionalProperties);
+      return new HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary(taxYear, insurancePeriodStart, insurancePeriodEnd, grossIncome, withheldSzja, contributionBase, withheldTb, otherPeriodContributionBase, otherPeriodWithheldTb, familyContributionRelief, payableTb, additionalProperties);
     }
 
     @java.lang.Override

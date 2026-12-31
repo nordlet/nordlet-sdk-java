@@ -33,16 +33,23 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
   private final Optional<String> taxNumber;
 
+  private final Optional<String> teaorCode;
+
   private final Optional<String> address;
+
+  private final Optional<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor> predecessor;
 
   private final Map<String, Object> additionalProperties;
 
   private HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer(String name,
-      Optional<String> taxNumber, Optional<String> address,
+      Optional<String> taxNumber, Optional<String> teaorCode, Optional<String> address,
+      Optional<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor> predecessor,
       Map<String, Object> additionalProperties) {
     this.name = name;
     this.taxNumber = taxNumber;
+    this.teaorCode = teaorCode;
     this.address = address;
+    this.predecessor = predecessor;
     this.additionalProperties = additionalProperties;
   }
 
@@ -60,11 +67,28 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   }
 
   @JsonIgnore
+  public Optional<String> getTeaorCode() {
+    if (teaorCode == null) {
+      return Optional.empty();
+    }
+    return teaorCode;
+  }
+
+  @JsonIgnore
   public Optional<String> getAddress() {
     if (address == null) {
       return Optional.empty();
     }
     return address;
+  }
+
+  @JsonIgnore
+  public Optional<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor> getPredecessor(
+      ) {
+    if (predecessor == null) {
+      return Optional.empty();
+    }
+    return predecessor;
   }
 
   @JsonInclude(
@@ -80,9 +104,28 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
       value = JsonInclude.Include.CUSTOM,
       valueFilter = NullableNonemptyFilter.class
   )
+  @JsonProperty("teaorCode")
+  private Optional<String> _getTeaorCode() {
+    return teaorCode;
+  }
+
+  @JsonInclude(
+      value = JsonInclude.Include.CUSTOM,
+      valueFilter = NullableNonemptyFilter.class
+  )
   @JsonProperty("address")
   private Optional<String> _getAddress() {
     return address;
+  }
+
+  @JsonInclude(
+      value = JsonInclude.Include.CUSTOM,
+      valueFilter = NullableNonemptyFilter.class
+  )
+  @JsonProperty("predecessor")
+  private Optional<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor> _getPredecessor(
+      ) {
+    return predecessor;
   }
 
   @java.lang.Override
@@ -98,12 +141,12 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
   private boolean equalTo(
       HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer other) {
-    return name.equals(other.name) && taxNumber.equals(other.taxNumber) && address.equals(other.address);
+    return name.equals(other.name) && taxNumber.equals(other.taxNumber) && teaorCode.equals(other.teaorCode) && address.equals(other.address) && predecessor.equals(other.predecessor);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.name, this.taxNumber, this.address);
+    return Objects.hash(this.name, this.taxNumber, this.teaorCode, this.address, this.predecessor);
   }
 
   @java.lang.Override
@@ -135,11 +178,26 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     _FinalStage taxNumber(Nullable<String> taxNumber);
 
+    _FinalStage teaorCode(Optional<String> teaorCode);
+
+    _FinalStage teaorCode(String teaorCode);
+
+    _FinalStage teaorCode(Nullable<String> teaorCode);
+
     _FinalStage address(Optional<String> address);
 
     _FinalStage address(String address);
 
     _FinalStage address(Nullable<String> address);
+
+    _FinalStage predecessor(
+        Optional<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor> predecessor);
+
+    _FinalStage predecessor(
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor predecessor);
+
+    _FinalStage predecessor(
+        Nullable<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor> predecessor);
   }
 
   @JsonIgnoreProperties(
@@ -148,7 +206,11 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   public static final class Builder implements NameStage, _FinalStage {
     private String name;
 
+    private Optional<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor> predecessor = Optional.empty();
+
     private Optional<String> address = Optional.empty();
+
+    private Optional<String> teaorCode = Optional.empty();
 
     private Optional<String> taxNumber = Optional.empty();
 
@@ -163,7 +225,9 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
         HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer other) {
       name(other.getName());
       taxNumber(other.getTaxNumber());
+      teaorCode(other.getTeaorCode());
       address(other.getAddress());
+      predecessor(other.getPredecessor());
       return this;
     }
 
@@ -171,6 +235,39 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     @JsonSetter("name")
     public _FinalStage name(@NotNull String name) {
       this.name = Objects.requireNonNull(name, "name must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage predecessor(
+        Nullable<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor> predecessor) {
+      if (predecessor.isNull()) {
+        this.predecessor = null;
+      }
+      else if (predecessor.isEmpty()) {
+        this.predecessor = Optional.empty();
+      }
+      else {
+        this.predecessor = Optional.of(predecessor.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage predecessor(
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor predecessor) {
+      this.predecessor = Optional.ofNullable(predecessor);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "predecessor",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage predecessor(
+        Optional<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployerPredecessor> predecessor) {
+      this.predecessor = predecessor;
       return this;
     }
 
@@ -201,6 +298,36 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     )
     public _FinalStage address(Optional<String> address) {
       this.address = address;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage teaorCode(Nullable<String> teaorCode) {
+      if (teaorCode.isNull()) {
+        this.teaorCode = null;
+      }
+      else if (teaorCode.isEmpty()) {
+        this.teaorCode = Optional.empty();
+      }
+      else {
+        this.teaorCode = Optional.of(teaorCode.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage teaorCode(String teaorCode) {
+      this.teaorCode = Optional.ofNullable(teaorCode);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "teaorCode",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage teaorCode(Optional<String> teaorCode) {
+      this.teaorCode = teaorCode;
       return this;
     }
 
@@ -236,7 +363,7 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     @java.lang.Override
     public HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer build() {
-      return new HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer(name, taxNumber, address, additionalProperties);
+      return new HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer(name, taxNumber, teaorCode, address, predecessor, additionalProperties);
     }
 
     @java.lang.Override

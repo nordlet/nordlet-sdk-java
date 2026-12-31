@@ -18,6 +18,7 @@ import com.nordlet.api.resources.payroll.requests.RunsCancelPayrollRequest;
 import com.nordlet.api.resources.payroll.requests.RunsCreatePayrollRequest;
 import com.nordlet.api.resources.payroll.requests.RunsGetPayrollRequest;
 import com.nordlet.api.resources.payroll.requests.RunsListPayrollRequest;
+import com.nordlet.api.resources.payroll.requests.RunsPayslipPdfPayrollRequest;
 import com.nordlet.api.resources.payroll.requests.RunsReversePayrollRequest;
 import com.nordlet.api.resources.payroll.requests.SchedulesCreatePayrollRequest;
 import com.nordlet.api.resources.payroll.requests.SchedulesListPayrollRequest;
@@ -34,6 +35,7 @@ import com.nordlet.api.resources.payroll.types.RunsCancelPayrollResponse;
 import com.nordlet.api.resources.payroll.types.RunsCreatePayrollResponse;
 import com.nordlet.api.resources.payroll.types.RunsGetPayrollResponse;
 import com.nordlet.api.resources.payroll.types.RunsListPayrollResponse;
+import com.nordlet.api.resources.payroll.types.RunsPayslipPdfPayrollResponse;
 import com.nordlet.api.resources.payroll.types.RunsReversePayrollResponse;
 import com.nordlet.api.resources.payroll.types.SchedulesCreatePayrollResponse;
 import com.nordlet.api.resources.payroll.types.SchedulesListPayrollResponse;
@@ -270,6 +272,22 @@ public class AsyncPayrollClient {
   public CompletableFuture<RunsGetPayrollResponse> runsGet(RunsGetPayrollRequest request,
       RequestOptions requestOptions) {
     return this.rawClient.runsGet(request, requestOptions).thenApply(response -> response.body());
+  }
+
+  /**
+   * Renders detailed PDF payslips (bérlap / bérjegyzék) for a payroll run: either for a single employee (<code>employeeId</code>) or combined into one multi-page PDF for the entire company (omit <code>employeeId</code>). Works on both <code>draft</code> (pre-approval review without posting to accounting, clearly marked as DRAFT) and <code>approved</code> runs. When a line includes multi-month <code>periodFrom</code>/<code>periodTo</code> additions (such as a cross-year termination settlement paid in one run), each payslip automatically displays the per-period breakdown (gross, income tax, employee contributions, employer taxes, and net pay per month) alongside combined totals. Returns base64-encoded PDF in <code>data</code> plus structured <code>pages[].periodBreakdowns</code>.
+   */
+  public CompletableFuture<RunsPayslipPdfPayrollResponse> runsPayslipPdf(
+      RunsPayslipPdfPayrollRequest request) {
+    return this.rawClient.runsPayslipPdf(request).thenApply(response -> response.body());
+  }
+
+  /**
+   * Renders detailed PDF payslips (bérlap / bérjegyzék) for a payroll run: either for a single employee (<code>employeeId</code>) or combined into one multi-page PDF for the entire company (omit <code>employeeId</code>). Works on both <code>draft</code> (pre-approval review without posting to accounting, clearly marked as DRAFT) and <code>approved</code> runs. When a line includes multi-month <code>periodFrom</code>/<code>periodTo</code> additions (such as a cross-year termination settlement paid in one run), each payslip automatically displays the per-period breakdown (gross, income tax, employee contributions, employer taxes, and net pay per month) alongside combined totals. Returns base64-encoded PDF in <code>data</code> plus structured <code>pages[].periodBreakdowns</code>.
+   */
+  public CompletableFuture<RunsPayslipPdfPayrollResponse> runsPayslipPdf(
+      RunsPayslipPdfPayrollRequest request, RequestOptions requestOptions) {
+    return this.rawClient.runsPayslipPdf(request, requestOptions).thenApply(response -> response.body());
   }
 
   /**

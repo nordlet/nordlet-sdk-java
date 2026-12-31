@@ -32,6 +32,10 @@ import org.jetbrains.annotations.NotNull;
 public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment {
   private final Optional<String> contractNo;
 
+  private final Optional<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType> contractType;
+
+  private final String employmentTypeLabel;
+
   private final String employmentCode;
 
   private final Optional<String> positionTitle;
@@ -49,11 +53,15 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   private final Map<String, Object> additionalProperties;
 
   private HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment(
-      Optional<String> contractNo, String employmentCode, Optional<String> positionTitle,
+      Optional<String> contractNo,
+      Optional<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType> contractType,
+      String employmentTypeLabel, String employmentCode, Optional<String> positionTitle,
       Optional<String> feor, Optional<String> weeklyHours, Optional<String> startDate,
       String endDate, Optional<Long> calendarDaysDuration,
       Map<String, Object> additionalProperties) {
     this.contractNo = contractNo;
+    this.contractType = contractType;
+    this.employmentTypeLabel = employmentTypeLabel;
     this.employmentCode = employmentCode;
     this.positionTitle = positionTitle;
     this.feor = feor;
@@ -70,6 +78,20 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
       return Optional.empty();
     }
     return contractNo;
+  }
+
+  @JsonIgnore
+  public Optional<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType> getContractType(
+      ) {
+    if (contractType == null) {
+      return Optional.empty();
+    }
+    return contractType;
+  }
+
+  @JsonProperty("employmentTypeLabel")
+  public String getEmploymentTypeLabel() {
+    return employmentTypeLabel;
   }
 
   @JsonProperty("employmentCode")
@@ -135,6 +157,16 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
       value = JsonInclude.Include.CUSTOM,
       valueFilter = NullableNonemptyFilter.class
   )
+  @JsonProperty("contractType")
+  private Optional<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType> _getContractType(
+      ) {
+    return contractType;
+  }
+
+  @JsonInclude(
+      value = JsonInclude.Include.CUSTOM,
+      valueFilter = NullableNonemptyFilter.class
+  )
   @JsonProperty("positionTitle")
   private Optional<String> _getPositionTitle() {
     return positionTitle;
@@ -189,12 +221,12 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
   private boolean equalTo(
       HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment other) {
-    return contractNo.equals(other.contractNo) && employmentCode.equals(other.employmentCode) && positionTitle.equals(other.positionTitle) && feor.equals(other.feor) && weeklyHours.equals(other.weeklyHours) && startDate.equals(other.startDate) && endDate.equals(other.endDate) && calendarDaysDuration.equals(other.calendarDaysDuration);
+    return contractNo.equals(other.contractNo) && contractType.equals(other.contractType) && employmentTypeLabel.equals(other.employmentTypeLabel) && employmentCode.equals(other.employmentCode) && positionTitle.equals(other.positionTitle) && feor.equals(other.feor) && weeklyHours.equals(other.weeklyHours) && startDate.equals(other.startDate) && endDate.equals(other.endDate) && calendarDaysDuration.equals(other.calendarDaysDuration);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.contractNo, this.employmentCode, this.positionTitle, this.feor, this.weeklyHours, this.startDate, this.endDate, this.calendarDaysDuration);
+    return Objects.hash(this.contractNo, this.contractType, this.employmentTypeLabel, this.employmentCode, this.positionTitle, this.feor, this.weeklyHours, this.startDate, this.endDate, this.calendarDaysDuration);
   }
 
   @java.lang.Override
@@ -202,15 +234,19 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     return ObjectMappers.stringify(this);
   }
 
-  public static EmploymentCodeStage builder() {
+  public static EmploymentTypeLabelStage builder() {
     return new Builder();
+  }
+
+  public interface EmploymentTypeLabelStage {
+    EmploymentCodeStage employmentTypeLabel(@NotNull String employmentTypeLabel);
+
+    Builder from(
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment other);
   }
 
   public interface EmploymentCodeStage {
     EndDateStage employmentCode(@NotNull String employmentCode);
-
-    Builder from(
-        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment other);
   }
 
   public interface EndDateStage {
@@ -229,6 +265,15 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     _FinalStage contractNo(String contractNo);
 
     _FinalStage contractNo(Nullable<String> contractNo);
+
+    _FinalStage contractType(
+        Optional<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType> contractType);
+
+    _FinalStage contractType(
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType contractType);
+
+    _FinalStage contractType(
+        Nullable<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType> contractType);
 
     _FinalStage positionTitle(Optional<String> positionTitle);
 
@@ -264,7 +309,9 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements EmploymentCodeStage, EndDateStage, _FinalStage {
+  public static final class Builder implements EmploymentTypeLabelStage, EmploymentCodeStage, EndDateStage, _FinalStage {
+    private String employmentTypeLabel;
+
     private String employmentCode;
 
     private String endDate;
@@ -279,6 +326,8 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     private Optional<String> positionTitle = Optional.empty();
 
+    private Optional<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType> contractType = Optional.empty();
+
     private Optional<String> contractNo = Optional.empty();
 
     @JsonAnySetter
@@ -291,6 +340,8 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     public Builder from(
         HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment other) {
       contractNo(other.getContractNo());
+      contractType(other.getContractType());
+      employmentTypeLabel(other.getEmploymentTypeLabel());
       employmentCode(other.getEmploymentCode());
       positionTitle(other.getPositionTitle());
       feor(other.getFeor());
@@ -298,6 +349,13 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
       startDate(other.getStartDate());
       endDate(other.getEndDate());
       calendarDaysDuration(other.getCalendarDaysDuration());
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("employmentTypeLabel")
+    public EmploymentCodeStage employmentTypeLabel(@NotNull String employmentTypeLabel) {
+      this.employmentTypeLabel = Objects.requireNonNull(employmentTypeLabel, "employmentTypeLabel must not be null");
       return this;
     }
 
@@ -466,6 +524,39 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     }
 
     @java.lang.Override
+    public _FinalStage contractType(
+        Nullable<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType> contractType) {
+      if (contractType.isNull()) {
+        this.contractType = null;
+      }
+      else if (contractType.isEmpty()) {
+        this.contractType = Optional.empty();
+      }
+      else {
+        this.contractType = Optional.of(contractType.get());
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage contractType(
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType contractType) {
+      this.contractType = Optional.ofNullable(contractType);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "contractType",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage contractType(
+        Optional<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmploymentContractType> contractType) {
+      this.contractType = contractType;
+      return this;
+    }
+
+    @java.lang.Override
     public _FinalStage contractNo(Nullable<String> contractNo) {
       if (contractNo.isNull()) {
         this.contractNo = null;
@@ -497,7 +588,7 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     @java.lang.Override
     public HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment build() {
-      return new HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment(contractNo, employmentCode, positionTitle, feor, weeklyHours, startDate, endDate, calendarDaysDuration, additionalProperties);
+      return new HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment(contractNo, contractType, employmentTypeLabel, employmentCode, positionTitle, feor, weeklyHours, startDate, endDate, calendarDaysDuration, additionalProperties);
     }
 
     @java.lang.Override

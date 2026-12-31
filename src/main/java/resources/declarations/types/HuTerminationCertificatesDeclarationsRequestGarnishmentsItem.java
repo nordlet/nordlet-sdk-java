@@ -30,19 +30,36 @@ public final class HuTerminationCertificatesDeclarationsRequestGarnishmentsItem 
 
   private final Optional<String> caseNumber;
 
+  private final Optional<String> basis;
+
+  private final Optional<String> startDate;
+
   private final Optional<String> monthlyAmount;
 
+  private final Optional<String> totalAwardedAmount;
+
+  private final Optional<String> deductedToDate;
+
   private final Optional<String> remainingAmount;
+
+  private final Optional<String> beneficiaryBankAccount;
 
   private final Map<String, Object> additionalProperties;
 
   private HuTerminationCertificatesDeclarationsRequestGarnishmentsItem(String creditor,
-      Optional<String> caseNumber, Optional<String> monthlyAmount, Optional<String> remainingAmount,
-      Map<String, Object> additionalProperties) {
+      Optional<String> caseNumber, Optional<String> basis, Optional<String> startDate,
+      Optional<String> monthlyAmount, Optional<String> totalAwardedAmount,
+      Optional<String> deductedToDate, Optional<String> remainingAmount,
+      Optional<String> beneficiaryBankAccount, Map<String, Object> additionalProperties) {
     this.creditor = creditor;
     this.caseNumber = caseNumber;
+    this.basis = basis;
+    this.startDate = startDate;
     this.monthlyAmount = monthlyAmount;
+    this.totalAwardedAmount = totalAwardedAmount;
+    this.deductedToDate = deductedToDate;
     this.remainingAmount = remainingAmount;
+    this.beneficiaryBankAccount = beneficiaryBankAccount;
     this.additionalProperties = additionalProperties;
   }
 
@@ -56,14 +73,39 @@ public final class HuTerminationCertificatesDeclarationsRequestGarnishmentsItem 
     return caseNumber;
   }
 
+  @JsonProperty("basis")
+  public Optional<String> getBasis() {
+    return basis;
+  }
+
+  @JsonProperty("startDate")
+  public Optional<String> getStartDate() {
+    return startDate;
+  }
+
   @JsonProperty("monthlyAmount")
   public Optional<String> getMonthlyAmount() {
     return monthlyAmount;
   }
 
+  @JsonProperty("totalAwardedAmount")
+  public Optional<String> getTotalAwardedAmount() {
+    return totalAwardedAmount;
+  }
+
+  @JsonProperty("deductedToDate")
+  public Optional<String> getDeductedToDate() {
+    return deductedToDate;
+  }
+
   @JsonProperty("remainingAmount")
   public Optional<String> getRemainingAmount() {
     return remainingAmount;
+  }
+
+  @JsonProperty("beneficiaryBankAccount")
+  public Optional<String> getBeneficiaryBankAccount() {
+    return beneficiaryBankAccount;
   }
 
   @java.lang.Override
@@ -78,12 +120,12 @@ public final class HuTerminationCertificatesDeclarationsRequestGarnishmentsItem 
   }
 
   private boolean equalTo(HuTerminationCertificatesDeclarationsRequestGarnishmentsItem other) {
-    return creditor.equals(other.creditor) && caseNumber.equals(other.caseNumber) && monthlyAmount.equals(other.monthlyAmount) && remainingAmount.equals(other.remainingAmount);
+    return creditor.equals(other.creditor) && caseNumber.equals(other.caseNumber) && basis.equals(other.basis) && startDate.equals(other.startDate) && monthlyAmount.equals(other.monthlyAmount) && totalAwardedAmount.equals(other.totalAwardedAmount) && deductedToDate.equals(other.deductedToDate) && remainingAmount.equals(other.remainingAmount) && beneficiaryBankAccount.equals(other.beneficiaryBankAccount);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.creditor, this.caseNumber, this.monthlyAmount, this.remainingAmount);
+    return Objects.hash(this.creditor, this.caseNumber, this.basis, this.startDate, this.monthlyAmount, this.totalAwardedAmount, this.deductedToDate, this.remainingAmount, this.beneficiaryBankAccount);
   }
 
   @java.lang.Override
@@ -112,13 +154,33 @@ public final class HuTerminationCertificatesDeclarationsRequestGarnishmentsItem 
 
     _FinalStage caseNumber(String caseNumber);
 
+    _FinalStage basis(Optional<String> basis);
+
+    _FinalStage basis(String basis);
+
+    _FinalStage startDate(Optional<String> startDate);
+
+    _FinalStage startDate(String startDate);
+
     _FinalStage monthlyAmount(Optional<String> monthlyAmount);
 
     _FinalStage monthlyAmount(String monthlyAmount);
 
+    _FinalStage totalAwardedAmount(Optional<String> totalAwardedAmount);
+
+    _FinalStage totalAwardedAmount(String totalAwardedAmount);
+
+    _FinalStage deductedToDate(Optional<String> deductedToDate);
+
+    _FinalStage deductedToDate(String deductedToDate);
+
     _FinalStage remainingAmount(Optional<String> remainingAmount);
 
     _FinalStage remainingAmount(String remainingAmount);
+
+    _FinalStage beneficiaryBankAccount(Optional<String> beneficiaryBankAccount);
+
+    _FinalStage beneficiaryBankAccount(String beneficiaryBankAccount);
   }
 
   @JsonIgnoreProperties(
@@ -127,9 +189,19 @@ public final class HuTerminationCertificatesDeclarationsRequestGarnishmentsItem 
   public static final class Builder implements CreditorStage, _FinalStage {
     private String creditor;
 
+    private Optional<String> beneficiaryBankAccount = Optional.empty();
+
     private Optional<String> remainingAmount = Optional.empty();
 
+    private Optional<String> deductedToDate = Optional.empty();
+
+    private Optional<String> totalAwardedAmount = Optional.empty();
+
     private Optional<String> monthlyAmount = Optional.empty();
+
+    private Optional<String> startDate = Optional.empty();
+
+    private Optional<String> basis = Optional.empty();
 
     private Optional<String> caseNumber = Optional.empty();
 
@@ -143,8 +215,13 @@ public final class HuTerminationCertificatesDeclarationsRequestGarnishmentsItem 
     public Builder from(HuTerminationCertificatesDeclarationsRequestGarnishmentsItem other) {
       creditor(other.getCreditor());
       caseNumber(other.getCaseNumber());
+      basis(other.getBasis());
+      startDate(other.getStartDate());
       monthlyAmount(other.getMonthlyAmount());
+      totalAwardedAmount(other.getTotalAwardedAmount());
+      deductedToDate(other.getDeductedToDate());
       remainingAmount(other.getRemainingAmount());
+      beneficiaryBankAccount(other.getBeneficiaryBankAccount());
       return this;
     }
 
@@ -152,6 +229,22 @@ public final class HuTerminationCertificatesDeclarationsRequestGarnishmentsItem 
     @JsonSetter("creditor")
     public _FinalStage creditor(@NotNull String creditor) {
       this.creditor = Objects.requireNonNull(creditor, "creditor must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage beneficiaryBankAccount(String beneficiaryBankAccount) {
+      this.beneficiaryBankAccount = Optional.ofNullable(beneficiaryBankAccount);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "beneficiaryBankAccount",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage beneficiaryBankAccount(Optional<String> beneficiaryBankAccount) {
+      this.beneficiaryBankAccount = beneficiaryBankAccount;
       return this;
     }
 
@@ -172,6 +265,38 @@ public final class HuTerminationCertificatesDeclarationsRequestGarnishmentsItem 
     }
 
     @java.lang.Override
+    public _FinalStage deductedToDate(String deductedToDate) {
+      this.deductedToDate = Optional.ofNullable(deductedToDate);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "deductedToDate",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage deductedToDate(Optional<String> deductedToDate) {
+      this.deductedToDate = deductedToDate;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage totalAwardedAmount(String totalAwardedAmount) {
+      this.totalAwardedAmount = Optional.ofNullable(totalAwardedAmount);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "totalAwardedAmount",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage totalAwardedAmount(Optional<String> totalAwardedAmount) {
+      this.totalAwardedAmount = totalAwardedAmount;
+      return this;
+    }
+
+    @java.lang.Override
     public _FinalStage monthlyAmount(String monthlyAmount) {
       this.monthlyAmount = Optional.ofNullable(monthlyAmount);
       return this;
@@ -184,6 +309,38 @@ public final class HuTerminationCertificatesDeclarationsRequestGarnishmentsItem 
     )
     public _FinalStage monthlyAmount(Optional<String> monthlyAmount) {
       this.monthlyAmount = monthlyAmount;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage startDate(String startDate) {
+      this.startDate = Optional.ofNullable(startDate);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "startDate",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage startDate(Optional<String> startDate) {
+      this.startDate = startDate;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage basis(String basis) {
+      this.basis = Optional.ofNullable(basis);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "basis",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage basis(Optional<String> basis) {
+      this.basis = basis;
       return this;
     }
 
@@ -205,7 +362,7 @@ public final class HuTerminationCertificatesDeclarationsRequestGarnishmentsItem 
 
     @java.lang.Override
     public HuTerminationCertificatesDeclarationsRequestGarnishmentsItem build() {
-      return new HuTerminationCertificatesDeclarationsRequestGarnishmentsItem(creditor, caseNumber, monthlyAmount, remainingAmount, additionalProperties);
+      return new HuTerminationCertificatesDeclarationsRequestGarnishmentsItem(creditor, caseNumber, basis, startDate, monthlyAmount, totalAwardedAmount, deductedToDate, remainingAmount, beneficiaryBankAccount, additionalProperties);
     }
 
     @java.lang.Override

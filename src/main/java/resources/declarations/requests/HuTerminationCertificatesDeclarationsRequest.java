@@ -13,8 +13,15 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.nordlet.api.core.ObjectMappers;
+import com.nordlet.api.resources.declarations.types.HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem;
+import com.nordlet.api.resources.declarations.types.HuTerminationCertificatesDeclarationsRequestEmployeeDetails;
 import com.nordlet.api.resources.declarations.types.HuTerminationCertificatesDeclarationsRequestGarnishmentsItem;
+import com.nordlet.api.resources.declarations.types.HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem;
+import com.nordlet.api.resources.declarations.types.HuTerminationCertificatesDeclarationsRequestPredecessorEmployer;
+import com.nordlet.api.resources.declarations.types.HuTerminationCertificatesDeclarationsRequestSalaryChangesItem;
+import com.nordlet.api.resources.declarations.types.HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem;
 import com.nordlet.api.resources.declarations.types.HuTerminationCertificatesDeclarationsRequestTerminationType;
+import com.nordlet.api.resources.declarations.types.HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem;
 import java.lang.Boolean;
 import java.lang.Long;
 import java.lang.Object;
@@ -39,17 +46,45 @@ public final class HuTerminationCertificatesDeclarationsRequest {
 
   private final Optional<Long> taxYear;
 
+  private final Optional<List<HuTerminationCertificatesDeclarationsRequestSalaryChangesItem>> salaryChanges;
+
+  private final Optional<String> employerTeaorCode;
+
+  private final Optional<HuTerminationCertificatesDeclarationsRequestPredecessorEmployer> predecessorEmployer;
+
+  private final Optional<HuTerminationCertificatesDeclarationsRequestEmployeeDetails> employeeDetails;
+
+  private final Optional<String> terminationWage;
+
+  private final Optional<String> absenceFee;
+
+  private final Optional<List<HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem>> otherEntitlements;
+
+  private final Optional<String> severanceAmount;
+
   private final Optional<Long> childrenUnder16;
 
   private final Optional<Long> disabledChildren;
 
   private final Optional<Long> paternityLeaveDays;
 
+  private final Optional<Long> priorEmployerPaternityLeaveDays;
+
   private final Optional<Long> parentalLeaveDays;
+
+  private final Optional<Long> priorEmployerParentalLeaveDays;
+
+  private final Optional<Boolean> tbPayerSite;
+
+  private final Optional<List<HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem>> tbPayerBenefits;
 
   private final Optional<Long> unpaidLeaveOver30Days;
 
+  private final Optional<List<HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem>> unpaidLeavePeriodsOver30Days;
+
   private final Optional<List<HuTerminationCertificatesDeclarationsRequestGarnishmentsItem>> garnishments;
+
+  private final Optional<List<HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem>> courtMaintenanceObligations;
 
   private final Optional<Boolean> includeHtml;
 
@@ -58,21 +93,47 @@ public final class HuTerminationCertificatesDeclarationsRequest {
   private HuTerminationCertificatesDeclarationsRequest(String employeeId,
       Optional<String> terminationDate,
       Optional<HuTerminationCertificatesDeclarationsRequestTerminationType> terminationType,
-      Optional<Long> taxYear, Optional<Long> childrenUnder16, Optional<Long> disabledChildren,
-      Optional<Long> paternityLeaveDays, Optional<Long> parentalLeaveDays,
+      Optional<Long> taxYear,
+      Optional<List<HuTerminationCertificatesDeclarationsRequestSalaryChangesItem>> salaryChanges,
+      Optional<String> employerTeaorCode,
+      Optional<HuTerminationCertificatesDeclarationsRequestPredecessorEmployer> predecessorEmployer,
+      Optional<HuTerminationCertificatesDeclarationsRequestEmployeeDetails> employeeDetails,
+      Optional<String> terminationWage, Optional<String> absenceFee,
+      Optional<List<HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem>> otherEntitlements,
+      Optional<String> severanceAmount, Optional<Long> childrenUnder16,
+      Optional<Long> disabledChildren, Optional<Long> paternityLeaveDays,
+      Optional<Long> priorEmployerPaternityLeaveDays, Optional<Long> parentalLeaveDays,
+      Optional<Long> priorEmployerParentalLeaveDays, Optional<Boolean> tbPayerSite,
+      Optional<List<HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem>> tbPayerBenefits,
       Optional<Long> unpaidLeaveOver30Days,
+      Optional<List<HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem>> unpaidLeavePeriodsOver30Days,
       Optional<List<HuTerminationCertificatesDeclarationsRequestGarnishmentsItem>> garnishments,
+      Optional<List<HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem>> courtMaintenanceObligations,
       Optional<Boolean> includeHtml, Map<String, Object> additionalProperties) {
     this.employeeId = employeeId;
     this.terminationDate = terminationDate;
     this.terminationType = terminationType;
     this.taxYear = taxYear;
+    this.salaryChanges = salaryChanges;
+    this.employerTeaorCode = employerTeaorCode;
+    this.predecessorEmployer = predecessorEmployer;
+    this.employeeDetails = employeeDetails;
+    this.terminationWage = terminationWage;
+    this.absenceFee = absenceFee;
+    this.otherEntitlements = otherEntitlements;
+    this.severanceAmount = severanceAmount;
     this.childrenUnder16 = childrenUnder16;
     this.disabledChildren = disabledChildren;
     this.paternityLeaveDays = paternityLeaveDays;
+    this.priorEmployerPaternityLeaveDays = priorEmployerPaternityLeaveDays;
     this.parentalLeaveDays = parentalLeaveDays;
+    this.priorEmployerParentalLeaveDays = priorEmployerParentalLeaveDays;
+    this.tbPayerSite = tbPayerSite;
+    this.tbPayerBenefits = tbPayerBenefits;
     this.unpaidLeaveOver30Days = unpaidLeaveOver30Days;
+    this.unpaidLeavePeriodsOver30Days = unpaidLeavePeriodsOver30Days;
     this.garnishments = garnishments;
+    this.courtMaintenanceObligations = courtMaintenanceObligations;
     this.includeHtml = includeHtml;
     this.additionalProperties = additionalProperties;
   }
@@ -98,6 +159,50 @@ public final class HuTerminationCertificatesDeclarationsRequest {
     return taxYear;
   }
 
+  @JsonProperty("salaryChanges")
+  public Optional<List<HuTerminationCertificatesDeclarationsRequestSalaryChangesItem>> getSalaryChanges(
+      ) {
+    return salaryChanges;
+  }
+
+  @JsonProperty("employerTeaorCode")
+  public Optional<String> getEmployerTeaorCode() {
+    return employerTeaorCode;
+  }
+
+  @JsonProperty("predecessorEmployer")
+  public Optional<HuTerminationCertificatesDeclarationsRequestPredecessorEmployer> getPredecessorEmployer(
+      ) {
+    return predecessorEmployer;
+  }
+
+  @JsonProperty("employeeDetails")
+  public Optional<HuTerminationCertificatesDeclarationsRequestEmployeeDetails> getEmployeeDetails(
+      ) {
+    return employeeDetails;
+  }
+
+  @JsonProperty("terminationWage")
+  public Optional<String> getTerminationWage() {
+    return terminationWage;
+  }
+
+  @JsonProperty("absenceFee")
+  public Optional<String> getAbsenceFee() {
+    return absenceFee;
+  }
+
+  @JsonProperty("otherEntitlements")
+  public Optional<List<HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem>> getOtherEntitlements(
+      ) {
+    return otherEntitlements;
+  }
+
+  @JsonProperty("severanceAmount")
+  public Optional<String> getSeveranceAmount() {
+    return severanceAmount;
+  }
+
   @JsonProperty("childrenUnder16")
   public Optional<Long> getChildrenUnder16() {
     return childrenUnder16;
@@ -113,9 +218,30 @@ public final class HuTerminationCertificatesDeclarationsRequest {
     return paternityLeaveDays;
   }
 
+  @JsonProperty("priorEmployerPaternityLeaveDays")
+  public Optional<Long> getPriorEmployerPaternityLeaveDays() {
+    return priorEmployerPaternityLeaveDays;
+  }
+
   @JsonProperty("parentalLeaveDays")
   public Optional<Long> getParentalLeaveDays() {
     return parentalLeaveDays;
+  }
+
+  @JsonProperty("priorEmployerParentalLeaveDays")
+  public Optional<Long> getPriorEmployerParentalLeaveDays() {
+    return priorEmployerParentalLeaveDays;
+  }
+
+  @JsonProperty("tbPayerSite")
+  public Optional<Boolean> getTbPayerSite() {
+    return tbPayerSite;
+  }
+
+  @JsonProperty("tbPayerBenefits")
+  public Optional<List<HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem>> getTbPayerBenefits(
+      ) {
+    return tbPayerBenefits;
   }
 
   @JsonProperty("unpaidLeaveOver30Days")
@@ -123,10 +249,22 @@ public final class HuTerminationCertificatesDeclarationsRequest {
     return unpaidLeaveOver30Days;
   }
 
+  @JsonProperty("unpaidLeavePeriodsOver30Days")
+  public Optional<List<HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem>> getUnpaidLeavePeriodsOver30Days(
+      ) {
+    return unpaidLeavePeriodsOver30Days;
+  }
+
   @JsonProperty("garnishments")
   public Optional<List<HuTerminationCertificatesDeclarationsRequestGarnishmentsItem>> getGarnishments(
       ) {
     return garnishments;
+  }
+
+  @JsonProperty("courtMaintenanceObligations")
+  public Optional<List<HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem>> getCourtMaintenanceObligations(
+      ) {
+    return courtMaintenanceObligations;
   }
 
   @JsonProperty("includeHtml")
@@ -146,12 +284,12 @@ public final class HuTerminationCertificatesDeclarationsRequest {
   }
 
   private boolean equalTo(HuTerminationCertificatesDeclarationsRequest other) {
-    return employeeId.equals(other.employeeId) && terminationDate.equals(other.terminationDate) && terminationType.equals(other.terminationType) && taxYear.equals(other.taxYear) && childrenUnder16.equals(other.childrenUnder16) && disabledChildren.equals(other.disabledChildren) && paternityLeaveDays.equals(other.paternityLeaveDays) && parentalLeaveDays.equals(other.parentalLeaveDays) && unpaidLeaveOver30Days.equals(other.unpaidLeaveOver30Days) && garnishments.equals(other.garnishments) && includeHtml.equals(other.includeHtml);
+    return employeeId.equals(other.employeeId) && terminationDate.equals(other.terminationDate) && terminationType.equals(other.terminationType) && taxYear.equals(other.taxYear) && salaryChanges.equals(other.salaryChanges) && employerTeaorCode.equals(other.employerTeaorCode) && predecessorEmployer.equals(other.predecessorEmployer) && employeeDetails.equals(other.employeeDetails) && terminationWage.equals(other.terminationWage) && absenceFee.equals(other.absenceFee) && otherEntitlements.equals(other.otherEntitlements) && severanceAmount.equals(other.severanceAmount) && childrenUnder16.equals(other.childrenUnder16) && disabledChildren.equals(other.disabledChildren) && paternityLeaveDays.equals(other.paternityLeaveDays) && priorEmployerPaternityLeaveDays.equals(other.priorEmployerPaternityLeaveDays) && parentalLeaveDays.equals(other.parentalLeaveDays) && priorEmployerParentalLeaveDays.equals(other.priorEmployerParentalLeaveDays) && tbPayerSite.equals(other.tbPayerSite) && tbPayerBenefits.equals(other.tbPayerBenefits) && unpaidLeaveOver30Days.equals(other.unpaidLeaveOver30Days) && unpaidLeavePeriodsOver30Days.equals(other.unpaidLeavePeriodsOver30Days) && garnishments.equals(other.garnishments) && courtMaintenanceObligations.equals(other.courtMaintenanceObligations) && includeHtml.equals(other.includeHtml);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.employeeId, this.terminationDate, this.terminationType, this.taxYear, this.childrenUnder16, this.disabledChildren, this.paternityLeaveDays, this.parentalLeaveDays, this.unpaidLeaveOver30Days, this.garnishments, this.includeHtml);
+    return Objects.hash(this.employeeId, this.terminationDate, this.terminationType, this.taxYear, this.salaryChanges, this.employerTeaorCode, this.predecessorEmployer, this.employeeDetails, this.terminationWage, this.absenceFee, this.otherEntitlements, this.severanceAmount, this.childrenUnder16, this.disabledChildren, this.paternityLeaveDays, this.priorEmployerPaternityLeaveDays, this.parentalLeaveDays, this.priorEmployerParentalLeaveDays, this.tbPayerSite, this.tbPayerBenefits, this.unpaidLeaveOver30Days, this.unpaidLeavePeriodsOver30Days, this.garnishments, this.courtMaintenanceObligations, this.includeHtml);
   }
 
   @java.lang.Override
@@ -190,6 +328,46 @@ public final class HuTerminationCertificatesDeclarationsRequest {
 
     _FinalStage taxYear(Long taxYear);
 
+    _FinalStage salaryChanges(
+        Optional<List<HuTerminationCertificatesDeclarationsRequestSalaryChangesItem>> salaryChanges);
+
+    _FinalStage salaryChanges(
+        List<HuTerminationCertificatesDeclarationsRequestSalaryChangesItem> salaryChanges);
+
+    _FinalStage employerTeaorCode(Optional<String> employerTeaorCode);
+
+    _FinalStage employerTeaorCode(String employerTeaorCode);
+
+    _FinalStage predecessorEmployer(
+        Optional<HuTerminationCertificatesDeclarationsRequestPredecessorEmployer> predecessorEmployer);
+
+    _FinalStage predecessorEmployer(
+        HuTerminationCertificatesDeclarationsRequestPredecessorEmployer predecessorEmployer);
+
+    _FinalStage employeeDetails(
+        Optional<HuTerminationCertificatesDeclarationsRequestEmployeeDetails> employeeDetails);
+
+    _FinalStage employeeDetails(
+        HuTerminationCertificatesDeclarationsRequestEmployeeDetails employeeDetails);
+
+    _FinalStage terminationWage(Optional<String> terminationWage);
+
+    _FinalStage terminationWage(String terminationWage);
+
+    _FinalStage absenceFee(Optional<String> absenceFee);
+
+    _FinalStage absenceFee(String absenceFee);
+
+    _FinalStage otherEntitlements(
+        Optional<List<HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem>> otherEntitlements);
+
+    _FinalStage otherEntitlements(
+        List<HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem> otherEntitlements);
+
+    _FinalStage severanceAmount(Optional<String> severanceAmount);
+
+    _FinalStage severanceAmount(String severanceAmount);
+
     _FinalStage childrenUnder16(Optional<Long> childrenUnder16);
 
     _FinalStage childrenUnder16(Long childrenUnder16);
@@ -202,19 +380,49 @@ public final class HuTerminationCertificatesDeclarationsRequest {
 
     _FinalStage paternityLeaveDays(Long paternityLeaveDays);
 
+    _FinalStage priorEmployerPaternityLeaveDays(Optional<Long> priorEmployerPaternityLeaveDays);
+
+    _FinalStage priorEmployerPaternityLeaveDays(Long priorEmployerPaternityLeaveDays);
+
     _FinalStage parentalLeaveDays(Optional<Long> parentalLeaveDays);
 
     _FinalStage parentalLeaveDays(Long parentalLeaveDays);
 
+    _FinalStage priorEmployerParentalLeaveDays(Optional<Long> priorEmployerParentalLeaveDays);
+
+    _FinalStage priorEmployerParentalLeaveDays(Long priorEmployerParentalLeaveDays);
+
+    _FinalStage tbPayerSite(Optional<Boolean> tbPayerSite);
+
+    _FinalStage tbPayerSite(Boolean tbPayerSite);
+
+    _FinalStage tbPayerBenefits(
+        Optional<List<HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem>> tbPayerBenefits);
+
+    _FinalStage tbPayerBenefits(
+        List<HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem> tbPayerBenefits);
+
     _FinalStage unpaidLeaveOver30Days(Optional<Long> unpaidLeaveOver30Days);
 
     _FinalStage unpaidLeaveOver30Days(Long unpaidLeaveOver30Days);
+
+    _FinalStage unpaidLeavePeriodsOver30Days(
+        Optional<List<HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem>> unpaidLeavePeriodsOver30Days);
+
+    _FinalStage unpaidLeavePeriodsOver30Days(
+        List<HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem> unpaidLeavePeriodsOver30Days);
 
     _FinalStage garnishments(
         Optional<List<HuTerminationCertificatesDeclarationsRequestGarnishmentsItem>> garnishments);
 
     _FinalStage garnishments(
         List<HuTerminationCertificatesDeclarationsRequestGarnishmentsItem> garnishments);
+
+    _FinalStage courtMaintenanceObligations(
+        Optional<List<HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem>> courtMaintenanceObligations);
+
+    _FinalStage courtMaintenanceObligations(
+        List<HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem> courtMaintenanceObligations);
 
     _FinalStage includeHtml(Optional<Boolean> includeHtml);
 
@@ -229,17 +437,45 @@ public final class HuTerminationCertificatesDeclarationsRequest {
 
     private Optional<Boolean> includeHtml = Optional.empty();
 
+    private Optional<List<HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem>> courtMaintenanceObligations = Optional.empty();
+
     private Optional<List<HuTerminationCertificatesDeclarationsRequestGarnishmentsItem>> garnishments = Optional.empty();
+
+    private Optional<List<HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem>> unpaidLeavePeriodsOver30Days = Optional.empty();
 
     private Optional<Long> unpaidLeaveOver30Days = Optional.empty();
 
+    private Optional<List<HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem>> tbPayerBenefits = Optional.empty();
+
+    private Optional<Boolean> tbPayerSite = Optional.empty();
+
+    private Optional<Long> priorEmployerParentalLeaveDays = Optional.empty();
+
     private Optional<Long> parentalLeaveDays = Optional.empty();
+
+    private Optional<Long> priorEmployerPaternityLeaveDays = Optional.empty();
 
     private Optional<Long> paternityLeaveDays = Optional.empty();
 
     private Optional<Long> disabledChildren = Optional.empty();
 
     private Optional<Long> childrenUnder16 = Optional.empty();
+
+    private Optional<String> severanceAmount = Optional.empty();
+
+    private Optional<List<HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem>> otherEntitlements = Optional.empty();
+
+    private Optional<String> absenceFee = Optional.empty();
+
+    private Optional<String> terminationWage = Optional.empty();
+
+    private Optional<HuTerminationCertificatesDeclarationsRequestEmployeeDetails> employeeDetails = Optional.empty();
+
+    private Optional<HuTerminationCertificatesDeclarationsRequestPredecessorEmployer> predecessorEmployer = Optional.empty();
+
+    private Optional<String> employerTeaorCode = Optional.empty();
+
+    private Optional<List<HuTerminationCertificatesDeclarationsRequestSalaryChangesItem>> salaryChanges = Optional.empty();
 
     private Optional<Long> taxYear = Optional.empty();
 
@@ -259,12 +495,26 @@ public final class HuTerminationCertificatesDeclarationsRequest {
       terminationDate(other.getTerminationDate());
       terminationType(other.getTerminationType());
       taxYear(other.getTaxYear());
+      salaryChanges(other.getSalaryChanges());
+      employerTeaorCode(other.getEmployerTeaorCode());
+      predecessorEmployer(other.getPredecessorEmployer());
+      employeeDetails(other.getEmployeeDetails());
+      terminationWage(other.getTerminationWage());
+      absenceFee(other.getAbsenceFee());
+      otherEntitlements(other.getOtherEntitlements());
+      severanceAmount(other.getSeveranceAmount());
       childrenUnder16(other.getChildrenUnder16());
       disabledChildren(other.getDisabledChildren());
       paternityLeaveDays(other.getPaternityLeaveDays());
+      priorEmployerPaternityLeaveDays(other.getPriorEmployerPaternityLeaveDays());
       parentalLeaveDays(other.getParentalLeaveDays());
+      priorEmployerParentalLeaveDays(other.getPriorEmployerParentalLeaveDays());
+      tbPayerSite(other.getTbPayerSite());
+      tbPayerBenefits(other.getTbPayerBenefits());
       unpaidLeaveOver30Days(other.getUnpaidLeaveOver30Days());
+      unpaidLeavePeriodsOver30Days(other.getUnpaidLeavePeriodsOver30Days());
       garnishments(other.getGarnishments());
+      courtMaintenanceObligations(other.getCourtMaintenanceObligations());
       includeHtml(other.getIncludeHtml());
       return this;
     }
@@ -293,6 +543,24 @@ public final class HuTerminationCertificatesDeclarationsRequest {
     }
 
     @java.lang.Override
+    public _FinalStage courtMaintenanceObligations(
+        List<HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem> courtMaintenanceObligations) {
+      this.courtMaintenanceObligations = Optional.ofNullable(courtMaintenanceObligations);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "courtMaintenanceObligations",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage courtMaintenanceObligations(
+        Optional<List<HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem>> courtMaintenanceObligations) {
+      this.courtMaintenanceObligations = courtMaintenanceObligations;
+      return this;
+    }
+
+    @java.lang.Override
     public _FinalStage garnishments(
         List<HuTerminationCertificatesDeclarationsRequestGarnishmentsItem> garnishments) {
       this.garnishments = Optional.ofNullable(garnishments);
@@ -307,6 +575,24 @@ public final class HuTerminationCertificatesDeclarationsRequest {
     public _FinalStage garnishments(
         Optional<List<HuTerminationCertificatesDeclarationsRequestGarnishmentsItem>> garnishments) {
       this.garnishments = garnishments;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage unpaidLeavePeriodsOver30Days(
+        List<HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem> unpaidLeavePeriodsOver30Days) {
+      this.unpaidLeavePeriodsOver30Days = Optional.ofNullable(unpaidLeavePeriodsOver30Days);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "unpaidLeavePeriodsOver30Days",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage unpaidLeavePeriodsOver30Days(
+        Optional<List<HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem>> unpaidLeavePeriodsOver30Days) {
+      this.unpaidLeavePeriodsOver30Days = unpaidLeavePeriodsOver30Days;
       return this;
     }
 
@@ -327,6 +613,57 @@ public final class HuTerminationCertificatesDeclarationsRequest {
     }
 
     @java.lang.Override
+    public _FinalStage tbPayerBenefits(
+        List<HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem> tbPayerBenefits) {
+      this.tbPayerBenefits = Optional.ofNullable(tbPayerBenefits);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "tbPayerBenefits",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage tbPayerBenefits(
+        Optional<List<HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem>> tbPayerBenefits) {
+      this.tbPayerBenefits = tbPayerBenefits;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage tbPayerSite(Boolean tbPayerSite) {
+      this.tbPayerSite = Optional.ofNullable(tbPayerSite);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "tbPayerSite",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage tbPayerSite(Optional<Boolean> tbPayerSite) {
+      this.tbPayerSite = tbPayerSite;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage priorEmployerParentalLeaveDays(Long priorEmployerParentalLeaveDays) {
+      this.priorEmployerParentalLeaveDays = Optional.ofNullable(priorEmployerParentalLeaveDays);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "priorEmployerParentalLeaveDays",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage priorEmployerParentalLeaveDays(
+        Optional<Long> priorEmployerParentalLeaveDays) {
+      this.priorEmployerParentalLeaveDays = priorEmployerParentalLeaveDays;
+      return this;
+    }
+
+    @java.lang.Override
     public _FinalStage parentalLeaveDays(Long parentalLeaveDays) {
       this.parentalLeaveDays = Optional.ofNullable(parentalLeaveDays);
       return this;
@@ -339,6 +676,23 @@ public final class HuTerminationCertificatesDeclarationsRequest {
     )
     public _FinalStage parentalLeaveDays(Optional<Long> parentalLeaveDays) {
       this.parentalLeaveDays = parentalLeaveDays;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage priorEmployerPaternityLeaveDays(Long priorEmployerPaternityLeaveDays) {
+      this.priorEmployerPaternityLeaveDays = Optional.ofNullable(priorEmployerPaternityLeaveDays);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "priorEmployerPaternityLeaveDays",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage priorEmployerPaternityLeaveDays(
+        Optional<Long> priorEmployerPaternityLeaveDays) {
+      this.priorEmployerPaternityLeaveDays = priorEmployerPaternityLeaveDays;
       return this;
     }
 
@@ -387,6 +741,142 @@ public final class HuTerminationCertificatesDeclarationsRequest {
     )
     public _FinalStage childrenUnder16(Optional<Long> childrenUnder16) {
       this.childrenUnder16 = childrenUnder16;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage severanceAmount(String severanceAmount) {
+      this.severanceAmount = Optional.ofNullable(severanceAmount);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "severanceAmount",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage severanceAmount(Optional<String> severanceAmount) {
+      this.severanceAmount = severanceAmount;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage otherEntitlements(
+        List<HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem> otherEntitlements) {
+      this.otherEntitlements = Optional.ofNullable(otherEntitlements);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "otherEntitlements",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage otherEntitlements(
+        Optional<List<HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem>> otherEntitlements) {
+      this.otherEntitlements = otherEntitlements;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage absenceFee(String absenceFee) {
+      this.absenceFee = Optional.ofNullable(absenceFee);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "absenceFee",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage absenceFee(Optional<String> absenceFee) {
+      this.absenceFee = absenceFee;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage terminationWage(String terminationWage) {
+      this.terminationWage = Optional.ofNullable(terminationWage);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "terminationWage",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage terminationWage(Optional<String> terminationWage) {
+      this.terminationWage = terminationWage;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage employeeDetails(
+        HuTerminationCertificatesDeclarationsRequestEmployeeDetails employeeDetails) {
+      this.employeeDetails = Optional.ofNullable(employeeDetails);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "employeeDetails",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage employeeDetails(
+        Optional<HuTerminationCertificatesDeclarationsRequestEmployeeDetails> employeeDetails) {
+      this.employeeDetails = employeeDetails;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage predecessorEmployer(
+        HuTerminationCertificatesDeclarationsRequestPredecessorEmployer predecessorEmployer) {
+      this.predecessorEmployer = Optional.ofNullable(predecessorEmployer);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "predecessorEmployer",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage predecessorEmployer(
+        Optional<HuTerminationCertificatesDeclarationsRequestPredecessorEmployer> predecessorEmployer) {
+      this.predecessorEmployer = predecessorEmployer;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage employerTeaorCode(String employerTeaorCode) {
+      this.employerTeaorCode = Optional.ofNullable(employerTeaorCode);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "employerTeaorCode",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage employerTeaorCode(Optional<String> employerTeaorCode) {
+      this.employerTeaorCode = employerTeaorCode;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage salaryChanges(
+        List<HuTerminationCertificatesDeclarationsRequestSalaryChangesItem> salaryChanges) {
+      this.salaryChanges = Optional.ofNullable(salaryChanges);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "salaryChanges",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage salaryChanges(
+        Optional<List<HuTerminationCertificatesDeclarationsRequestSalaryChangesItem>> salaryChanges) {
+      this.salaryChanges = salaryChanges;
       return this;
     }
 
@@ -442,7 +932,7 @@ public final class HuTerminationCertificatesDeclarationsRequest {
 
     @java.lang.Override
     public HuTerminationCertificatesDeclarationsRequest build() {
-      return new HuTerminationCertificatesDeclarationsRequest(employeeId, terminationDate, terminationType, taxYear, childrenUnder16, disabledChildren, paternityLeaveDays, parentalLeaveDays, unpaidLeaveOver30Days, garnishments, includeHtml, additionalProperties);
+      return new HuTerminationCertificatesDeclarationsRequest(employeeId, terminationDate, terminationType, taxYear, salaryChanges, employerTeaorCode, predecessorEmployer, employeeDetails, terminationWage, absenceFee, otherEntitlements, severanceAmount, childrenUnder16, disabledChildren, paternityLeaveDays, priorEmployerPaternityLeaveDays, parentalLeaveDays, priorEmployerParentalLeaveDays, tbPayerSite, tbPayerBenefits, unpaidLeaveOver30Days, unpaidLeavePeriodsOver30Days, garnishments, courtMaintenanceObligations, includeHtml, additionalProperties);
     }
 
     @java.lang.Override

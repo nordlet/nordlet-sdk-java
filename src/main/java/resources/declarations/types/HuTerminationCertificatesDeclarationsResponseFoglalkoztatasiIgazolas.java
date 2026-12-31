@@ -33,17 +33,35 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
   private final HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment employment;
 
+  private final String priorFourQuartersStart;
+
   private final List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem> priorFourQuarters;
 
   private final String priorFourQuartersTotalBase;
 
   private final double priorFourQuartersInsuredMonths;
 
+  private final HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTerminationRemuneration terminationRemuneration;
+
   private final long paternityLeaveDays;
+
+  private final long priorEmployerPaternityLeaveDays;
 
   private final long parentalLeaveDays;
 
+  private final long priorEmployerParentalLeaveDays;
+
+  private final boolean tbPayerSite;
+
+  private final List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem> tbPayerBenefits;
+
+  private final String tbPayerDeclaration;
+
   private final long unpaidLeaveOver30Days;
+
+  private final List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem> unpaidLeavePeriodsOver30Days;
+
+  private final String unpaidLeaveOver30Declaration;
 
   private final HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary ytdSummary;
 
@@ -53,20 +71,36 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
       HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer employer,
       HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee employee,
       HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment employment,
+      String priorFourQuartersStart,
       List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem> priorFourQuarters,
       String priorFourQuartersTotalBase, double priorFourQuartersInsuredMonths,
-      long paternityLeaveDays, long parentalLeaveDays, long unpaidLeaveOver30Days,
+      HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTerminationRemuneration terminationRemuneration,
+      long paternityLeaveDays, long priorEmployerPaternityLeaveDays, long parentalLeaveDays,
+      long priorEmployerParentalLeaveDays, boolean tbPayerSite,
+      List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem> tbPayerBenefits,
+      String tbPayerDeclaration, long unpaidLeaveOver30Days,
+      List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem> unpaidLeavePeriodsOver30Days,
+      String unpaidLeaveOver30Declaration,
       HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary ytdSummary,
       Map<String, Object> additionalProperties) {
     this.employer = employer;
     this.employee = employee;
     this.employment = employment;
+    this.priorFourQuartersStart = priorFourQuartersStart;
     this.priorFourQuarters = priorFourQuarters;
     this.priorFourQuartersTotalBase = priorFourQuartersTotalBase;
     this.priorFourQuartersInsuredMonths = priorFourQuartersInsuredMonths;
+    this.terminationRemuneration = terminationRemuneration;
     this.paternityLeaveDays = paternityLeaveDays;
+    this.priorEmployerPaternityLeaveDays = priorEmployerPaternityLeaveDays;
     this.parentalLeaveDays = parentalLeaveDays;
+    this.priorEmployerParentalLeaveDays = priorEmployerParentalLeaveDays;
+    this.tbPayerSite = tbPayerSite;
+    this.tbPayerBenefits = tbPayerBenefits;
+    this.tbPayerDeclaration = tbPayerDeclaration;
     this.unpaidLeaveOver30Days = unpaidLeaveOver30Days;
+    this.unpaidLeavePeriodsOver30Days = unpaidLeavePeriodsOver30Days;
+    this.unpaidLeaveOver30Declaration = unpaidLeaveOver30Declaration;
     this.ytdSummary = ytdSummary;
     this.additionalProperties = additionalProperties;
   }
@@ -89,6 +123,11 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     return employment;
   }
 
+  @JsonProperty("priorFourQuartersStart")
+  public String getPriorFourQuartersStart() {
+    return priorFourQuartersStart;
+  }
+
   @JsonProperty("priorFourQuarters")
   public List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem> getPriorFourQuarters(
       ) {
@@ -105,9 +144,20 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     return priorFourQuartersInsuredMonths;
   }
 
+  @JsonProperty("terminationRemuneration")
+  public HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTerminationRemuneration getTerminationRemuneration(
+      ) {
+    return terminationRemuneration;
+  }
+
   @JsonProperty("paternityLeaveDays")
   public long getPaternityLeaveDays() {
     return paternityLeaveDays;
+  }
+
+  @JsonProperty("priorEmployerPaternityLeaveDays")
+  public long getPriorEmployerPaternityLeaveDays() {
+    return priorEmployerPaternityLeaveDays;
   }
 
   @JsonProperty("parentalLeaveDays")
@@ -115,9 +165,41 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     return parentalLeaveDays;
   }
 
+  @JsonProperty("priorEmployerParentalLeaveDays")
+  public long getPriorEmployerParentalLeaveDays() {
+    return priorEmployerParentalLeaveDays;
+  }
+
+  @JsonProperty("tbPayerSite")
+  public boolean getTbPayerSite() {
+    return tbPayerSite;
+  }
+
+  @JsonProperty("tbPayerBenefits")
+  public List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem> getTbPayerBenefits(
+      ) {
+    return tbPayerBenefits;
+  }
+
+  @JsonProperty("tbPayerDeclaration")
+  public String getTbPayerDeclaration() {
+    return tbPayerDeclaration;
+  }
+
   @JsonProperty("unpaidLeaveOver30Days")
   public long getUnpaidLeaveOver30Days() {
     return unpaidLeaveOver30Days;
+  }
+
+  @JsonProperty("unpaidLeavePeriodsOver30Days")
+  public List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem> getUnpaidLeavePeriodsOver30Days(
+      ) {
+    return unpaidLeavePeriodsOver30Days;
+  }
+
+  @JsonProperty("unpaidLeaveOver30Declaration")
+  public String getUnpaidLeaveOver30Declaration() {
+    return unpaidLeaveOver30Declaration;
   }
 
   @JsonProperty("ytdSummary")
@@ -139,12 +221,12 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
   private boolean equalTo(
       HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolas other) {
-    return employer.equals(other.employer) && employee.equals(other.employee) && employment.equals(other.employment) && priorFourQuarters.equals(other.priorFourQuarters) && priorFourQuartersTotalBase.equals(other.priorFourQuartersTotalBase) && priorFourQuartersInsuredMonths == other.priorFourQuartersInsuredMonths && paternityLeaveDays == other.paternityLeaveDays && parentalLeaveDays == other.parentalLeaveDays && unpaidLeaveOver30Days == other.unpaidLeaveOver30Days && ytdSummary.equals(other.ytdSummary);
+    return employer.equals(other.employer) && employee.equals(other.employee) && employment.equals(other.employment) && priorFourQuartersStart.equals(other.priorFourQuartersStart) && priorFourQuarters.equals(other.priorFourQuarters) && priorFourQuartersTotalBase.equals(other.priorFourQuartersTotalBase) && priorFourQuartersInsuredMonths == other.priorFourQuartersInsuredMonths && terminationRemuneration.equals(other.terminationRemuneration) && paternityLeaveDays == other.paternityLeaveDays && priorEmployerPaternityLeaveDays == other.priorEmployerPaternityLeaveDays && parentalLeaveDays == other.parentalLeaveDays && priorEmployerParentalLeaveDays == other.priorEmployerParentalLeaveDays && tbPayerSite == other.tbPayerSite && tbPayerBenefits.equals(other.tbPayerBenefits) && tbPayerDeclaration.equals(other.tbPayerDeclaration) && unpaidLeaveOver30Days == other.unpaidLeaveOver30Days && unpaidLeavePeriodsOver30Days.equals(other.unpaidLeavePeriodsOver30Days) && unpaidLeaveOver30Declaration.equals(other.unpaidLeaveOver30Declaration) && ytdSummary.equals(other.ytdSummary);
   }
 
   @java.lang.Override
   public int hashCode() {
-    return Objects.hash(this.employer, this.employee, this.employment, this.priorFourQuarters, this.priorFourQuartersTotalBase, this.priorFourQuartersInsuredMonths, this.paternityLeaveDays, this.parentalLeaveDays, this.unpaidLeaveOver30Days, this.ytdSummary);
+    return Objects.hash(this.employer, this.employee, this.employment, this.priorFourQuartersStart, this.priorFourQuarters, this.priorFourQuartersTotalBase, this.priorFourQuartersInsuredMonths, this.terminationRemuneration, this.paternityLeaveDays, this.priorEmployerPaternityLeaveDays, this.parentalLeaveDays, this.priorEmployerParentalLeaveDays, this.tbPayerSite, this.tbPayerBenefits, this.tbPayerDeclaration, this.unpaidLeaveOver30Days, this.unpaidLeavePeriodsOver30Days, this.unpaidLeaveOver30Declaration, this.ytdSummary);
   }
 
   @java.lang.Override
@@ -169,8 +251,12 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   }
 
   public interface EmploymentStage {
-    PriorFourQuartersTotalBaseStage employment(
+    PriorFourQuartersStartStage employment(
         @NotNull HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment employment);
+  }
+
+  public interface PriorFourQuartersStartStage {
+    PriorFourQuartersTotalBaseStage priorFourQuartersStart(@NotNull String priorFourQuartersStart);
   }
 
   public interface PriorFourQuartersTotalBaseStage {
@@ -179,19 +265,45 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
   }
 
   public interface PriorFourQuartersInsuredMonthsStage {
-    PaternityLeaveDaysStage priorFourQuartersInsuredMonths(double priorFourQuartersInsuredMonths);
+    TerminationRemunerationStage priorFourQuartersInsuredMonths(
+        double priorFourQuartersInsuredMonths);
+  }
+
+  public interface TerminationRemunerationStage {
+    PaternityLeaveDaysStage terminationRemuneration(
+        @NotNull HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTerminationRemuneration terminationRemuneration);
   }
 
   public interface PaternityLeaveDaysStage {
-    ParentalLeaveDaysStage paternityLeaveDays(long paternityLeaveDays);
+    PriorEmployerPaternityLeaveDaysStage paternityLeaveDays(long paternityLeaveDays);
+  }
+
+  public interface PriorEmployerPaternityLeaveDaysStage {
+    ParentalLeaveDaysStage priorEmployerPaternityLeaveDays(long priorEmployerPaternityLeaveDays);
   }
 
   public interface ParentalLeaveDaysStage {
-    UnpaidLeaveOver30DaysStage parentalLeaveDays(long parentalLeaveDays);
+    PriorEmployerParentalLeaveDaysStage parentalLeaveDays(long parentalLeaveDays);
+  }
+
+  public interface PriorEmployerParentalLeaveDaysStage {
+    TbPayerSiteStage priorEmployerParentalLeaveDays(long priorEmployerParentalLeaveDays);
+  }
+
+  public interface TbPayerSiteStage {
+    TbPayerDeclarationStage tbPayerSite(boolean tbPayerSite);
+  }
+
+  public interface TbPayerDeclarationStage {
+    UnpaidLeaveOver30DaysStage tbPayerDeclaration(@NotNull String tbPayerDeclaration);
   }
 
   public interface UnpaidLeaveOver30DaysStage {
-    YtdSummaryStage unpaidLeaveOver30Days(long unpaidLeaveOver30Days);
+    UnpaidLeaveOver30DeclarationStage unpaidLeaveOver30Days(long unpaidLeaveOver30Days);
+  }
+
+  public interface UnpaidLeaveOver30DeclarationStage {
+    YtdSummaryStage unpaidLeaveOver30Declaration(@NotNull String unpaidLeaveOver30Declaration);
   }
 
   public interface YtdSummaryStage {
@@ -214,29 +326,65 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     _FinalStage addAllPriorFourQuarters(
         List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem> priorFourQuarters);
+
+    _FinalStage tbPayerBenefits(
+        List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem> tbPayerBenefits);
+
+    _FinalStage addTbPayerBenefits(
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem tbPayerBenefits);
+
+    _FinalStage addAllTbPayerBenefits(
+        List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem> tbPayerBenefits);
+
+    _FinalStage unpaidLeavePeriodsOver30Days(
+        List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem> unpaidLeavePeriodsOver30Days);
+
+    _FinalStage addUnpaidLeavePeriodsOver30Days(
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem unpaidLeavePeriodsOver30Days);
+
+    _FinalStage addAllUnpaidLeavePeriodsOver30Days(
+        List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem> unpaidLeavePeriodsOver30Days);
   }
 
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements EmployerStage, EmployeeStage, EmploymentStage, PriorFourQuartersTotalBaseStage, PriorFourQuartersInsuredMonthsStage, PaternityLeaveDaysStage, ParentalLeaveDaysStage, UnpaidLeaveOver30DaysStage, YtdSummaryStage, _FinalStage {
+  public static final class Builder implements EmployerStage, EmployeeStage, EmploymentStage, PriorFourQuartersStartStage, PriorFourQuartersTotalBaseStage, PriorFourQuartersInsuredMonthsStage, TerminationRemunerationStage, PaternityLeaveDaysStage, PriorEmployerPaternityLeaveDaysStage, ParentalLeaveDaysStage, PriorEmployerParentalLeaveDaysStage, TbPayerSiteStage, TbPayerDeclarationStage, UnpaidLeaveOver30DaysStage, UnpaidLeaveOver30DeclarationStage, YtdSummaryStage, _FinalStage {
     private HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployer employer;
 
     private HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployee employee;
 
     private HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment employment;
 
+    private String priorFourQuartersStart;
+
     private String priorFourQuartersTotalBase;
 
     private double priorFourQuartersInsuredMonths;
 
+    private HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTerminationRemuneration terminationRemuneration;
+
     private long paternityLeaveDays;
+
+    private long priorEmployerPaternityLeaveDays;
 
     private long parentalLeaveDays;
 
+    private long priorEmployerParentalLeaveDays;
+
+    private boolean tbPayerSite;
+
+    private String tbPayerDeclaration;
+
     private long unpaidLeaveOver30Days;
 
+    private String unpaidLeaveOver30Declaration;
+
     private HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary ytdSummary;
+
+    private List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem> unpaidLeavePeriodsOver30Days = new ArrayList<>();
+
+    private List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem> tbPayerBenefits = new ArrayList<>();
 
     private List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasPriorFourQuartersItem> priorFourQuarters = new ArrayList<>();
 
@@ -252,12 +400,21 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
       employer(other.getEmployer());
       employee(other.getEmployee());
       employment(other.getEmployment());
+      priorFourQuartersStart(other.getPriorFourQuartersStart());
       priorFourQuarters(other.getPriorFourQuarters());
       priorFourQuartersTotalBase(other.getPriorFourQuartersTotalBase());
       priorFourQuartersInsuredMonths(other.getPriorFourQuartersInsuredMonths());
+      terminationRemuneration(other.getTerminationRemuneration());
       paternityLeaveDays(other.getPaternityLeaveDays());
+      priorEmployerPaternityLeaveDays(other.getPriorEmployerPaternityLeaveDays());
       parentalLeaveDays(other.getParentalLeaveDays());
+      priorEmployerParentalLeaveDays(other.getPriorEmployerParentalLeaveDays());
+      tbPayerSite(other.getTbPayerSite());
+      tbPayerBenefits(other.getTbPayerBenefits());
+      tbPayerDeclaration(other.getTbPayerDeclaration());
       unpaidLeaveOver30Days(other.getUnpaidLeaveOver30Days());
+      unpaidLeavePeriodsOver30Days(other.getUnpaidLeavePeriodsOver30Days());
+      unpaidLeaveOver30Declaration(other.getUnpaidLeaveOver30Declaration());
       ytdSummary(other.getYtdSummary());
       return this;
     }
@@ -280,9 +437,17 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     @java.lang.Override
     @JsonSetter("employment")
-    public PriorFourQuartersTotalBaseStage employment(
+    public PriorFourQuartersStartStage employment(
         @NotNull HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasEmployment employment) {
       this.employment = Objects.requireNonNull(employment, "employment must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("priorFourQuartersStart")
+    public PriorFourQuartersTotalBaseStage priorFourQuartersStart(
+        @NotNull String priorFourQuartersStart) {
+      this.priorFourQuartersStart = Objects.requireNonNull(priorFourQuartersStart, "priorFourQuartersStart must not be null");
       return this;
     }
 
@@ -296,30 +461,75 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     @java.lang.Override
     @JsonSetter("priorFourQuartersInsuredMonths")
-    public PaternityLeaveDaysStage priorFourQuartersInsuredMonths(
+    public TerminationRemunerationStage priorFourQuartersInsuredMonths(
         double priorFourQuartersInsuredMonths) {
       this.priorFourQuartersInsuredMonths = priorFourQuartersInsuredMonths;
       return this;
     }
 
     @java.lang.Override
+    @JsonSetter("terminationRemuneration")
+    public PaternityLeaveDaysStage terminationRemuneration(
+        @NotNull HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTerminationRemuneration terminationRemuneration) {
+      this.terminationRemuneration = Objects.requireNonNull(terminationRemuneration, "terminationRemuneration must not be null");
+      return this;
+    }
+
+    @java.lang.Override
     @JsonSetter("paternityLeaveDays")
-    public ParentalLeaveDaysStage paternityLeaveDays(long paternityLeaveDays) {
+    public PriorEmployerPaternityLeaveDaysStage paternityLeaveDays(long paternityLeaveDays) {
       this.paternityLeaveDays = paternityLeaveDays;
       return this;
     }
 
     @java.lang.Override
+    @JsonSetter("priorEmployerPaternityLeaveDays")
+    public ParentalLeaveDaysStage priorEmployerPaternityLeaveDays(
+        long priorEmployerPaternityLeaveDays) {
+      this.priorEmployerPaternityLeaveDays = priorEmployerPaternityLeaveDays;
+      return this;
+    }
+
+    @java.lang.Override
     @JsonSetter("parentalLeaveDays")
-    public UnpaidLeaveOver30DaysStage parentalLeaveDays(long parentalLeaveDays) {
+    public PriorEmployerParentalLeaveDaysStage parentalLeaveDays(long parentalLeaveDays) {
       this.parentalLeaveDays = parentalLeaveDays;
       return this;
     }
 
     @java.lang.Override
+    @JsonSetter("priorEmployerParentalLeaveDays")
+    public TbPayerSiteStage priorEmployerParentalLeaveDays(long priorEmployerParentalLeaveDays) {
+      this.priorEmployerParentalLeaveDays = priorEmployerParentalLeaveDays;
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("tbPayerSite")
+    public TbPayerDeclarationStage tbPayerSite(boolean tbPayerSite) {
+      this.tbPayerSite = tbPayerSite;
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("tbPayerDeclaration")
+    public UnpaidLeaveOver30DaysStage tbPayerDeclaration(@NotNull String tbPayerDeclaration) {
+      this.tbPayerDeclaration = Objects.requireNonNull(tbPayerDeclaration, "tbPayerDeclaration must not be null");
+      return this;
+    }
+
+    @java.lang.Override
     @JsonSetter("unpaidLeaveOver30Days")
-    public YtdSummaryStage unpaidLeaveOver30Days(long unpaidLeaveOver30Days) {
+    public UnpaidLeaveOver30DeclarationStage unpaidLeaveOver30Days(long unpaidLeaveOver30Days) {
       this.unpaidLeaveOver30Days = unpaidLeaveOver30Days;
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter("unpaidLeaveOver30Declaration")
+    public YtdSummaryStage unpaidLeaveOver30Declaration(
+        @NotNull String unpaidLeaveOver30Declaration) {
+      this.unpaidLeaveOver30Declaration = Objects.requireNonNull(unpaidLeaveOver30Declaration, "unpaidLeaveOver30Declaration must not be null");
       return this;
     }
 
@@ -328,6 +538,66 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
     public _FinalStage ytdSummary(
         @NotNull HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasYtdSummary ytdSummary) {
       this.ytdSummary = Objects.requireNonNull(ytdSummary, "ytdSummary must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage addAllUnpaidLeavePeriodsOver30Days(
+        List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem> unpaidLeavePeriodsOver30Days) {
+      if (unpaidLeavePeriodsOver30Days != null) {
+        this.unpaidLeavePeriodsOver30Days.addAll(unpaidLeavePeriodsOver30Days);
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage addUnpaidLeavePeriodsOver30Days(
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem unpaidLeavePeriodsOver30Days) {
+      this.unpaidLeavePeriodsOver30Days.add(unpaidLeavePeriodsOver30Days);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "unpaidLeavePeriodsOver30Days",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage unpaidLeavePeriodsOver30Days(
+        List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasUnpaidLeavePeriodsOver30DaysItem> unpaidLeavePeriodsOver30Days) {
+      this.unpaidLeavePeriodsOver30Days.clear();
+      if (unpaidLeavePeriodsOver30Days != null) {
+        this.unpaidLeavePeriodsOver30Days.addAll(unpaidLeavePeriodsOver30Days);
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage addAllTbPayerBenefits(
+        List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem> tbPayerBenefits) {
+      if (tbPayerBenefits != null) {
+        this.tbPayerBenefits.addAll(tbPayerBenefits);
+      }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage addTbPayerBenefits(
+        HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem tbPayerBenefits) {
+      this.tbPayerBenefits.add(tbPayerBenefits);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "tbPayerBenefits",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage tbPayerBenefits(
+        List<HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolasTbPayerBenefitsItem> tbPayerBenefits) {
+      this.tbPayerBenefits.clear();
+      if (tbPayerBenefits != null) {
+        this.tbPayerBenefits.addAll(tbPayerBenefits);
+      }
       return this;
     }
 
@@ -363,7 +633,7 @@ public final class HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiI
 
     @java.lang.Override
     public HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolas build() {
-      return new HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolas(employer, employee, employment, priorFourQuarters, priorFourQuartersTotalBase, priorFourQuartersInsuredMonths, paternityLeaveDays, parentalLeaveDays, unpaidLeaveOver30Days, ytdSummary, additionalProperties);
+      return new HuTerminationCertificatesDeclarationsResponseFoglalkoztatasiIgazolas(employer, employee, employment, priorFourQuartersStart, priorFourQuarters, priorFourQuartersTotalBase, priorFourQuartersInsuredMonths, terminationRemuneration, paternityLeaveDays, priorEmployerPaternityLeaveDays, parentalLeaveDays, priorEmployerParentalLeaveDays, tbPayerSite, tbPayerBenefits, tbPayerDeclaration, unpaidLeaveOver30Days, unpaidLeavePeriodsOver30Days, unpaidLeaveOver30Declaration, ytdSummary, additionalProperties);
     }
 
     @java.lang.Override

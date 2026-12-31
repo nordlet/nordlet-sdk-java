@@ -25163,7 +25163,7 @@ client.declarations().huTerminationCalculate(
 <dl>
 <dd>
 
-Builds the Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs and leave balances: the unified Foglalkoztatási igazolás (Flt. 36/A. §, including the prior four calendar quarters TB contribution base), NAV Adatlap (Szja tv. 46. § (5)), Szabadság elszámolás (Mt. 115-125. §), period-separated Járulékigazolás (Tbj.), and Letiltási / tartozásmentességi igazolás (Vht. 78. §). Pass `includeHtml: true` to also receive a print-ready UTF-8 HTML document.
+Builds the complete Hungarian statutory termination certificate pack (kilépő igazolások) from approved payroll runs, incapacity records, and leave balances, with optional pre-issuance overrides for non-payroll data: (1) complete numbered Foglalkoztatási igazolás (Flt. 36/A. § (2) points 1-14 including employer TEÁOR code, natural personal details, prior 4 calendar quarters TB base and fractional insured months, termination wage, absence fee, other entitlements, severance, paternity/parental leave, TB payer site declaration, and explicit >30-day unpaid leave declaration), (2) NAV Adatlap (Szja tv. 46. § (5)), (3) Szabadság elszámolás (Mt. 115-125. §), (4) period-separated Járulékigazolás (Tbj.), (5) Tartozás- és letiltási igazolás (Vht. 78. §), and (6) separate Adatlap a bírósági végzéssel meghatározott tartási kötelezettségekről (Vht. 78. §). Pass `includeHtml: true` to receive a print-ready UTF-8 HTML document.
 </dd>
 </dl>
 </dd>
@@ -25230,6 +25230,70 @@ client.declarations().huTerminationCertificates(
 <dl>
 <dd>
 
+**salaryChanges:** `Optional<List<HuTerminationCertificatesDeclarationsRequestSalaryChangesItem>>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**employerTeaorCode:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**predecessorEmployer:** `Optional<HuTerminationCertificatesDeclarationsRequestPredecessorEmployer>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**employeeDetails:** `Optional<HuTerminationCertificatesDeclarationsRequestEmployeeDetails>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**terminationWage:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**absenceFee:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**otherEntitlements:** `Optional<List<HuTerminationCertificatesDeclarationsRequestOtherEntitlementsItem>>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**severanceAmount:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **childrenUnder16:** `Optional<Long>` 
     
 </dd>
@@ -25254,7 +25318,39 @@ client.declarations().huTerminationCertificates(
 <dl>
 <dd>
 
+**priorEmployerPaternityLeaveDays:** `Optional<Long>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **parentalLeaveDays:** `Optional<Long>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priorEmployerParentalLeaveDays:** `Optional<Long>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tbPayerSite:** `Optional<Boolean>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tbPayerBenefits:** `Optional<List<HuTerminationCertificatesDeclarationsRequestTbPayerBenefitsItem>>` 
     
 </dd>
 </dl>
@@ -25270,7 +25366,23 @@ client.declarations().huTerminationCertificates(
 <dl>
 <dd>
 
+**unpaidLeavePeriodsOver30Days:** `Optional<List<HuTerminationCertificatesDeclarationsRequestUnpaidLeavePeriodsOver30DaysItem>>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **garnishments:** `Optional<List<HuTerminationCertificatesDeclarationsRequestGarnishmentsItem>>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**courtMaintenanceObligations:** `Optional<List<HuTerminationCertificatesDeclarationsRequestCourtMaintenanceObligationsItem>>` 
     
 </dd>
 </dl>
@@ -40829,6 +40941,81 @@ client.payroll().runsGet(
 <dd>
 
 **id:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.payroll.runsPayslipPdf(request) -> RunsPayslipPdfPayrollResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Renders detailed PDF payslips (bérlap / bérjegyzék) for a payroll run: either for a single employee (`employeeId`) or combined into one multi-page PDF for the entire company (omit `employeeId`). Works on both `draft` (pre-approval review without posting to accounting, clearly marked as DRAFT) and `approved` runs. When a line includes multi-month `periodFrom`/`periodTo` additions (such as a cross-year termination settlement paid in one run), each payslip automatically displays the per-period breakdown (gross, income tax, employee contributions, employer taxes, and net pay per month) alongside combined totals. Returns base64-encoded PDF in `data` plus structured `pages[].periodBreakdowns`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.payroll().runsPayslipPdf(
+    RunsPayslipPdfPayrollRequest
+        .builder()
+        .runId("runId")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**runId:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**employeeId:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**locale:** `Optional<RunsPayslipPdfPayrollRequestLocale>` 
     
 </dd>
 </dl>

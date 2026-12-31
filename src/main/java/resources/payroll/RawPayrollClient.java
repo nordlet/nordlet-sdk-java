@@ -35,6 +35,7 @@ import com.nordlet.api.resources.payroll.requests.RunsCancelPayrollRequest;
 import com.nordlet.api.resources.payroll.requests.RunsCreatePayrollRequest;
 import com.nordlet.api.resources.payroll.requests.RunsGetPayrollRequest;
 import com.nordlet.api.resources.payroll.requests.RunsListPayrollRequest;
+import com.nordlet.api.resources.payroll.requests.RunsPayslipPdfPayrollRequest;
 import com.nordlet.api.resources.payroll.requests.RunsReversePayrollRequest;
 import com.nordlet.api.resources.payroll.requests.SchedulesCreatePayrollRequest;
 import com.nordlet.api.resources.payroll.requests.SchedulesListPayrollRequest;
@@ -51,6 +52,7 @@ import com.nordlet.api.resources.payroll.types.RunsCancelPayrollResponse;
 import com.nordlet.api.resources.payroll.types.RunsCreatePayrollResponse;
 import com.nordlet.api.resources.payroll.types.RunsGetPayrollResponse;
 import com.nordlet.api.resources.payroll.types.RunsListPayrollResponse;
+import com.nordlet.api.resources.payroll.types.RunsPayslipPdfPayrollResponse;
 import com.nordlet.api.resources.payroll.types.RunsReversePayrollResponse;
 import com.nordlet.api.resources.payroll.types.SchedulesCreatePayrollResponse;
 import com.nordlet.api.resources.payroll.types.SchedulesListPayrollResponse;
@@ -824,36 +826,21 @@ public class RawPayrollClient {
                     }
 
                     /**
-                     * Lists payroll runs without their lines; filterable by <code>status</code>, <code>year</code>, <code>month</code>, <code>frequency</code> and <code>taxYear</code>, sortable by <code>createdAt</code>, <code>year</code>, <code>month</code>, <code>period</code> (the year, then the month), <code>periodStart</code>, <code>status</code>, <code>grossTotal</code>, <code>incomeTaxTotal</code>, <code>contributions</code> (the employee plus the employer contributions) and <code>netTotal</code>.
+                     * Renders detailed PDF payslips (bérlap / bérjegyzék) for a payroll run: either for a single employee (<code>employeeId</code>) or combined into one multi-page PDF for the entire company (omit <code>employeeId</code>). Works on both <code>draft</code> (pre-approval review without posting to accounting, clearly marked as DRAFT) and <code>approved</code> runs. When a line includes multi-month <code>periodFrom</code>/<code>periodTo</code> additions (such as a cross-year termination settlement paid in one run), each payslip automatically displays the per-period breakdown (gross, income tax, employee contributions, employer taxes, and net pay per month) alongside combined totals. Returns base64-encoded PDF in <code>data</code> plus structured <code>pages[].periodBreakdowns</code>.
                      */
-                    public NordletApiHttpResponse<RunsListPayrollResponse> runsList() {
-                      return runsList(RunsListPayrollRequest.builder().build());
+                    public NordletApiHttpResponse<RunsPayslipPdfPayrollResponse> runsPayslipPdf(
+                        RunsPayslipPdfPayrollRequest request) {
+                      return runsPayslipPdf(request,null);
                     }
 
                     /**
-                     * Lists payroll runs without their lines; filterable by <code>status</code>, <code>year</code>, <code>month</code>, <code>frequency</code> and <code>taxYear</code>, sortable by <code>createdAt</code>, <code>year</code>, <code>month</code>, <code>period</code> (the year, then the month), <code>periodStart</code>, <code>status</code>, <code>grossTotal</code>, <code>incomeTaxTotal</code>, <code>contributions</code> (the employee plus the employer contributions) and <code>netTotal</code>.
+                     * Renders detailed PDF payslips (bérlap / bérjegyzék) for a payroll run: either for a single employee (<code>employeeId</code>) or combined into one multi-page PDF for the entire company (omit <code>employeeId</code>). Works on both <code>draft</code> (pre-approval review without posting to accounting, clearly marked as DRAFT) and <code>approved</code> runs. When a line includes multi-month <code>periodFrom</code>/<code>periodTo</code> additions (such as a cross-year termination settlement paid in one run), each payslip automatically displays the per-period breakdown (gross, income tax, employee contributions, employer taxes, and net pay per month) alongside combined totals. Returns base64-encoded PDF in <code>data</code> plus structured <code>pages[].periodBreakdowns</code>.
                      */
-                    public NordletApiHttpResponse<RunsListPayrollResponse> runsList(
-                        RequestOptions requestOptions) {
-                      return runsList(RunsListPayrollRequest.builder().build(),requestOptions);
-                    }
-
-                    /**
-                     * Lists payroll runs without their lines; filterable by <code>status</code>, <code>year</code>, <code>month</code>, <code>frequency</code> and <code>taxYear</code>, sortable by <code>createdAt</code>, <code>year</code>, <code>month</code>, <code>period</code> (the year, then the month), <code>periodStart</code>, <code>status</code>, <code>grossTotal</code>, <code>incomeTaxTotal</code>, <code>contributions</code> (the employee plus the employer contributions) and <code>netTotal</code>.
-                     */
-                    public NordletApiHttpResponse<RunsListPayrollResponse> runsList(
-                        RunsListPayrollRequest request) {
-                      return runsList(request,null);
-                    }
-
-                    /**
-                     * Lists payroll runs without their lines; filterable by <code>status</code>, <code>year</code>, <code>month</code>, <code>frequency</code> and <code>taxYear</code>, sortable by <code>createdAt</code>, <code>year</code>, <code>month</code>, <code>period</code> (the year, then the month), <code>periodStart</code>, <code>status</code>, <code>grossTotal</code>, <code>incomeTaxTotal</code>, <code>contributions</code> (the employee plus the employer contributions) and <code>netTotal</code>.
-                     */
-                    public NordletApiHttpResponse<RunsListPayrollResponse> runsList(
-                        RunsListPayrollRequest request, RequestOptions requestOptions) {
+                    public NordletApiHttpResponse<RunsPayslipPdfPayrollResponse> runsPayslipPdf(
+                        RunsPayslipPdfPayrollRequest request, RequestOptions requestOptions) {
                       HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                        .addPathSegments("v1/payroll/runs/list");if (requestOptions != null) {
+                        .addPathSegments("v1/payroll/runs/payslip-pdf");if (requestOptions != null) {
                           requestOptions.getQueryParameters().forEach((_key, _value) -> {
                             httpUrl.addQueryParameter(_key, _value);
                           } );
@@ -883,7 +870,7 @@ public class RawPayrollClient {
                           ResponseBody responseBody = response.body();
                           String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                           if (response.isSuccessful()) {
-                            return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, RunsListPayrollResponse.class), response);
+                            return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, RunsPayslipPdfPayrollResponse.class), response);
                           }
                           try {
                             switch (response.code()) {
@@ -914,21 +901,36 @@ public class RawPayrollClient {
                       }
 
                       /**
-                       * The days and hours worked, the days on the register and the average hourly earnings that some countries report per employment. The Czech monthly employer report asks for all four. They can be set while the run is a draft.
+                       * Lists payroll runs without their lines; filterable by <code>status</code>, <code>year</code>, <code>month</code>, <code>frequency</code> and <code>taxYear</code>, sortable by <code>createdAt</code>, <code>year</code>, <code>month</code>, <code>period</code> (the year, then the month), <code>periodStart</code>, <code>status</code>, <code>grossTotal</code>, <code>incomeTaxTotal</code>, <code>contributions</code> (the employee plus the employer contributions) and <code>netTotal</code>.
                        */
-                      public NordletApiHttpResponse<LinesAttendancePayrollResponse> linesAttendance(
-                          LinesAttendancePayrollRequest request) {
-                        return linesAttendance(request,null);
+                      public NordletApiHttpResponse<RunsListPayrollResponse> runsList() {
+                        return runsList(RunsListPayrollRequest.builder().build());
                       }
 
                       /**
-                       * The days and hours worked, the days on the register and the average hourly earnings that some countries report per employment. The Czech monthly employer report asks for all four. They can be set while the run is a draft.
+                       * Lists payroll runs without their lines; filterable by <code>status</code>, <code>year</code>, <code>month</code>, <code>frequency</code> and <code>taxYear</code>, sortable by <code>createdAt</code>, <code>year</code>, <code>month</code>, <code>period</code> (the year, then the month), <code>periodStart</code>, <code>status</code>, <code>grossTotal</code>, <code>incomeTaxTotal</code>, <code>contributions</code> (the employee plus the employer contributions) and <code>netTotal</code>.
                        */
-                      public NordletApiHttpResponse<LinesAttendancePayrollResponse> linesAttendance(
-                          LinesAttendancePayrollRequest request, RequestOptions requestOptions) {
+                      public NordletApiHttpResponse<RunsListPayrollResponse> runsList(
+                          RequestOptions requestOptions) {
+                        return runsList(RunsListPayrollRequest.builder().build(),requestOptions);
+                      }
+
+                      /**
+                       * Lists payroll runs without their lines; filterable by <code>status</code>, <code>year</code>, <code>month</code>, <code>frequency</code> and <code>taxYear</code>, sortable by <code>createdAt</code>, <code>year</code>, <code>month</code>, <code>period</code> (the year, then the month), <code>periodStart</code>, <code>status</code>, <code>grossTotal</code>, <code>incomeTaxTotal</code>, <code>contributions</code> (the employee plus the employer contributions) and <code>netTotal</code>.
+                       */
+                      public NordletApiHttpResponse<RunsListPayrollResponse> runsList(
+                          RunsListPayrollRequest request) {
+                        return runsList(request,null);
+                      }
+
+                      /**
+                       * Lists payroll runs without their lines; filterable by <code>status</code>, <code>year</code>, <code>month</code>, <code>frequency</code> and <code>taxYear</code>, sortable by <code>createdAt</code>, <code>year</code>, <code>month</code>, <code>period</code> (the year, then the month), <code>periodStart</code>, <code>status</code>, <code>grossTotal</code>, <code>incomeTaxTotal</code>, <code>contributions</code> (the employee plus the employer contributions) and <code>netTotal</code>.
+                       */
+                      public NordletApiHttpResponse<RunsListPayrollResponse> runsList(
+                          RunsListPayrollRequest request, RequestOptions requestOptions) {
                         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                          .addPathSegments("v1/payroll/lines/attendance");if (requestOptions != null) {
+                          .addPathSegments("v1/payroll/runs/list");if (requestOptions != null) {
                             requestOptions.getQueryParameters().forEach((_key, _value) -> {
                               httpUrl.addQueryParameter(_key, _value);
                             } );
@@ -958,7 +960,7 @@ public class RawPayrollClient {
                             ResponseBody responseBody = response.body();
                             String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                             if (response.isSuccessful()) {
-                              return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, LinesAttendancePayrollResponse.class), response);
+                              return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, RunsListPayrollResponse.class), response);
                             }
                             try {
                               switch (response.code()) {
@@ -989,21 +991,21 @@ public class RawPayrollClient {
                         }
 
                         /**
-                         * Posts the run's journal entry dated the last day of the run's period and sets the status to <code>approved</code>: the wage expense (net pay, income tax, employee contributions and deductions) and the employer contributions are debited; the net payable, the income tax, the social contributions (on one account, or split between the employee and employer accounts when their codes differ) and the deductions are credited. The accounts default to the payroll accounts of the company's chart template; each can be given per call (<code>incomeTaxAccountCode</code> and <code>socialContributionsAccountCode</code> among them). Answers 409 when the run is not a draft or the accounting period is locked, 422 when the run has no lines or nothing to post, and emits <code>payroll_run.approved</code>. For an Irish company with the automation of the <code>ie-payroll-withholding</code> deadline switched on, the month's payroll submission is sent at once and a failure is added to the run's <code>warnings</code>; for a UK company with the automation of <code>gb-paye-fps</code> switched on, the Full Payment Submission of the run is sent to HMRC at once (period: the tax month of the pay date, named by the calendar month in which it starts on the 6th), together with any approved run of that tax month not yet reported, and a failure is added to the run's <code>warnings</code>. For a Lithuanian company the unused leave days a line paid as compensation, recorded per balance year when the run was created, are added to the used days of the leave balances. For a US company whose filing option <code>usDepositSchedule</code> is <code>semiweekly</code>, the federal tax deposit of the run's pay date is added to the calendar (<code>us-tax-deposit-semiweekly</code>, the pay date as period), due on the Wednesday after a Wednesday to Friday payday and the Friday after a Saturday to Tuesday payday, moved past District of Columbia legal holidays. Undo with <code>payroll/runs/reverse</code>, pay with <code>payroll/payments/export</code>.
+                         * The days and hours worked, the days on the register and the average hourly earnings that some countries report per employment. The Czech monthly employer report asks for all four. They can be set while the run is a draft.
                          */
-                        public NordletApiHttpResponse<RunsApprovePayrollResponse> runsApprove(
-                            RunsApprovePayrollRequest request) {
-                          return runsApprove(request,null);
+                        public NordletApiHttpResponse<LinesAttendancePayrollResponse> linesAttendance(
+                            LinesAttendancePayrollRequest request) {
+                          return linesAttendance(request,null);
                         }
 
                         /**
-                         * Posts the run's journal entry dated the last day of the run's period and sets the status to <code>approved</code>: the wage expense (net pay, income tax, employee contributions and deductions) and the employer contributions are debited; the net payable, the income tax, the social contributions (on one account, or split between the employee and employer accounts when their codes differ) and the deductions are credited. The accounts default to the payroll accounts of the company's chart template; each can be given per call (<code>incomeTaxAccountCode</code> and <code>socialContributionsAccountCode</code> among them). Answers 409 when the run is not a draft or the accounting period is locked, 422 when the run has no lines or nothing to post, and emits <code>payroll_run.approved</code>. For an Irish company with the automation of the <code>ie-payroll-withholding</code> deadline switched on, the month's payroll submission is sent at once and a failure is added to the run's <code>warnings</code>; for a UK company with the automation of <code>gb-paye-fps</code> switched on, the Full Payment Submission of the run is sent to HMRC at once (period: the tax month of the pay date, named by the calendar month in which it starts on the 6th), together with any approved run of that tax month not yet reported, and a failure is added to the run's <code>warnings</code>. For a Lithuanian company the unused leave days a line paid as compensation, recorded per balance year when the run was created, are added to the used days of the leave balances. For a US company whose filing option <code>usDepositSchedule</code> is <code>semiweekly</code>, the federal tax deposit of the run's pay date is added to the calendar (<code>us-tax-deposit-semiweekly</code>, the pay date as period), due on the Wednesday after a Wednesday to Friday payday and the Friday after a Saturday to Tuesday payday, moved past District of Columbia legal holidays. Undo with <code>payroll/runs/reverse</code>, pay with <code>payroll/payments/export</code>.
+                         * The days and hours worked, the days on the register and the average hourly earnings that some countries report per employment. The Czech monthly employer report asks for all four. They can be set while the run is a draft.
                          */
-                        public NordletApiHttpResponse<RunsApprovePayrollResponse> runsApprove(
-                            RunsApprovePayrollRequest request, RequestOptions requestOptions) {
+                        public NordletApiHttpResponse<LinesAttendancePayrollResponse> linesAttendance(
+                            LinesAttendancePayrollRequest request, RequestOptions requestOptions) {
                           HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                            .addPathSegments("v1/payroll/runs/approve");if (requestOptions != null) {
+                            .addPathSegments("v1/payroll/lines/attendance");if (requestOptions != null) {
                               requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                 httpUrl.addQueryParameter(_key, _value);
                               } );
@@ -1033,7 +1035,7 @@ public class RawPayrollClient {
                               ResponseBody responseBody = response.body();
                               String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                               if (response.isSuccessful()) {
-                                return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, RunsApprovePayrollResponse.class), response);
+                                return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, LinesAttendancePayrollResponse.class), response);
                               }
                               try {
                                 switch (response.code()) {
@@ -1064,21 +1066,21 @@ public class RawPayrollClient {
                           }
 
                           /**
-                           * Posts a journal entry dated the last day of the run's period that mirrors the run's entry (debits and credits swapped), sets the status to <code>reversed</code> with the reason, and releases the business trips the run paid so the next run picks them up again; the leave days the run marked used as compensation for unused leave are given back to the leave balances. A US run removes the semiweekly federal tax deposit of its pay date from the calendar unless another approved run has the same pay date. Answers 409 when the run is not approved, when part of it is matched to bank payments (<code>paidAmount</code>, unmatch them first) or when the accounting period is locked. Emits <code>payroll_run.reversed</code>.
+                           * Posts the run's journal entry dated the last day of the run's period and sets the status to <code>approved</code>: the wage expense (net pay, income tax, employee contributions and deductions) and the employer contributions are debited; the net payable, the income tax, the social contributions (on one account, or split between the employee and employer accounts when their codes differ) and the deductions are credited. The accounts default to the payroll accounts of the company's chart template; each can be given per call (<code>incomeTaxAccountCode</code> and <code>socialContributionsAccountCode</code> among them). Answers 409 when the run is not a draft or the accounting period is locked, 422 when the run has no lines or nothing to post, and emits <code>payroll_run.approved</code>. For an Irish company with the automation of the <code>ie-payroll-withholding</code> deadline switched on, the month's payroll submission is sent at once and a failure is added to the run's <code>warnings</code>; for a UK company with the automation of <code>gb-paye-fps</code> switched on, the Full Payment Submission of the run is sent to HMRC at once (period: the tax month of the pay date, named by the calendar month in which it starts on the 6th), together with any approved run of that tax month not yet reported, and a failure is added to the run's <code>warnings</code>. For a Lithuanian company the unused leave days a line paid as compensation, recorded per balance year when the run was created, are added to the used days of the leave balances. For a US company whose filing option <code>usDepositSchedule</code> is <code>semiweekly</code>, the federal tax deposit of the run's pay date is added to the calendar (<code>us-tax-deposit-semiweekly</code>, the pay date as period), due on the Wednesday after a Wednesday to Friday payday and the Friday after a Saturday to Tuesday payday, moved past District of Columbia legal holidays. Undo with <code>payroll/runs/reverse</code>, pay with <code>payroll/payments/export</code>.
                            */
-                          public NordletApiHttpResponse<RunsReversePayrollResponse> runsReverse(
-                              RunsReversePayrollRequest request) {
-                            return runsReverse(request,null);
+                          public NordletApiHttpResponse<RunsApprovePayrollResponse> runsApprove(
+                              RunsApprovePayrollRequest request) {
+                            return runsApprove(request,null);
                           }
 
                           /**
-                           * Posts a journal entry dated the last day of the run's period that mirrors the run's entry (debits and credits swapped), sets the status to <code>reversed</code> with the reason, and releases the business trips the run paid so the next run picks them up again; the leave days the run marked used as compensation for unused leave are given back to the leave balances. A US run removes the semiweekly federal tax deposit of its pay date from the calendar unless another approved run has the same pay date. Answers 409 when the run is not approved, when part of it is matched to bank payments (<code>paidAmount</code>, unmatch them first) or when the accounting period is locked. Emits <code>payroll_run.reversed</code>.
+                           * Posts the run's journal entry dated the last day of the run's period and sets the status to <code>approved</code>: the wage expense (net pay, income tax, employee contributions and deductions) and the employer contributions are debited; the net payable, the income tax, the social contributions (on one account, or split between the employee and employer accounts when their codes differ) and the deductions are credited. The accounts default to the payroll accounts of the company's chart template; each can be given per call (<code>incomeTaxAccountCode</code> and <code>socialContributionsAccountCode</code> among them). Answers 409 when the run is not a draft or the accounting period is locked, 422 when the run has no lines or nothing to post, and emits <code>payroll_run.approved</code>. For an Irish company with the automation of the <code>ie-payroll-withholding</code> deadline switched on, the month's payroll submission is sent at once and a failure is added to the run's <code>warnings</code>; for a UK company with the automation of <code>gb-paye-fps</code> switched on, the Full Payment Submission of the run is sent to HMRC at once (period: the tax month of the pay date, named by the calendar month in which it starts on the 6th), together with any approved run of that tax month not yet reported, and a failure is added to the run's <code>warnings</code>. For a Lithuanian company the unused leave days a line paid as compensation, recorded per balance year when the run was created, are added to the used days of the leave balances. For a US company whose filing option <code>usDepositSchedule</code> is <code>semiweekly</code>, the federal tax deposit of the run's pay date is added to the calendar (<code>us-tax-deposit-semiweekly</code>, the pay date as period), due on the Wednesday after a Wednesday to Friday payday and the Friday after a Saturday to Tuesday payday, moved past District of Columbia legal holidays. Undo with <code>payroll/runs/reverse</code>, pay with <code>payroll/payments/export</code>.
                            */
-                          public NordletApiHttpResponse<RunsReversePayrollResponse> runsReverse(
-                              RunsReversePayrollRequest request, RequestOptions requestOptions) {
+                          public NordletApiHttpResponse<RunsApprovePayrollResponse> runsApprove(
+                              RunsApprovePayrollRequest request, RequestOptions requestOptions) {
                             HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                              .addPathSegments("v1/payroll/runs/reverse");if (requestOptions != null) {
+                              .addPathSegments("v1/payroll/runs/approve");if (requestOptions != null) {
                                 requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                   httpUrl.addQueryParameter(_key, _value);
                                 } );
@@ -1108,7 +1110,7 @@ public class RawPayrollClient {
                                 ResponseBody responseBody = response.body();
                                 String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                 if (response.isSuccessful()) {
-                                  return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, RunsReversePayrollResponse.class), response);
+                                  return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, RunsApprovePayrollResponse.class), response);
                                 }
                                 try {
                                   switch (response.code()) {
@@ -1139,21 +1141,21 @@ public class RawPayrollClient {
                             }
 
                             /**
-                             * Deletes a draft run with its lines and releases the business trips linked to it; answers 409 when the run is not a draft. An approved run is undone with <code>payroll/runs/reverse</code>.
+                             * Posts a journal entry dated the last day of the run's period that mirrors the run's entry (debits and credits swapped), sets the status to <code>reversed</code> with the reason, and releases the business trips the run paid so the next run picks them up again; the leave days the run marked used as compensation for unused leave are given back to the leave balances. A US run removes the semiweekly federal tax deposit of its pay date from the calendar unless another approved run has the same pay date. Answers 409 when the run is not approved, when part of it is matched to bank payments (<code>paidAmount</code>, unmatch them first) or when the accounting period is locked. Emits <code>payroll_run.reversed</code>.
                              */
-                            public NordletApiHttpResponse<RunsCancelPayrollResponse> runsCancel(
-                                RunsCancelPayrollRequest request) {
-                              return runsCancel(request,null);
+                            public NordletApiHttpResponse<RunsReversePayrollResponse> runsReverse(
+                                RunsReversePayrollRequest request) {
+                              return runsReverse(request,null);
                             }
 
                             /**
-                             * Deletes a draft run with its lines and releases the business trips linked to it; answers 409 when the run is not a draft. An approved run is undone with <code>payroll/runs/reverse</code>.
+                             * Posts a journal entry dated the last day of the run's period that mirrors the run's entry (debits and credits swapped), sets the status to <code>reversed</code> with the reason, and releases the business trips the run paid so the next run picks them up again; the leave days the run marked used as compensation for unused leave are given back to the leave balances. A US run removes the semiweekly federal tax deposit of its pay date from the calendar unless another approved run has the same pay date. Answers 409 when the run is not approved, when part of it is matched to bank payments (<code>paidAmount</code>, unmatch them first) or when the accounting period is locked. Emits <code>payroll_run.reversed</code>.
                              */
-                            public NordletApiHttpResponse<RunsCancelPayrollResponse> runsCancel(
-                                RunsCancelPayrollRequest request, RequestOptions requestOptions) {
+                            public NordletApiHttpResponse<RunsReversePayrollResponse> runsReverse(
+                                RunsReversePayrollRequest request, RequestOptions requestOptions) {
                               HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                .addPathSegments("v1/payroll/runs/cancel");if (requestOptions != null) {
+                                .addPathSegments("v1/payroll/runs/reverse");if (requestOptions != null) {
                                   requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                     httpUrl.addQueryParameter(_key, _value);
                                   } );
@@ -1183,7 +1185,7 @@ public class RawPayrollClient {
                                   ResponseBody responseBody = response.body();
                                   String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                   if (response.isSuccessful()) {
-                                    return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, RunsCancelPayrollResponse.class), response);
+                                    return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, RunsReversePayrollResponse.class), response);
                                   }
                                   try {
                                     switch (response.code()) {
@@ -1214,22 +1216,21 @@ public class RawPayrollClient {
                               }
 
                               /**
-                               * Builds a payment file for an approved run: one transfer from the chosen bank account to each employee's account for the line's net when it is positive, with a remittance text in <code>locale</code> (default the locale of the calling user) and the run period. The format follows the bank account: a GBP account of a UK company with a sort code and account number gets a Bacs Standard 18 Direct Credit file (needs <code>paymentFileSettings.serviceUserNumber</code>; the employee's <code>bankCode</code> is the 6-digit sort code and <code>bankAccountNumber</code> the 8-digit account number; <code>executionDate</code> is the day the pay arrives, a Bacs working day whose processing day is after today, default the earliest), a USD account of a US company with a routing number and account number gets a Nacha ACH file of PPD credits with the entry description PAYROLL (needs <code>paymentFileSettings.immediateOrigin</code> and <code>companyIdentification</code>; the employee's <code>bankCode</code> is the 9-digit routing number, plus <code>bankAccountNumber</code> and <code>bankAccountType</code>; default <code>executionDate</code> the company's current date), and an account with an IBAN gets ISO 20022 pain.001.001.03, a SEPA credit transfer in EUR and a generic pain.001 in other currencies (the employee's IBAN; default <code>executionDate</code> the company's current date). Answers 409 when the run is not approved, and 422 when the bank account fits no format or is not in the company's base currency, an employee lacks the account details the format needs (<code>hr/employees/update</code>) or no line has a positive net. The file is returned in <code>content</code>, with <code>format</code>, <code>fileName</code> and <code>contentType</code>; nothing is sent to the bank.
+                               * Deletes a draft run with its lines and releases the business trips linked to it; answers 409 when the run is not a draft. An approved run is undone with <code>payroll/runs/reverse</code>.
                                */
-                              public NordletApiHttpResponse<PaymentsExportPayrollResponse> paymentsExport(
-                                  PaymentsExportPayrollRequest request) {
-                                return paymentsExport(request,null);
+                              public NordletApiHttpResponse<RunsCancelPayrollResponse> runsCancel(
+                                  RunsCancelPayrollRequest request) {
+                                return runsCancel(request,null);
                               }
 
                               /**
-                               * Builds a payment file for an approved run: one transfer from the chosen bank account to each employee's account for the line's net when it is positive, with a remittance text in <code>locale</code> (default the locale of the calling user) and the run period. The format follows the bank account: a GBP account of a UK company with a sort code and account number gets a Bacs Standard 18 Direct Credit file (needs <code>paymentFileSettings.serviceUserNumber</code>; the employee's <code>bankCode</code> is the 6-digit sort code and <code>bankAccountNumber</code> the 8-digit account number; <code>executionDate</code> is the day the pay arrives, a Bacs working day whose processing day is after today, default the earliest), a USD account of a US company with a routing number and account number gets a Nacha ACH file of PPD credits with the entry description PAYROLL (needs <code>paymentFileSettings.immediateOrigin</code> and <code>companyIdentification</code>; the employee's <code>bankCode</code> is the 9-digit routing number, plus <code>bankAccountNumber</code> and <code>bankAccountType</code>; default <code>executionDate</code> the company's current date), and an account with an IBAN gets ISO 20022 pain.001.001.03, a SEPA credit transfer in EUR and a generic pain.001 in other currencies (the employee's IBAN; default <code>executionDate</code> the company's current date). Answers 409 when the run is not approved, and 422 when the bank account fits no format or is not in the company's base currency, an employee lacks the account details the format needs (<code>hr/employees/update</code>) or no line has a positive net. The file is returned in <code>content</code>, with <code>format</code>, <code>fileName</code> and <code>contentType</code>; nothing is sent to the bank.
+                               * Deletes a draft run with its lines and releases the business trips linked to it; answers 409 when the run is not a draft. An approved run is undone with <code>payroll/runs/reverse</code>.
                                */
-                              public NordletApiHttpResponse<PaymentsExportPayrollResponse> paymentsExport(
-                                  PaymentsExportPayrollRequest request,
-                                  RequestOptions requestOptions) {
+                              public NordletApiHttpResponse<RunsCancelPayrollResponse> runsCancel(
+                                  RunsCancelPayrollRequest request, RequestOptions requestOptions) {
                                 HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                  .addPathSegments("v1/payroll/payments/export");if (requestOptions != null) {
+                                  .addPathSegments("v1/payroll/runs/cancel");if (requestOptions != null) {
                                     requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                       httpUrl.addQueryParameter(_key, _value);
                                     } );
@@ -1259,7 +1260,7 @@ public class RawPayrollClient {
                                     ResponseBody responseBody = response.body();
                                     String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                     if (response.isSuccessful()) {
-                                      return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PaymentsExportPayrollResponse.class), response);
+                                      return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, RunsCancelPayrollResponse.class), response);
                                     }
                                     try {
                                       switch (response.code()) {
@@ -1290,22 +1291,22 @@ public class RawPayrollClient {
                                 }
 
                                 /**
-                                 * Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing &amp; exit certificate deadlines) for any supported Nordlet country.
+                                 * Builds a payment file for an approved run: one transfer from the chosen bank account to each employee's account for the line's net when it is positive, with a remittance text in <code>locale</code> (default the locale of the calling user) and the run period. The format follows the bank account: a GBP account of a UK company with a sort code and account number gets a Bacs Standard 18 Direct Credit file (needs <code>paymentFileSettings.serviceUserNumber</code>; the employee's <code>bankCode</code> is the 6-digit sort code and <code>bankAccountNumber</code> the 8-digit account number; <code>executionDate</code> is the day the pay arrives, a Bacs working day whose processing day is after today, default the earliest), a USD account of a US company with a routing number and account number gets a Nacha ACH file of PPD credits with the entry description PAYROLL (needs <code>paymentFileSettings.immediateOrigin</code> and <code>companyIdentification</code>; the employee's <code>bankCode</code> is the 9-digit routing number, plus <code>bankAccountNumber</code> and <code>bankAccountType</code>; default <code>executionDate</code> the company's current date), and an account with an IBAN gets ISO 20022 pain.001.001.03, a SEPA credit transfer in EUR and a generic pain.001 in other currencies (the employee's IBAN; default <code>executionDate</code> the company's current date). Answers 409 when the run is not approved, and 422 when the bank account fits no format or is not in the company's base currency, an employee lacks the account details the format needs (<code>hr/employees/update</code>) or no line has a positive net. The file is returned in <code>content</code>, with <code>format</code>, <code>fileName</code> and <code>contentType</code>; nothing is sent to the bank.
                                  */
-                                public NordletApiHttpResponse<TerminationsCalculatePayrollResponse> terminationsCalculate(
-                                    TerminationsCalculatePayrollRequest request) {
-                                  return terminationsCalculate(request,null);
+                                public NordletApiHttpResponse<PaymentsExportPayrollResponse> paymentsExport(
+                                    PaymentsExportPayrollRequest request) {
+                                  return paymentsExport(request,null);
                                 }
 
                                 /**
-                                 * Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing &amp; exit certificate deadlines) for any supported Nordlet country.
+                                 * Builds a payment file for an approved run: one transfer from the chosen bank account to each employee's account for the line's net when it is positive, with a remittance text in <code>locale</code> (default the locale of the calling user) and the run period. The format follows the bank account: a GBP account of a UK company with a sort code and account number gets a Bacs Standard 18 Direct Credit file (needs <code>paymentFileSettings.serviceUserNumber</code>; the employee's <code>bankCode</code> is the 6-digit sort code and <code>bankAccountNumber</code> the 8-digit account number; <code>executionDate</code> is the day the pay arrives, a Bacs working day whose processing day is after today, default the earliest), a USD account of a US company with a routing number and account number gets a Nacha ACH file of PPD credits with the entry description PAYROLL (needs <code>paymentFileSettings.immediateOrigin</code> and <code>companyIdentification</code>; the employee's <code>bankCode</code> is the 9-digit routing number, plus <code>bankAccountNumber</code> and <code>bankAccountType</code>; default <code>executionDate</code> the company's current date), and an account with an IBAN gets ISO 20022 pain.001.001.03, a SEPA credit transfer in EUR and a generic pain.001 in other currencies (the employee's IBAN; default <code>executionDate</code> the company's current date). Answers 409 when the run is not approved, and 422 when the bank account fits no format or is not in the company's base currency, an employee lacks the account details the format needs (<code>hr/employees/update</code>) or no line has a positive net. The file is returned in <code>content</code>, with <code>format</code>, <code>fileName</code> and <code>contentType</code>; nothing is sent to the bank.
                                  */
-                                public NordletApiHttpResponse<TerminationsCalculatePayrollResponse> terminationsCalculate(
-                                    TerminationsCalculatePayrollRequest request,
+                                public NordletApiHttpResponse<PaymentsExportPayrollResponse> paymentsExport(
+                                    PaymentsExportPayrollRequest request,
                                     RequestOptions requestOptions) {
                                   HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
 
-                                    .addPathSegments("v1/payroll/terminations/calculate");if (requestOptions != null) {
+                                    .addPathSegments("v1/payroll/payments/export");if (requestOptions != null) {
                                       requestOptions.getQueryParameters().forEach((_key, _value) -> {
                                         httpUrl.addQueryParameter(_key, _value);
                                       } );
@@ -1335,7 +1336,7 @@ public class RawPayrollClient {
                                       ResponseBody responseBody = response.body();
                                       String responseBodyString = responseBody != null ? responseBody.string() : "{}";
                                       if (response.isSuccessful()) {
-                                        return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TerminationsCalculatePayrollResponse.class), response);
+                                        return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, PaymentsExportPayrollResponse.class), response);
                                       }
                                       try {
                                         switch (response.code()) {
@@ -1364,4 +1365,80 @@ public class RawPayrollClient {
                                       throw new NordletApiException("Network error executing HTTP request", e);
                                     }
                                   }
-                                }
+
+                                  /**
+                                   * Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing &amp; exit certificate deadlines) for any supported Nordlet country.
+                                   */
+                                  public NordletApiHttpResponse<TerminationsCalculatePayrollResponse> terminationsCalculate(
+                                      TerminationsCalculatePayrollRequest request) {
+                                    return terminationsCalculate(request,null);
+                                  }
+
+                                  /**
+                                   * Calculates a country-aware employee termination settlement preview (unused annual leave payout, statutory severance summary, and required national exit deregistration filing &amp; exit certificate deadlines) for any supported Nordlet country.
+                                   */
+                                  public NordletApiHttpResponse<TerminationsCalculatePayrollResponse> terminationsCalculate(
+                                      TerminationsCalculatePayrollRequest request,
+                                      RequestOptions requestOptions) {
+                                    HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl()).newBuilder()
+
+                                      .addPathSegments("v1/payroll/terminations/calculate");if (requestOptions != null) {
+                                        requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                                          httpUrl.addQueryParameter(_key, _value);
+                                        } );
+                                      }
+                                      RequestBody body;
+                                      try {
+                                        body = RequestBody.create(ObjectMappers.JSON_MAPPER.writeValueAsBytes(request), MediaTypes.APPLICATION_JSON);
+                                      }
+                                      catch(JsonProcessingException e) {
+                                        throw new NordletApiException("Failed to serialize request", e);
+                                      }
+                                      Request okhttpRequest = new Request.Builder()
+                                        .url(httpUrl.build())
+                                        .method("POST", body)
+                                        .headers(Headers.of(clientOptions.headers(requestOptions)))
+                                        .addHeader("Content-Type", "application/json")
+                                        .addHeader("Accept", "application/json")
+                                        .build();
+                                      OkHttpClient client = clientOptions.httpClient();
+                                      if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+                                        client = clientOptions.httpClientWithTimeout(requestOptions);
+                                      }
+                                      if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+                                        okhttpRequest = okhttpRequest.newBuilder().tag(RetryInterceptor.MaxRetriesOverride.class, new RetryInterceptor.MaxRetriesOverride(requestOptions.getMaxRetries().get())).build();
+                                      }
+                                      try (Response response = client.newCall(okhttpRequest).execute()) {
+                                        ResponseBody responseBody = response.body();
+                                        String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+                                        if (response.isSuccessful()) {
+                                          return new NordletApiHttpResponse<>(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, TerminationsCalculatePayrollResponse.class), response);
+                                        }
+                                        try {
+                                          switch (response.code()) {
+                                            case 400:throw new BadRequestError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                            case 401:throw new UnauthorizedError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                            case 402:throw new PaymentRequiredError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                            case 403:throw new ForbiddenError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                            case 404:throw new NotFoundError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                            case 409:throw new ConflictError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                            case 413:throw new ContentTooLargeError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                            case 422:throw new UnprocessableEntityError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                            case 429:throw new TooManyRequestsError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                            case 500:throw new InternalServerError(ObjectMappers.JSON_MAPPER.readValue(responseBodyString, ErrorResponse.class), response);
+                                          }
+                                        }
+                                        catch (JsonProcessingException ignored) {
+                                          // unable to map error response, throwing generic error
+                                        }
+                                        Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+                                        throw new NordletApiApiException("Error with status code " + response.code(), response.code(), errorBody, response);
+                                      }
+                                      catch (JsonProcessingException e) {
+                                        throw new NordletApiException("Failed to deserialize response: " + e.getMessage(), e);
+                                      }
+                                      catch (IOException e) {
+                                        throw new NordletApiException("Network error executing HTTP request", e);
+                                      }
+                                    }
+                                  }
